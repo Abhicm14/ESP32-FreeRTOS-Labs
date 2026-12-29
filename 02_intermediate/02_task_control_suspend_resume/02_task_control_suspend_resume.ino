@@ -29,6 +29,7 @@ void vcontrolTask(void *pvParameter)
         Serial.println("Logging Paused...");
         vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(3000));
         vTaskResume(loggerHandler);
+        Serial.println("Logging Resumed...");
     }
 }
 
