@@ -1,0 +1,30 @@
+# Project 01 — FreeRTOS Temperature Alert System
+
+Multi-task ESP32 system that samples a **DHT11** temperature sensor every 2 seconds, triggers threshold-based LED alerts, and supports a **mute button**.
+
+## Wiring
+| Component | ESP32 Pin | Notes |
+| :--- | :--- | :--- |
+| DHT11 Data | `GPIO 13` | Temperature sensor (requires Adafruit DHT library) |
+| Alert LED | `GPIO 16` | Fast blink ≥ 30 °C, slow blink 25–29 °C, OFF < 25 °C |
+| Mute Button | `GPIO 4` | `INPUT_PULLDOWN` (press to toggle mute) |
+
+## FreeRTOS Architecture
+| Task | Priority | Stack | Role |
+| :--- | :---: | :---: | :--- |
+| `vbuttonTask` | 3 | 2048 | Edge-detects mute button every 50 ms, signals `buttonSem` |
+| `vmuteTask` | 2 | 2048 | Waits on `buttonSem`, toggles `mute` safely under `dataMutex` |
+| `vsensorTask` | 2 | 2048 | Reads DHT11 every 2 s (`vTaskDelayUntil`), sends reading via `tempQueue` |
+| `valertTask` | 2 | 3072 | Reads `tempQueue` (200 ms timeout), reads `mute` under `dataMutex`, drives LED |
+
+## Expected Serial Output (`115200` baud)
+```text
+Temperature = 27.00
+Alert: Temperature = 27.00  Mute = OFF
+Mute is ON
+Alert: Temperature = 31.00  Mute = ON
+Mute is OFF
+```
+
+## How It Works
+Combines **Queue** (sensor → alert data flow), **Binary Semaphore** (button → mute event signaling), **Mutex** (safe shared `mute` and `sharedTemp` access), and **`vTaskDelayUntil`** (drift-free 2 s sampling).

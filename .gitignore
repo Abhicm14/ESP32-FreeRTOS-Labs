@@ -1,0 +1,17 @@
+# Build & IDE artifacts
+.vscode/
+.pio/
+.theia/
+build/
+*.bin
+*.elf
+*.map
+*.o
+*.obj
+*.zip
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

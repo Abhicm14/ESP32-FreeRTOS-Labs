@@ -1,0 +1,29 @@
+# Intermediate Lab 02 — Task Control (`vTaskSuspend` / `vTaskResume`)
+
+Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pause and resume a **logging task** at fixed intervals.
+
+- **Simulation:** [ewsim.io project #136](https://ewsim.io/projects/136)
+- **Hardware:** Standalone ESP32-DevKitC (Serial output only)
+
+## Key FreeRTOS APIs
+- `TaskHandle_t loggerHandler` — stores reference to `vloggingTask`
+- `vTaskSuspend(loggerHandler)` — moves the logging task into the **Suspended** state
+- `vTaskResume(loggerHandler)` — returns it to the **Ready** state
+- `vTaskDelayUntil()` — drift-free 500 ms logging and 3 s control intervals
+
+## Expected Serial Output (`115200` baud)
+```text
+Logging....
+Logging....
+Logging....
+Logging....
+Logging....
+Logging....
+Logging Paused...
+(3 s silence)
+Logging....
+Logging....
+```
+
+## How It Works
+Passing `&loggerHandler` as the last argument of `xTaskCreate()` gives `vcontrolTask` explicit control over `vloggingTask`. While suspended, the logger uses 0% CPU and does not run until `vTaskResume()` is called.

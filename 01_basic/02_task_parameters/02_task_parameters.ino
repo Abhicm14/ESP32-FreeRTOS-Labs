@@ -1,0 +1,48 @@
+// Lab: Basic 02 - Reusing One Task Function with pvParameters (ESP32 + FreeRTOS)
+// Hardware: LED1 on GPIO 2, LED2 on GPIO 4
+
+uint8_t led1Pin = 2;
+uint8_t led2Pin = 4;
+
+void vLED_Task(void *pvParameter);
+
+void setup()
+{
+    pinMode(led1Pin, OUTPUT);
+    pinMode(led2Pin, OUTPUT);
+
+    xTaskCreate(
+        vLED_Task,
+        "TASK A",
+        1024,
+        (void *)led1Pin,
+        1,
+        NULL
+    );
+
+    xTaskCreate(
+        vLED_Task,
+        "TASK B",
+        1024,
+        (void *)led2Pin,
+        1,
+        NULL
+    );
+}
+
+void loop()
+{
+}
+
+void vLED_Task(void *pvParameter)
+{
+    int pin = (int)pvParameter;
+
+    for (;;)
+    {
+        digitalWrite(pin, HIGH);
+        vTaskDelay(pdMS_TO_TICKS(500));
+        digitalWrite(pin, LOW);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}

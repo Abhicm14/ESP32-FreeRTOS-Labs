@@ -1,0 +1,30 @@
+# Project 02 — Home Security Alarm System (FSM + FreeRTOS)
+
+A 4-task, 3-state (`DISARMED`, `ARMED`, `TRIGGERED`) home security alarm built on ESP32 using a **finite state machine (FSM)** synchronized with a queue, binary semaphore, and mutex.
+
+## Wiring
+| Component | ESP32 Pin | Notes |
+| :--- | :--- | :--- |
+| PIR Motion Sensor | `GPIO 13` | Rising edge triggers `motionSem` |
+| Arm/Disarm Button | `GPIO 4` | `INPUT_PULLDOWN` (cycles system mode) |
+| Status LED | `GPIO 16` | Slow blink (Disarmed), solid ON (Armed), fast blink (Triggered) |
+| Buzzer | `GPIO 17` | Pulses with LED while Triggered |
+
+## FreeRTOS Architecture
+| Task | Priority | Stack | Role |
+| :--- | :---: | :---: | :--- |
+| `vbuttonTask` | 3 | 2048 | Transitions FSM mode under `dataMutex`, pushes event code to `eventQueue` |
+| `vmotionTask` | 2 | 2048 | Rising-edge detects PIR every 50 ms, signals `motionSem` |
+| `valarmTask` | 2 | 2048 | Consumes `motionSem`, transitions `ARMED` → `TRIGGERED`, drives LED & buzzer |
+| `vloggerTask` | 1 | 2048 | Blocks on `eventQueue` and prints human-readable state transitions |
+
+## Expected Serial Output (`115200` baud)
+```text
+Motion detected (disarmed) - ignored
+System ARMED
+ALARM! Motion detected while armed
+Alarm stopped - System DISARMED
+```
+
+## How It Works
+Separating logging (`vloggerTask`, priority 1) from input handling (`vbuttonTask`, priority 3) keeps the UI responsive while printing events cleanly through a queue. All reads/writes to `mode` are protected by `dataMutex`.
