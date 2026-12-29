@@ -1,7 +1,5 @@
 // Lab: Intermediate 01 - Exact Timing APIs (ESP32 + FreeRTOS)
-// Source: https://ewsim.io/projects/132
 // Concept: xTaskGetTickCount(), vTaskDelay(), vTaskDelayUntil()
-// Note: Fixed typo from ewsim version (lastwake -> lastWake).
 
 void vtimeTask(void *pvParameter)
 {

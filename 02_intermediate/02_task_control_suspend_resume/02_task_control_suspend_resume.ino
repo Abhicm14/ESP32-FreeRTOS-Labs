@@ -1,5 +1,4 @@
 // Lab: Intermediate 02 - Task Control APIs (Suspend & Resume) (ESP32 + FreeRTOS)
-// Source: https://ewsim.io/projects/136
 // Concept: TaskHandle_t, vTaskSuspend(), vTaskResume(), vTaskDelayUntil()
 
 TaskHandle_t loggerHandler;

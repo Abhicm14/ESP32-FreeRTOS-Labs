@@ -2,7 +2,6 @@
 
 Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixed-period scheduling** (`vTaskDelayUntil`) using `xTaskGetTickCount()`.
 
-- **Simulation:** [ewsim.io project #132](https://ewsim.io/projects/132)
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
 
 ## Key FreeRTOS APIs

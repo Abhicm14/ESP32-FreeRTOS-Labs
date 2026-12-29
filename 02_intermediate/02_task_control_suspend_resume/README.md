@@ -2,7 +2,6 @@
 
 Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pause and resume a **logging task** at fixed intervals.
 
-- **Simulation:** [ewsim.io project #136](https://ewsim.io/projects/136)
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
 
 ## Key FreeRTOS APIs

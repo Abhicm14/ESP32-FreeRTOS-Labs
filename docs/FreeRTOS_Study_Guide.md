@@ -10,7 +10,7 @@
 - Short, point-wise bullets. Small sentences.
 - Names like `name`, `item`, `taskname` are placeholders inside Blocks — while coding, you choose your own names/values. Concrete names appear only inside complete example programs.
 - Golden rule for types: copy the type from the API signature. Never guess. (All datatypes and return constants: Appendix A in Reference.)
-- Platform: ESP32 DevKit (Arduino), simulator https://ewsim.io/circuit — adjust only pin defines if needed.
+- Platform: ESP32 DevKit (Arduino) — adjust only pin defines if needed.
 - Honest status: examples are study programs/skeletons checked for the simulator/host where stated in Hands-On sections. Nothing here claims a hardware run unless the Hands-On section says so.
 
 ## Topics
@@ -137,7 +137,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Watch: B always waits for A.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Watch: B always waits for A.
 
 ### Intermediate — Hands-On Practice
 
@@ -203,7 +203,7 @@ void loop()
 
 ```
 
-- Status: not compiled here — type in ewsim. Both print every second.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Both print every second.
 
 ### Advanced — Hands-On Practice
 
@@ -256,7 +256,7 @@ void vBlinkTask(void *pvParameter)
 }
 ```
 
-- Status: host syntax-checked only. Compile in ewsim.
+- Status: host syntax-checked only. Compile in Arduino IDE.
 - Check: LED 1 s ON, 1 s OFF.
 
 ### Basic — API Map
@@ -341,7 +341,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Swap readTempSim() with your sensor library call.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Swap readTempSim() with your sensor library call.
 
 ### Intermediate — Hands-On Practice
 
@@ -407,7 +407,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Prints grow by about 2000 each line.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Prints grow by about 2000 each line.
 
 ### Advanced — Hands-On Practice
 
@@ -543,7 +543,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Log lines stop for 3 s, then return.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Log lines stop for 3 s, then return.
 
 ### Intermediate — Hands-On Practice
 
@@ -622,7 +622,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Blocked code shows while sensor delays.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Blocked code shows while sensor delays.
 
 ### Advanced — Hands-On Practice
 
@@ -803,7 +803,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Wire buttons to GPIO 16 and 17 with pulldown.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Wire buttons to GPIO 16 and 17 with pulldown.
 
 ### Intermediate — Hands-On Practice
 
@@ -872,7 +872,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Core prints 1 every time.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Core prints 1 every time.
 
 ### Advanced — Hands-On Practice
 
@@ -1009,7 +1009,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Display prints new values as they arrive.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Display prints new values as they arrive.
 
 ### Intermediate — Hands-On Practice
 
@@ -1237,7 +1237,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Swap vSimTask with your real sensor task later.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Swap vSimTask with your real sensor task later.
 
 ### Intermediate — Hands-On Practice
 
@@ -1317,7 +1317,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Remove the delay in urgent task: heartbeat freezes. Starvation, proven.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Remove the delay in urgent task: heartbeat freezes. Starvation, proven.
 
 ### Advanced — Hands-On Practice
 
@@ -1524,7 +1524,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Peek shows the value. Receive removes it.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Peek shows the value. Receive removes it.
 
 ### Intermediate — Hands-On Practice
 
@@ -1634,7 +1634,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Display jumps over values. Always newest.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Display jumps over values. Always newest.
 
 ### Advanced — Hands-On Practice
 
@@ -1827,7 +1827,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Pattern: write data first, then give. Read only after take.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Pattern: write data first, then give. Read only after take.
 
 ### Intermediate — Hands-On Practice
 
@@ -1916,7 +1916,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Free count moves between 3, 2, 1. Never negative.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Free count moves between 3, 2, 1. Never negative.
 
 ### Advanced — Hands-On Practice
 
@@ -2109,7 +2109,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. temp/hum always match. Hum falls as temp rises.
+- Status: not compiled here — run on ESP32 (Arduino IDE). temp/hum always match. Hum falls as temp rises.
 
 ### Intermediate — Hands-On Practice
 
@@ -2208,7 +2208,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — type in ewsim. Helper prints inside the lock. No freeze.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Helper prints inside the lock. No freeze.
 
 ### Advanced — Hands-On Practice
 
@@ -2349,7 +2349,7 @@ void loop()
 { }
 ```
 
-- Status: not compiled here — type in ewsim. Ignore the first period line (boot offset). Then all 100.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Ignore the first period line (boot offset). Then all 100.
 
 ### Intermediate — Hands-On Practice
 
@@ -2428,7 +2428,7 @@ void setup()
 void loop() { }
 ```
 
-- Status: not compiled here — type in ewsim. Same work prints nearly the same ms every time.
+- Status: not compiled here — run on ESP32 (Arduino IDE). Same work prints nearly the same ms every time.
 
 ### Advanced — Hands-On Practice
 

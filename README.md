@@ -4,7 +4,7 @@ A structured, **non-repetitive** FreeRTOS learning repository on **ESP32 (Arduin
 
 Built to serve both as my personal firmware learning log and as a practical reference guide for anyone learning FreeRTOS on ESP32.
 
-> **Simulation & Hardware Note:** Labs are designed for **ESP32-DevKitC (WROOM-32)** using Arduino-ESP32 FreeRTOS and simulated on [ewsim.io](https://ewsim.io/user/abhishek-c-m1407) or run on real hardware. Unfinished labs contain starter `.ino` templates marked `TODO` until implemented and verified.
+> **Hardware Note:** Labs are designed for **ESP32-DevKitC (WROOM-32)** using Arduino-ESP32 FreeRTOS. Planned Intermediate and Advanced labs are tracked below and added here as each one is completed and verified.
 
 ---
 
@@ -25,24 +25,24 @@ ESP32-FreeRTOS-Labs/
 │   ├── 05_semaphores/                            # ✅ Complete
 │   └── 06_mutexes/                               # ✅ Complete
 ├── 02_intermediate/                            # Deterministic timing, task control & inspection APIs
-│   ├── 01_exact_timing_apis/                   # ✅ Complete (ewsim #132)
-│   ├── 02_task_control_suspend_resume/         # ✅ Complete (ewsim #136)
+│   ├── 01_exact_timing_apis/                   # ✅ Complete
+│   ├── 02_task_control_suspend_resume/         # ✅ Complete
 │   ├── 03_task_priority_get_set/               # ⏳ Current pending
 │   ├── 04_task_yield_and_delete/               # ⬜ Planned
 │   ├── 05_queue_peek_and_waiting/              # ⬜ Planned
 │   ├── 06_semaphore_get_count/                 # ⬜ Planned
 │   └── 07_mutex_holder_and_inheritance/        # ⬜ Planned
-├── 03_advanced/                                # Dual-core, ISRs, stack proof & advanced RTOS primitives
-│   ├── 01_core_id/
-│   ├── 02_tick_rate_and_ms/
-│   ├── 03_task_state_debug/
-│   ├── 04_pinned_core_and_stack_watermark/
-│   ├── 05_interrupts_and_yield_from_isr/
-│   ├── 06_max_priorities_and_starvation/
-│   ├── 07_queue_advanced_apis/
-│   ├── 08_counting_semaphore_and_isr/
-│   ├── 09_recursive_and_static_mutex/
-│   └── 10_software_timers/
+├── 03_advanced/                                # ⬜ Planned (dual-core, ISRs, stack proof & advanced RTOS primitives)
+│   ├── 01_core_id/                             # ⬜ Planned
+│   ├── 02_tick_rate_and_ms/                    # ⬜ Planned
+│   ├── 03_task_state_debug/                    # ⬜ Planned
+│   ├── 04_pinned_core_and_stack_watermark/     # ⬜ Planned
+│   ├── 05_interrupts_and_yield_from_isr/       # ⬜ Planned
+│   ├── 06_max_priorities_and_starvation/       # ⬜ Planned
+│   ├── 07_queue_advanced_apis/                 # ⬜ Planned
+│   ├── 08_counting_semaphore_and_isr/          # ⬜ Planned
+│   ├── 09_recursive_and_static_mutex/          # ⬜ Planned
+│   └── 10_software_timers/                     # ⬜ Planned
 └── projects/                                   # Complete multi-task applications
     ├── 01_temperature_alert_system/            # ✅ Complete (DHT11 + Queue + Binary Sem + Mutex + vTaskDelayUntil)
     ├── 02_home_security_alarm_fsm/             # ✅ Complete (PIR + FSM + Queue + Binary Sem + Mutex)
@@ -67,8 +67,8 @@ ESP32-FreeRTOS-Labs/
 ### Intermediate
 | Folder | Concept / APIs | Status | Notes |
 | :--- | :--- | :---: | :--- |
-| `02_intermediate/01_exact_timing_apis` | `vTaskDelayUntil`, `xTaskGetTickCount` | ✅ Done | ewsim #132 (fixed `lastwake`/`lastWake` typo) |
-| `02_intermediate/02_task_control_suspend_resume` | `vTaskSuspend`, `vTaskResume`, `TaskHandle_t` | ✅ Done | ewsim #136 |
+| `02_intermediate/01_exact_timing_apis` | `vTaskDelayUntil`, `xTaskGetTickCount` | ✅ Done | Fixed-period wake-up without drift |
+| `02_intermediate/02_task_control_suspend_resume` | `vTaskSuspend`, `vTaskResume`, `TaskHandle_t` | ✅ Done | Control task pauses/resumes logger |
 | `02_intermediate/03_task_priority_get_set` | `uxTaskPriorityGet`, `vTaskPrioritySet` | ⏳ Pending | Current active task |
 | `02_intermediate/04_task_yield_and_delete` | `taskYIELD`, `vTaskDelete` | ⬜ Planned | Cooperative yield & clean self/other delete |
 | `02_intermediate/05_queue_peek_and_waiting` | `xQueuePeek`, `uxQueueMessagesWaiting` | ⬜ Planned | Non-destructive inspect & queue depth |
@@ -110,4 +110,4 @@ ESP32-FreeRTOS-Labs/
 ## Author
 
 **Abhishek C M** — Embedded Systems & Firmware Engineer  
-[GitHub](https://github.com/Abhicm14) · [ewsim.io Profile](https://ewsim.io/user/abhishek-c-m1407)
+[GitHub](https://github.com/Abhicm14)
