@@ -6,6 +6,8 @@ Built to serve both as my personal firmware learning log and as a practical refe
 
 > **Hardware Note:** Labs are designed for **ESP32-DevKitC (WROOM-32)** using Arduino-ESP32 FreeRTOS. Planned Intermediate and Advanced labs are tracked below and added here as each one is completed and verified.
 
+> **Study Guide PDF:** [FreeRTOS 10 Concepts — Study Guide (Level-wise Edition)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (67-page printable PDF covering Foundation → Basic → Intermediate → Advanced, Appendix A, Complete API Index, Interrupts & Software Timers, and a Final Cheat Sheet).
+
 ---
 
 ## Repository Structure
@@ -16,6 +18,8 @@ ESP32-FreeRTOS-Labs/
 ├── .gitignore
 ├── docs/
 │   └── FreeRTOS_Study_Guide.md                 # 10-concept study guide (Revision -> Basic -> Intermediate -> Advanced)
+├── resources/
+│   └── FreeRTOS_10_Concepts_Study_Guide.pdf    # 67-page Level-wise FreeRTOS Study Guide (PDF)
 ├── 01_basic/                                   # Core FreeRTOS building blocks (1 focused lab per concept)
 │   ├── 01_task_creation/                       # ✅ Complete
 │   ├── 02_task_parameters/                     # ✅ Complete
