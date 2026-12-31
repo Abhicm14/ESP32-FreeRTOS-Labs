@@ -36,3 +36,6 @@ Before uploading, answer:
    - *Predicted result:* A FreeRTOS task must never return. Returning from a task function causes a crash/abort/watchdog reset.
 2. **Lower stack size from `2048` to `512` bytes** (keeping `Serial.println()`).
    - *Predicted result:* Stack overflow panic and reboot loop when the task runs.
+
+## Practice
+Try the 6 progressive exercises (with solutions) in **[PRACTICE.md](PRACTICE.md)**.
