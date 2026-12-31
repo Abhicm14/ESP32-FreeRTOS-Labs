@@ -1,4 +1,4 @@
-// Lab: Foundation 02 - Traffic Light Timing Sequence (ESP32 + FreeRTOS)
+// Lab: Basic - Traffic Light Timing Sequence (ESP32 + FreeRTOS)
 // Hardware: Green LED on GPIO 4, Yellow LED on GPIO 2, Red LED on GPIO 5
 
 int greenLED = 4;

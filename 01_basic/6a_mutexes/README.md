@@ -39,3 +39,5 @@ Before uploading, answer:
    - *Predicted result:* Without a mutex, the final count is typically **less than `200,000`** because of overlapping read-modify-write steps across the two cores. With a mutex, the final count is **`200,000`**.
 2. **Delete `xSemaphoreGive(resourceMutex)` after `Serial.println(sharedCounter)`:**
    - *Predicted result:* The mutex stays locked forever, so the next `Take()` times out after `2000 ms` and counting stops at `1`.
+
+- **Next →** [02_intermediate/1b_task_parameters](../../02_intermediate/1b_task_parameters/README.md) — start Intermediate!

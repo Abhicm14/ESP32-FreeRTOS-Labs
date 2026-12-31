@@ -40,3 +40,5 @@ Before uploading, answer:
    - *Predicted result:* On dual-core ESP32, the two tasks can execute simultaneously on Cores 0 and 1 — so seeing interleaved output no longer proves a single-core context switch.
 2. **Comment out `vTaskDelay(pdMS_TO_TICKS(100))` in `vTaskA`:**
    - *Predicted result:* `Task A` never voluntarily blocks; on equal priority with time slicing it still prints far faster than `Task B`, flooding Serial and risking starving lower-priority work/watchdog on the core.
+
+- **Next →** [3a_priorities_and_preemption](../3a_priorities_and_preemption/README.md)

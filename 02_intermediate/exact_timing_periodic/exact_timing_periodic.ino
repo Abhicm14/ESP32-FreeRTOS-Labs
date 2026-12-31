@@ -1,4 +1,4 @@
-// Lab: Foundation 02c - Exact Timing APIs (ESP32 + FreeRTOS)
+// Lab: Intermediate - Exact Periodic Timing APIs (ESP32 + FreeRTOS)
 // Concept: xTaskGetTickCount(), vTaskDelay(), vTaskDelayUntil()
 
 void vtimeTask(void *pvParameter)

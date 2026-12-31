@@ -40,3 +40,5 @@ Before uploading, answer:
 
 ## Practice
 Try the 6 progressive exercises (with solutions) in **[PRACTICE.md](PRACTICE.md)**.
+
+- **Next →** [traffic_light_timing](../traffic_light_timing/README.md) — reuse `xTaskCreate` + `vTaskDelay` for an easy multi-LED win!

@@ -1,6 +1,6 @@
-# Lab 03 — Traffic Light Timing
+# Lab — Traffic Light Timing (Basic)
 
-Implements a standard **Green → Yellow → Red** traffic light sequence inside a FreeRTOS task using non-blocking delays.
+Implements a standard **Green → Yellow → Red** traffic light sequence inside a FreeRTOS task using only the `1a` APIs (`xTaskCreate` + `vTaskDelay`).
 
 ## Wiring
 | LED | ESP32 Pin | Duration |
@@ -13,8 +13,13 @@ Implements a standard **Green → Yellow → Red** traffic light sequence inside
 - `xTaskCreate()` — spawns `vTrafficTask`
 - `vTaskDelay(pdMS_TO_TICKS(ms))` — holds each light state without blocking the scheduler
 
-## Expected Output
+## Status
+- Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
+
+## Expected Output *(not tested on hardware)*
 - **Hardware:** Cycles continuously: Green (3 s) → Yellow (1 s) → Red (5 s). Only one LED is ON at a time (no Serial output).
 
 ## How It Works
-Every state explicitly sets all three LEDs (`HIGH`/`LOW`) before calling `vTaskDelay()`. See **`02b_traffic_light_helper/`** for a cleaner refactored version using a helper function.
+Every state explicitly sets all three LEDs (`HIGH`/`LOW`) before calling `vTaskDelay()`. See **[traffic_light_helper/](../traffic_light_helper/README.md)** for a cleaner refactored version using a helper function.
+
+- **Next →** [traffic_light_helper](../traffic_light_helper/README.md)

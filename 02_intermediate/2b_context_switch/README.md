@@ -37,3 +37,5 @@ Display wakes: 25.00
 - **Blocking (RTOS way):** waiting with `portMAX_DELAY` uses `0%` CPU and wakes instantaneously when data arrives.
 
 *Note: Ready-to-compile Arduino IDE example (ESP32 DevKit) — not yet verified on hardware.*
+
+- **Next →** [exact_timing_periodic](../exact_timing_periodic/README.md)

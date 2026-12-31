@@ -43,3 +43,5 @@ Before uploading, answer:
    - *Predicted result:* `LOW (priority 1) running` keeps printing every `300 ms` right between `>>> HIGH` and `<<< HIGH` because `vLowTask` now preempts `vHighTask`.
 2. **Replace the `while` tick loop with `delay(500)`:**
    - *Predicted result:* `LOW` prints during the `500 ms` wait because `delay()` yields to FreeRTOS via `vTaskDelay()`.
+
+- **Next →** [4a_queues](../4a_queues/README.md)

@@ -38,3 +38,5 @@ Before uploading, answer:
    - *Predicted result:* Queue copies only 1 byte per item, so numbers wrap/truncate past `255` (and on little-endian ESP32 read garbage upper bytes if not matched).
 2. **Change `portMAX_DELAY` in `xQueueReceive()` to `0`:**
    - *Predicted result:* `vConsumerTask` never blocks, spinning continuously at `100%` of its CPU turn (polling) and starving idle/other equal-priority work.
+
+- **Next →** [5a_semaphores](../5a_semaphores/README.md)

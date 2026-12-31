@@ -17,3 +17,5 @@ Runs **two independent LED tasks** from a **single** task function by passing ea
 
 ## How It Works
 Instead of duplicating `vLED1_Task` and `vLED2_Task`, both tasks execute `vLED_Task`. Each task has its **own stack and local variables**, so `int pin = (int)pvParameter;` safely holds a different GPIO for each task.
+
+- **Next →** [2b_context_switch](../2b_context_switch/README.md)

@@ -1,4 +1,4 @@
-// Lab: Foundation 02b - Traffic Light with Helper Function (ESP32 + FreeRTOS)
+// Lab: Basic - Traffic Light with Helper Function (ESP32 + FreeRTOS)
 // Hardware: Green LED on GPIO 4, Yellow LED on GPIO 2, Red LED on GPIO 5
 // Concept: Clean helper function taking 3 LED states called from a FreeRTOS task
 

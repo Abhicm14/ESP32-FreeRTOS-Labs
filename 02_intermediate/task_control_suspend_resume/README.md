@@ -1,8 +1,9 @@
-# Intermediate Lab 02 — Task Control (`vTaskSuspend` / `vTaskResume`)
+# Intermediate Lab — Task Control (`vTaskSuspend` / `vTaskResume`)
 
 Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pause and resume a **logging task** at fixed intervals.
 
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
+- **Status:** Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 
 ## Key FreeRTOS APIs
 - `TaskHandle_t loggerHandler` — stores reference to `vloggingTask`
@@ -27,3 +28,5 @@ Logging....
 
 ## How It Works
 Passing `&loggerHandler` as the last argument of `xTaskCreate()` gives `vcontrolTask` explicit control over `vloggingTask`. While suspended, the logger uses 0% CPU and does not run until `vTaskResume()` is called.
+
+- **Next →** [ROADMAP](../../ROADMAP.md) — see upcoming Intermediate & Advanced labs and applied projects!

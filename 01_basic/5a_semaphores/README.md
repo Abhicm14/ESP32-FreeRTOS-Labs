@@ -37,3 +37,5 @@ Before uploading, answer:
    - *Predicted result:* Only **one** token is held (`0` or `1`); extra gives are lost until taken (a counting semaphore or queue is needed to count events).
 2. **Use `syncSem` before checking `syncSem == NULL` on a failed create:**
    - *Predicted result:* Dereferencing a `NULL` semaphore handle crashes/aborts the ESP32.
+
+- **Next →** [6a_mutexes](../6a_mutexes/README.md)

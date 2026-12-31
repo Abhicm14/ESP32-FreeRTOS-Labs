@@ -1,8 +1,9 @@
-# Foundation Lab 02c — Exact Timing APIs
+# Intermediate Lab — Exact Periodic Timing (`vTaskDelayUntil`)
 
 Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixed-period scheduling** (`vTaskDelayUntil`) using `xTaskGetTickCount()`.
 
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
+- **Status:** Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 
 ## Key FreeRTOS APIs
 - `xTaskGetTickCount()` — reads the current RTOS tick count
@@ -20,3 +21,5 @@ Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixe
 
 ## How It Works
 `lastWake` is initialized once before the loop and automatically updated by `vTaskDelayUntil()`. Even when the task spends 300 ms working, the loop stays locked to a 1000 ms schedule.
+
+- **Next →** [task_control_suspend_resume](../task_control_suspend_resume/README.md)
