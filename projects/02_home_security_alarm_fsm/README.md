@@ -11,11 +11,11 @@ A 4-task, 3-state (`DISARMED`, `ARMED`, `TRIGGERED`) home security alarm built o
 | Buzzer | `GPIO 17` | Pulses with LED while Triggered |
 
 ## FreeRTOS Architecture
-| Task | Priority | Stack | Role |
+| Task | Priority | Stack (bytes) | Role |
 | :--- | :---: | :---: | :--- |
-| `vbuttonTask` | 3 | 2048 | Transitions FSM mode under `dataMutex`, pushes event code to `eventQueue` |
+| `vbuttonTask` | 3 | 2048 | Updates FSM `mode` and queues event (timeout `0`) under `dataMutex` |
 | `vmotionTask` | 2 | 2048 | Rising-edge detects PIR every 50 ms, signals `motionSem` |
-| `valarmTask` | 2 | 2048 | Consumes `motionSem`, transitions `ARMED` → `TRIGGERED`, drives LED & buzzer |
+| `valarmTask` | 2 | 2048 | Consumes `motionSem`, transitions `ARMED` → `TRIGGERED` & queues event (timeout `0`) under `dataMutex`, drives LED & buzzer |
 | `vloggerTask` | 1 | 2048 | Blocks on `eventQueue` and prints human-readable state transitions |
 
 ## Expected Serial Output (`115200` baud)
@@ -27,4 +27,4 @@ Alarm stopped - System DISARMED
 ```
 
 ## How It Works
-Separating logging (`vloggerTask`, priority 1) from input handling (`vbuttonTask`, priority 3) keeps the UI responsive while printing events cleanly through a queue. All reads/writes to `mode` are protected by `dataMutex`.
+Separating logging (`vloggerTask`, priority 1) from input handling (`vbuttonTask`, priority 3) keeps the UI responsive while printing events cleanly through a queue. Both `vbuttonTask` and `valarmTask` update `mode` and enqueue its event (timeout `0`) under the same `dataMutex` lock, so event log order always matches state transition order without blocking while holding the mutex. If the queue is full, a drop message is printed to Serial.

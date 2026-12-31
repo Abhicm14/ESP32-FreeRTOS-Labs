@@ -60,7 +60,10 @@ void vbuttonTask(void *pvParameter)
         if (currentState == HIGH && lastState == LOW)
         {
             int ev;
+            BaseType_t sent;
 
+            // Update mode and queue its event under the same lock (timeout 0 so we
+            // never block while holding the mutex, and event order matches mode order).
             xSemaphoreTake(dataMutex, portMAX_DELAY);
 
             if (mode == MODE_DISARMED)
@@ -79,8 +82,13 @@ void vbuttonTask(void *pvParameter)
                 ev = EV_ALARM_STOP;
             }
 
+            sent = xQueueSend(eventQueue, &ev, 0);
             xSemaphoreGive(dataMutex);
-            xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
+
+            if (sent != pdPASS)
+            {
+                Serial.println("Event queue full - button event dropped");
+            }
         }
 
         lastState = currentState;
@@ -100,37 +108,35 @@ void valarmTask(void *pvParameter)
         BaseType_t got = xSemaphoreTake(motionSem, pdMS_TO_TICKS(200));
 
         int curMode;
-        bool alarmStarted = false;
-        bool motionIgnored = false;
+        bool queueAttempted = false;
+        BaseType_t sent = pdPASS;
 
-        // Check and update mode atomically under one mutex lock so a button
-        // disarm between check and write cannot be overwritten.
+        // Check and update mode and queue its event under the same mutex lock
+        // (timeout 0 so we never block while holding the mutex, and event order
+        // always matches the exact order of mode transitions).
         xSemaphoreTake(dataMutex, portMAX_DELAY);
         if (got == pdTRUE)
         {
             if (mode == MODE_ARMED)
             {
                 mode = MODE_TRIGGERED;
-                alarmStarted = true;
+                int ev = EV_ALARM_START;
+                sent = xQueueSend(eventQueue, &ev, 0);
+                queueAttempted = true;
             }
             else if (mode == MODE_DISARMED)
             {
-                motionIgnored = true;
+                int ev = EV_MOTION_IGNORED;
+                sent = xQueueSend(eventQueue, &ev, 0);
+                queueAttempted = true;
             }
         }
         curMode = mode;
         xSemaphoreGive(dataMutex);
 
-        // Send queue events after releasing the mutex so we never block while holding it.
-        if (alarmStarted)
+        if (queueAttempted && sent != pdPASS)
         {
-            int ev = EV_ALARM_START;
-            xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
-        }
-        else if (motionIgnored)
-        {
-            int ev = EV_MOTION_IGNORED;
-            xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
+            Serial.println("Event queue full - alarm event dropped");
         }
 
         if (curMode == MODE_DISARMED)
