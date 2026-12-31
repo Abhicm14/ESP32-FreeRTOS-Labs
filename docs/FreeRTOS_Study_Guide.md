@@ -1321,8 +1321,8 @@ void loop()
 
 ### Advanced — Hands-On Practice
 
-- Do: set one task to max priority. Give it no block point.
-- Check: other task freezes. Add a block point. Both run again.
+- Do: set URGENT to priority 3 and HEART to 1, both on Core 1, then remove URGENT's delay.
+- Check: HEART stops printing while URGENT never blocks. Add a delay back and both run again.
 
 ### Check Yourself
 

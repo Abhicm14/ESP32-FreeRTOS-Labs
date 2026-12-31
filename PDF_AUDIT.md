@@ -1,8 +1,8 @@
 # Study Guide Audit (`PDF` & `docs/FreeRTOS_Study_Guide.md`)
 
-Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (70 pages, Parts 0–7) and [`docs/FreeRTOS_Study_Guide.md`](docs/FreeRTOS_Study_Guide.md) (archived earlier 1–10 edition) against the repository sketches and **ESP32 dual-core FreeRTOS** behavior.
+Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (71 pages, Parts 0–7) and [`docs/FreeRTOS_Study_Guide.md`](docs/FreeRTOS_Study_Guide.md) (archived earlier 1–10 edition) against the repository sketches and **ESP32 dual-core FreeRTOS** behavior.
 
-> **Update status:** A **copy** of the study guide DOCX was patched (original untouched, patched copy saved permanently to `E:\FreeRTOS\resources\FreeRTOS-10-Concepts-Study-Guide-v2.docx`) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**70 pages**, **0** `ewsim` bytes, visually checked pages 1–70). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
+> **Update status:** A **copy** of the study guide DOCX was patched (original untouched, patched copy saved permanently to `E:\FreeRTOS\resources\FreeRTOS-10-Concepts-Study-Guide-v2.docx`) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**71 pages**, **0** `ewsim` bytes, visually checked pages 1–71). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
 >
 > **Compile & hardware status:** All **10** modified code examples compiled cleanly with **Arduino-ESP32 `3.3.12`** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
 >

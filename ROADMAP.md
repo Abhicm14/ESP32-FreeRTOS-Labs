@@ -17,7 +17,7 @@ ESP32-FreeRTOS-Labs/
 ├── PDF_AUDIT.md                                # Study guide technical audit
 ├── .gitignore
 ├── resources/
-│   └── FreeRTOS_10_Concepts_Study_Guide.pdf    # 70-page Level-wise FreeRTOS Study Guide (Parts 0–7)
+│   └── FreeRTOS_10_Concepts_Study_Guide.pdf    # 71-page Level-wise FreeRTOS Study Guide (Parts 0–7)
 ├── docs/
 │   └── FreeRTOS_Study_Guide.md                 # Earlier Markdown edition (10-concept order)
 ├── 00_foundation/                              # Part 0 — Foundation (Concepts 1–4)

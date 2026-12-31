@@ -22,7 +22,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
 
 - **[ROADMAP.md](ROADMAP.md)** — Full repository folder tree, Parts 0–7 API checklist, and progress tracker
 - **[PDF_AUDIT.md](PDF_AUDIT.md)** — Technical audit comparing the study guides against ESP32 dual-core code
-- **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 70-page level-wise study guide (Parts 0–7, illustrated)
+- **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 71-page level-wise study guide (Parts 0–7, illustrated)
 - **[Projects](ROADMAP.md#applied-projects)** — [Project 01: Temperature Alert System](projects/01_temperature_alert_system/README.md) *(requires Adafruit DHT sensor library)* and [Project 02: Home Security Alarm FSM](projects/02_home_security_alarm_fsm/README.md)
 
 ---
