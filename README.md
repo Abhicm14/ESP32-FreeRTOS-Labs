@@ -14,7 +14,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
    - **[5a — Binary Semaphores](01_basic/5a_semaphores/README.md):** Task-to-task event signaling
    - **[6a — Mutexes](01_basic/6a_mutexes/README.md):** Protecting shared data
 
-> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **Hardware testing is pending** — all expected Serial outputs and "Break it" results are marked accordingly.
+> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). Labs **5a**, **2a**, **3a**, and the **6a mutex race demo** passed in **EWsim simulation**. **Hardware testing is still pending** — all expected Serial outputs and "Break it" results are marked accordingly.
 
 ---
 
@@ -22,7 +22,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
 
 - **[ROADMAP.md](ROADMAP.md)** — Full repository folder tree, Parts 0–7 API checklist, and progress tracker
 - **[PDF_AUDIT.md](PDF_AUDIT.md)** — Technical audit comparing the study guides against ESP32 dual-core code
-- **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 70-page level-wise study guide (Parts 0–7, illustrated)
+- **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 70-page level-wise study guide (Parts 0–7, illustrated). Some examples in this PDF have known issues; see [PDF_AUDIT.md](PDF_AUDIT.md).
 - **[Projects](ROADMAP.md#applied-projects)** — [Project 01: Temperature Alert System](projects/01_temperature_alert_system/README.md) *(requires Adafruit DHT sensor library)* and [Project 02: Home Security Alarm FSM](projects/02_home_security_alarm_fsm/README.md)
 
 ---
