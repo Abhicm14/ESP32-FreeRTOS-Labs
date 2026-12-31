@@ -1279,7 +1279,7 @@ vTaskPrioritySet(taskname, configMAX_PRIORITIES - 1);  // FreeRTOS: set task pri
 
 ### Advanced — Reference Example
 
-Scenario: urgent task at max priority. Heartbeat task still runs, because urgent blocks.
+Scenario: urgent task at priority 3 vs heartbeat at priority 1 (Core 1). Heartbeat still runs, because urgent blocks.
 
 ```cpp
 void vUrgentTask(void *pvParameter)

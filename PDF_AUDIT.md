@@ -2,11 +2,11 @@
 
 Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (70 pages, Parts 0–7) and [`docs/FreeRTOS_Study_Guide.md`](docs/FreeRTOS_Study_Guide.md) (archived earlier 1–10 edition) against the repository sketches and **ESP32 dual-core FreeRTOS** behavior.
 
-> **Update status:** A **copy** of `E:\FreeRTOS\resources\FreeRTOS-10-Concepts-Study-Guide.docx` was patched (original left untouched) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**70 pages**, **0** `ewsim` bytes, visually checked pages 1–70). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
+> **Update status:** A **copy** of the study guide DOCX was patched (original untouched, patched copy saved permanently to `E:\FreeRTOS\resources\FreeRTOS-10-Concepts-Study-Guide-v2.docx`) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**70 pages**, **0** `ewsim` bytes, visually checked pages 1–70). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
 >
 > **Compile & hardware status:** All **10** modified code examples compiled cleanly with **Arduino-ESP32 `3.3.12`** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
 >
-> **Why the `README.md` warning is still present:** Two small PDF follow-up items below are still marked **Not fixed** (minor prose / missing `Serial.begin`), so per policy the README warning remains until every item is completely fixed.
+> **All 24 audit items are Fixed** (the warning beside the PDF link in `README.md` has been removed).
 
 ---
 
@@ -21,7 +21,7 @@ Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_
 | p. 37 | Concept 6 Int (`L1230–L1231`) | **3b Priority Get/Set** created `SIM` and `CONTROL` unpinned. | Pinned both tasks to Core `1`. | **Fixed** |
 | p. 44–45 | Concept 9 Int (`L2102–L2103`) | **6b Mutex** created `SENSOR` and `ALARM` unpinned and called `Serial.print()` inside the mutex lock. | Pinned both to Core `1`; copied `tempC`/`humPct` to locals under the lock and unlocked **before** calling `Serial.print()`. | **Fixed** |
 | p. 48–49 | Concept 5 Adv (`L1099–L1101`) | `taskYIELD()` Hands-On used unpinned equal-priority tasks. | Updated Hands-On to pin both tasks to Core `1`. *(Cosmetic PDF note: line on p. 49 inherited blue run styling.)* | **Fixed** |
-| p. 50–51 | Concept 6 Adv (`L1310–L1311`) | Unpinned starvation demo claimed removing delay freezes `HEART`; also used `configMAX_PRIORITIES - 1` (`24`). | Code pinned both to Core `1` using priority `3` vs `1` with warning, and status note updated. **Remaining:** `Scenario:` line on p. 50 still says *"urgent task at max priority."* | **Not fixed** *(prose mismatch on p. 50)* |
+| p. 50–51 | Concept 6 Adv (`L1310–L1311`) | Unpinned starvation demo claimed removing delay freezes `HEART`; also used `configMAX_PRIORITIES - 1` (`24`). | Code pinned both to Core `1` using priority `3` vs `1` with warning, status note updated, **and** p. 50 `Scenario:` (and MD `L1282`) updated to match priority `3` vs `1` on Core `1`. | **Fixed** |
 
 ---
 
@@ -57,7 +57,7 @@ Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_
 | p. 29–30 | Concept 9 Basic (`L1975–L1988`) | Uses placeholder `readTemp()`, `readHum()`, `print()`. | Labeled clearly as a pseudocode sketch pointing to `01_basic/6a_mutexes/` for a runnable demo. | **Fixed** |
 | p. 42–43 | Concept 8 Int (`L1790–L1815`) | `sharedTemp` written/read without a mutex (relies strictly on binary semaphore + 2 s wait). | Updated status note warning it is safe only because producer waits `2000 ms`, and recommending a queue or mutex. | **Fixed** |
 | p. 60–61, p. 69 | Appendix A (`L2515–L2525`) | Didn't note `pdPASS == pdTRUE == 1` (relevant to `4a_queues.ino`). | Added parenthetical note under Appendix A clarifying both equal `1` and `pdTRUE` is convention for Receive/Take/Give. | **Fixed** |
-| p. 67–68 | Part 6 (Timers) | `xTimerStart(ledTimer, 0);` return value wasn't checked. | Added `if (xTimerStart(ledTimer, 0) != pdPASS) { Serial.println("Timer start failed"); }`. **Remaining:** PDF `setup()` on p. 67 omits `Serial.begin(115200);`. | **Not fixed** *(missing `Serial.begin` on p. 67)* |
+| p. 67–68 | Part 6 (Timers) | `xTimerStart(ledTimer, 0);` return value wasn't checked. | Added `Serial.begin(115200);` to `setup()` on p. 67 and checked `if (xTimerStart(ledTimer, 0) != pdPASS) { Serial.println("Timer start failed"); }` on p. 68 (re-compiled cleanly). | **Fixed** |
 | *(whole doc)* | `L3`, `L16–L29`, `L2607` | `docs/FreeRTOS_Study_Guide.md` uses older 1–10 numbering and mentions `TickZero-FreeRTOS-Single-File.html` (not in repo). | Added **Archived Earlier Edition (1–10 Concept Order)** banner at the top linking to the current Parts 0–7 PDF. | **Fixed** |
 
 ---
@@ -77,6 +77,6 @@ All 10 modified full code examples compiled with `--fqbn esp32:esp32:esp32` (`ex
 | `ex07_2c_button_isr` | Concept 2c / Part 6 (button ISR) | PASS | 273,652 B (20%) | 22,604 B (6%) |
 | `ex08_3c_starvation` | Concept 3c (Core 1, prio `3` vs `1`, `2048` B) | PASS | 269,324 B (20%) | 22,116 B (6%) |
 | `ex09_6c_recursive_mutex` | Concept 6c (`Serial.print(" hum=");`) | PASS | 269,836 B (20%) | 22,124 B (6%) |
-| `ex10_part6_timer` | Part 6 Timer *(compiled with `Serial.begin(115200)` added)* | PASS | 272,040 B (20%) | 22,116 B (6%) |
+| `ex10_part6_timer` | Part 6 Timer (matches PDF p. 67–68 with `Serial.begin(115200)`) | PASS | 272,040 B (20%) | 22,116 B (6%) |
 
 *(2-line skeleton snippets `1b` and `3a` are not standalone programs and were not compiled separately.)*
