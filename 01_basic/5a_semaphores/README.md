@@ -1,23 +1,38 @@
-# Lab 05 — Binary Semaphores
+# Lab 5a — Binary Semaphores
 
-Uses a **binary semaphore** to synchronize a **Giver task** and a **Taker task** (event signaling, no data payload).
+Synchronizes a **Giver** task and a **Taker** task using a binary semaphore (event signaling with no data payload).
 
-## Hardware
-Standalone ESP32-DevKitC (no external wiring — Serial output only).
+## Problem
+Sometimes one task only needs to tell another task *"an event happened — run now"*, without sending any number or struct. How do you wake a waiting task with zero polling?
 
-## Key FreeRTOS APIs
-- `xSemaphoreCreateBinary()` — creates an empty binary semaphore (checked for `NULL`)
-- `xSemaphoreGive(syncSem)` — signals the event every 1 s
-- `xSemaphoreTake(syncSem, portMAX_DELAY)` — blocks until signaled
+## Predict
+Before uploading, answer:
+1. Does `xSemaphoreCreateBinary()` start empty (`0`) or full (`1`)?
+2. Looking at `5a_semaphores.ino`, what prints **after** `Semaphore Created Successfully`?
+3. If `vGiverTask` calls `xSemaphoreGive()` twice quickly before `vTakerTask` runs, how many times does `Event signaled` print?
 
-## Expected Serial Output (`115200` baud)
-```text
-Semaphore Created Successfully
-Event signaled
-Event signaled
-Event signaled
-```
-*(`Event signaled` repeats every 1 second. Optional: add `Serial.println()` inside `vGiverTask` to print both sides of the handshake.)*
+## Run
+- **Wiring:** Standalone ESP32-DevKitC (no external wiring).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Serial Monitor:** `115200` baud.
+- **Expected output *(not yet tested on hardware)*:**
+  ```text
+  Semaphore Created Successfully
+  Event signaled
+  Event signaled
+  Event signaled
+  ```
+  *(`Event signaled` repeats every `1 s`.)*
 
-## How It Works
-Unlike a queue, a binary semaphore carries **no data** — only a signal (empty `0` or available `1`). A task blocked on `Take` uses 0% CPU until another task (or an ISR in Advanced labs) calls `Give`.
+## Why
+- `xSemaphoreCreateBinary()` creates a 0/1 token that starts **empty** (`0`), checked for `NULL` before creating tasks (each with a `2048`-**byte** stack).
+- `vTakerTask` blocks inside `xSemaphoreTake(syncSem, portMAX_DELAY)` using 0% CPU until signaled.
+- Every `1 s`, `vGiverTask` calls `xSemaphoreGive(syncSem)`, waking `vTakerTask` to print `"Event signaled"`.
+- Unlike a queue, a binary semaphore carries **no data** and does not count multiple back-to-back events.
+
+## Break it
+*(Results below are predicted, **not yet tested on hardware**.)*
+1. **Call `xSemaphoreGive(syncSem)` twice in a row before `vTaskDelay(1000)`** (while `vTakerTask` sleeps `2000 ms` per loop):
+   - *Predicted result:* Only **one** token is held (`0` or `1`); extra gives are lost until taken (a counting semaphore or queue is needed to count events).
+2. **Use `syncSem` before checking `syncSem == NULL` on a failed create:**
+   - *Predicted result:* Dereferencing a `NULL` semaphore handle crashes/aborts the ESP32.

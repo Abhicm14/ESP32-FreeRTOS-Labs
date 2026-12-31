@@ -1,24 +1,39 @@
-# Lab 04 — Queues (Producer / Consumer)
+# Lab 4a — Queues (Producer / Consumer)
 
-Passes integer values safely from a **producer task** to a **consumer task** using a FreeRTOS queue.
+Passes integer values from `vProducerTask` to `vConsumerTask` using a FreeRTOS FIFO queue.
 
-## Hardware
-Standalone ESP32-DevKitC (no external wiring — Serial output only).
+## Problem
+If one task produces numbers and another task prints them, sharing a global variable risks missing values or reading half-updated data. How do you pass values safely between tasks?
 
-## Key FreeRTOS APIs
-- `xQueueCreate(5, sizeof(int))` — creates a queue holding up to 5 integers (checked for `NULL`)
-- `xQueueSend(dataQueue, &value, portMAX_DELAY)` — sends a copy of `value`
-- `xQueueReceive(dataQueue, &received, portMAX_DELAY)` — blocks with 0% CPU until an item arrives
+## Predict
+Before uploading, answer:
+1. Does `xQueueReceive(..., portMAX_DELAY)` waste CPU checking the queue while it is empty?
+2. What numbers will print, and how often?
+3. Does `vProducerTask` send a pointer to `value` or a **copy** of `value`?
 
-## Expected Serial Output (`115200` baud)
-```text
-Queue is Created Successfully
-Received : 0
-Received : 1
-Received : 2
-Received : 3
-```
-*(One new number every 1 second.)*
+## Run
+- **Wiring:** Standalone ESP32-DevKitC (no external wiring).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Serial Monitor:** `115200` baud.
+- **Expected output *(not yet tested on hardware)*:**
+  ```text
+  Queue is Created Successfully
+  Received : 0
+  Received : 1
+  Received : 2
+  Received : 3
+  ```
+  *(One new number every `1 s`.)*
 
-## How It Works
-Using `portMAX_DELAY` prevents busy-waiting in `vConsumerTask` so the scheduler only wakes it when `vProducerTask` pushes a new item. Queues copy data by value, avoiding shared-variable race conditions.
+## Why
+- `xQueueCreate(5, sizeof(int))` allocates a queue for up to 5 integers and is checked for `NULL` before creating tasks (each with a `2048`-**byte** stack).
+- `xQueueSend()` **copies** the integer into the queue buffer, so `value++` in the producer cannot corrupt what the consumer receives.
+- `xQueueReceive(..., portMAX_DELAY)` puts `vConsumerTask` into the **Blocked** state until an item arrives (zero polling).
+- *Note:* `4a_queues.ino` checks `== pdPASS` on `xQueueReceive()`. In FreeRTOS both `pdPASS` and `pdTRUE` equal `1`, though `pdTRUE` is the conventional constant for `Receive`/`Take`.
+
+## Break it
+*(Results below are predicted, **not yet tested on hardware**.)*
+1. **Change `xQueueCreate(5, sizeof(int))` to `xQueueCreate(5, sizeof(uint8_t))`:**
+   - *Predicted result:* Queue copies only 1 byte per item, so numbers wrap/truncate past `255` (and on little-endian ESP32 read garbage upper bytes if not matched).
+2. **Change `portMAX_DELAY` in `xQueueReceive()` to `0`:**
+   - *Predicted result:* `vConsumerTask` never blocks, spinning continuously at `100%` of its CPU turn (polling) and starving idle/other equal-priority work.

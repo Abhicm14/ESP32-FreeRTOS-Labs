@@ -1,42 +1,41 @@
 # Lab 2a — Context Switch (Basic)
 
-Shows **how FreeRTOS switches between two tasks** using simple code and two private counters.
+Shows how the FreeRTOS kernel switches between two equal-priority tasks sharing **Core 1**, each with its own private counter.
 
 ![How a Context Switch Works](context_switch_2a.png)
 
-## Hardware
-Standalone ESP32-DevKitC (no wiring needed — Serial Monitor at `115200` baud).
+## Problem
+When two tasks share one CPU core, how can Task A pause mid-job, let Task B run, and later continue without losing its own local variable?
 
-## Plain-Text Explanation (Step by Step)
-1. **Two tasks, one CPU core, two private stacks:** Both tasks are pinned to **Core 1** using `xTaskCreatePinnedToCore(..., 1)` so they genuinely share one core instead of running in parallel on Cores 0 and 1. `vTaskA` owns `countA` and `vTaskB` owns `countB` — they never share a variable.
-2. **Task A runs:** It adds 1 to `countA`, prints it, and calls `vTaskDelay(pdMS_TO_TICKS(100))`.
-3. **Switch happens automatically:** You do **not** call any switch API. The FreeRTOS kernel saves Task A's CPU registers and stack pointer onto Task A's stack.
-4. **Task B runs:** The kernel restores Task B's saved state. Task B adds 1 to `countB`, prints it, and sleeps for `300 ms`.
-5. **Back to Task A:** After `100 ms`, the kernel restores Task A right where it stopped. `countA` continues from `1` to `2` (never resets to `0`).
+## Predict
+Before uploading, answer:
+1. Both tasks run at priority `1` on Core 1 — `Task A` delays `100 ms`, `Task B` delays `300 ms`. Roughly how many times does `Task A` print for each `Task B` print?
+2. Does `countA` reset back to `0` after `Task B` runs?
+3. When both tasks wake on the same tick (`0 ms`, `300 ms`), is the print order between `Task A` and `Task B` guaranteed?
 
-## Simple Text Timeline
-```text
-0 ms    : Task A prints 1 -> blocks 100 ms
-0 ms    : Task B prints 1 -> blocks 300 ms
-100 ms  : Task A prints 2 -> blocks 100 ms
-200 ms  : Task A prints 3 -> blocks 100 ms
-300 ms  : Task A prints 4, Task B prints 2
-```
+## Run
+- **Wiring:** Standalone ESP32-DevKitC (no external wiring).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Serial Monitor:** `115200` baud.
+- **Expected output *(not yet tested on hardware)*:**
+  ```text
+  Task A: 1
+  Task B: 1
+  Task A: 2
+  Task A: 3
+  Task A: 4
+  Task B: 2
+  ```
+  *(Exact order between `Task A` and `Task B` on shared ticks like `0 ms` and `300 ms` is **not guaranteed** because both have equal priority `1`.)*
 
-## Expected Serial Output (`115200` baud)
-```text
-Task A: 1
-Task B: 1
-Task A: 2
-Task A: 3
-Task A: 4
-Task B: 2
-```
-*(Exact order between `Task A` and `Task B` when both wake on the same tick — such as `0 ms` and `300 ms` — is **not guaranteed**, because both tasks have equal priority `1`. Either line may print first.)*
+## Why
+- Both tasks are pinned to **Core 1** with `xTaskCreatePinnedToCore(..., 1)` so they genuinely share one CPU core instead of running simultaneously on Cores 0 and 1.
+- You do **not** call any context-switch API. When a task calls `vTaskDelay()`, the FreeRTOS kernel saves its CPU registers and stack pointer onto its own private stack (`2048` **bytes**), then restores the other ready task.
+- Because `countA` and `countB` live on separate private stacks, neither resets or overwrites the other.
 
-## What This Proves
-- Both tasks take turns automatically.
-- Each task remembers its own variables when paused and resumed.
-- Calling `vTaskDelay()` is what gives the CPU to other tasks.
-
-*Note: Ready-to-compile Arduino IDE example (ESP32 DevKit) — not yet verified on hardware.*
+## Break it
+*(Results below are predicted, **not yet tested on hardware**.)*
+1. **Replace `xTaskCreatePinnedToCore(..., 1)` with unpinned `xTaskCreate(...)`:**
+   - *Predicted result:* On dual-core ESP32, the two tasks can execute simultaneously on Cores 0 and 1 — so seeing interleaved output no longer proves a single-core context switch.
+2. **Comment out `vTaskDelay(pdMS_TO_TICKS(100))` in `vTaskA`:**
+   - *Predicted result:* `Task A` never voluntarily blocks; on equal priority with time slicing it still prints far faster than `Task B`, flooding Serial and risking starving lower-priority work/watchdog on the core.

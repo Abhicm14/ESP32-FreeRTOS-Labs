@@ -1,25 +1,38 @@
-# Lab 01 — Task Creation
+# Lab 1a — Task Creation
 
-Creates a single FreeRTOS task on ESP32 that blinks an LED every 500 ms and logs its state over Serial.
+Creates one FreeRTOS task that blinks an LED on `GPIO 4` every `500 ms` and logs its state over Serial.
 
-## Wiring
-| Component | ESP32 Pin | Notes |
-| :--- | :--- | :--- |
-| LED (+ resistor) | `GPIO 4` | Active `HIGH` |
+## Problem
+In a single `loop()`, every wait holds up the whole sketch. How do you hand a repeating job (blinking + logging) to the FreeRTOS scheduler so `loop()` stays empty?
 
-## Key FreeRTOS APIs
-- `xTaskCreate()` — spawns the task with its own stack (`1024`) and priority (`1`)
-- `vTaskDelay(pdMS_TO_TICKS(500))` — non-blocking delay that yields the CPU to other tasks
+## Predict
+Before uploading, answer:
+1. If `loop()` is empty, does the LED still blink?
+2. What will print on Serial every `500 ms`?
+3. What unit is `2048` in `xTaskCreate(vLEDTask, "LED Task", 2048, NULL, 1, NULL)` on ESP32 Arduino — bytes or words?
 
-## Expected Output
-- **Hardware:** LED toggles ON for 500 ms, OFF for 500 ms continuously.
-- **Serial Monitor (`115200` baud):**
-  ```text
-  LED ON
-  LED OFF
-  LED ON
-  LED OFF
-  ```
+## Run
+- **Wiring:** LED (+ series resistor) on `GPIO 4` (active `HIGH`).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Serial Monitor:** `115200` baud.
+- **Expected output *(not yet tested on hardware)*:**
+  - LED toggles ON for `500 ms`, OFF for `500 ms`.
+  - Serial prints:
+    ```text
+    LED ON
+    LED OFF
+    LED ON
+    LED OFF
+    ```
 
-## How It Works
-`setup()` creates `vLEDTask` and returns, leaving `loop()` empty. Inside `for (;;)`, `vTaskDelay()` puts the task into the **Blocked** state instead of wasting CPU cycles in a busy wait.
+## Why
+- `setup()` calls `xTaskCreate()` once to register `vLEDTask` with its own private stack and priority `1`, then returns.
+- Inside `for (;;)`, `vTaskDelay(pdMS_TO_TICKS(500))` puts the task into the **Blocked** state instead of spinning the CPU.
+- **Stack size note:** On ESP32 Arduino, the stack size argument (`2048`) is in **bytes** (not words, unlike many upstream FreeRTOS tutorials). `2048` bytes is safer than `1024` bytes when calling `Serial`.
+
+## Break it
+*(Results below are predicted, **not yet tested on hardware**.)*
+1. **Change `for (;;)` so the task returns** (remove the infinite loop).
+   - *Predicted result:* A FreeRTOS task must never return. Returning from a task function causes a crash/abort/watchdog reset.
+2. **Lower stack size from `2048` to `512` bytes** (keeping `Serial.println()`).
+   - *Predicted result:* Stack overflow panic and reboot loop when the task runs.

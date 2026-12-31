@@ -1,43 +1,44 @@
 # Lab 3a — Priorities & Preemption (Basic)
 
-Shows **why priority numbers matter**: a higher-priority task takes the CPU away from a lower-priority task until it blocks.
+Shows how a higher-priority task (`2`) preempts a lower-priority task (`1`) on **Core 1** until it blocks.
 
 ![Priorities and Preemption on Core 1](priorities_preemption_3a.png)
 
-## Hardware
-Standalone ESP32-DevKitC (onboard LED on `GPIO 2`, Serial Monitor at `115200` baud).
+## Problem
+If an urgent sensor task and a low-priority LED task share one CPU core, how do you make sure the urgent task always gets the CPU immediately?
 
-## Plain-Text Explanation (Step by Step)
-1. **Priority is argument 5** in `xTaskCreate()` / `xTaskCreatePinnedToCore()`.
-2. On ESP32 FreeRTOS, **higher number = more important** (`0` is the Idle task; user tasks start at `1`).
-3. Both tasks are pinned to **Core 1** so they share **one** CPU core instead of running side-by-side on two cores.
-4. `vHighTask` (priority `2`) wakes every `1500 ms`, runs short busy work for `500 ms`, then calls `vTaskDelay(1500 ms)`.
-5. While `vHighTask` is busy, `vLowTask` (priority `1`) is **preempted** (paused). It cannot toggle the LED or print until `vHighTask` blocks.
-6. The moment `vHighTask` blocks, `vLowTask` resumes cleanly and prints every `300 ms`.
+## Predict
+Before uploading, answer:
+1. On ESP32 FreeRTOS, does a **higher** priority number mean more important or less important?
+2. While `vHighTask` (priority `2`) runs its `500 ms` busy loop, will `LOW (priority 1) running` print?
+3. What happens to `vLowTask` the instant `vHighTask` calls `vTaskDelay(pdMS_TO_TICKS(1500))`?
 
-*(Why the short `while` loop instead of `delay(500)`? On ESP32 Arduino, `delay()` calls `vTaskDelay()` internally, which would let `vLowTask` run instead of demonstrating preemption.)*
+## Run
+- **Wiring:** Standalone ESP32-DevKitC (onboard LED on `GPIO 2`).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Serial Monitor:** `115200` baud.
+- **Expected output *(not yet tested on hardware)*:**
+  ```text
+  >>> HIGH (priority 2) takes CPU
+  <<< HIGH (priority 2) done
+  LOW (priority 1) running
+  LOW (priority 1) running
+  LOW (priority 1) running
+  LOW (priority 1) running
+  LOW (priority 1) running
+  >>> HIGH (priority 2) takes CPU
+  <<< HIGH (priority 2) done
+  ```
 
-## Simple Text Timeline (Core 1)
-```text
-0 - 500 ms     : HIGH (prio 2) owns Core 1  | LOW (prio 1) is PAUSED
-500 - 2000 ms  : HIGH blocks for 1500 ms    | LOW runs every 300 ms
-2000 - 2500 ms : HIGH (prio 2) preempts     | LOW (prio 1) is PAUSED again
-```
+## Why
+- Priority is argument 5 of `xTaskCreatePinnedToCore()` (`0` is reserved for the Idle task; higher number = higher priority).
+- Both tasks are pinned to **Core 1** with `2048`-**byte** stacks so they compete for one CPU core.
+- The `500 ms` busy loop uses `xTaskGetTickCount()` rather than Arduino `delay(500)` because on ESP32 Arduino `delay()` calls `vTaskDelay()` internally, which would block and let `vLowTask` run instead of demonstrating preemption.
+- Once `vHighTask` blocks for `1500 ms`, `vLowTask` resumes cleanly every `300 ms`.
 
-## Expected Serial Output (`115200` baud)
-```text
->>> HIGH (priority 2) takes CPU
-<<< HIGH (priority 2) done
-LOW (priority 1) running
-LOW (priority 1) running
-LOW (priority 1) running
-LOW (priority 1) running
-LOW (priority 1) running
->>> HIGH (priority 2) takes CPU
-<<< HIGH (priority 2) done
-```
-
-## Quick Experiment
-Swap the priorities (`1` ↔ `2`) and re-upload. Now `LOW` keeps printing every `300 ms` right in the middle of `HIGH`'s work!
-
-*Note: Ready-to-compile Arduino IDE example (ESP32 DevKit).*
+## Break it
+*(Results below are predicted, **not yet tested on hardware**.)*
+1. **Swap the priorities** (`vLowTask` = `2`, `vHighTask` = `1`):
+   - *Predicted result:* `LOW (priority 1) running` keeps printing every `300 ms` right between `>>> HIGH` and `<<< HIGH` because `vLowTask` now preempts `vHighTask`.
+2. **Replace the `while` tick loop with `delay(500)`:**
+   - *Predicted result:* `LOW` prints during the `500 ms` wait because `delay()` yields to FreeRTOS via `vTaskDelay()`.
