@@ -17,4 +17,4 @@ Implements a standard **Green → Yellow → Red** traffic light sequence inside
 - **Hardware:** Cycles continuously: Green (3 s) → Yellow (1 s) → Red (5 s). Only one LED is ON at a time (no Serial output).
 
 ## How It Works
-Every state explicitly sets all three LEDs (`HIGH`/`LOW`) before calling `vTaskDelay()`. See **`03b_traffic_light_helper/`** for a cleaner refactored version using a helper function.
+Every state explicitly sets all three LEDs (`HIGH`/`LOW`) before calling `vTaskDelay()`. See **`02b_traffic_light_helper/`** for a cleaner refactored version using a helper function.
