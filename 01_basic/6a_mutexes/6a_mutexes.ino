@@ -32,6 +32,7 @@ void setup()
     else
     {
         Serial.println("Mutex is Created Successfully");
+        // ESP32 FreeRTOS stack sizes are in BYTES (not words).
         xTaskCreate(vWorkerTask, "Worker 1", 2048, NULL, 1, NULL);
         xTaskCreate(vWorkerTask, "Worker 2", 2048, NULL, 1, NULL);
     }

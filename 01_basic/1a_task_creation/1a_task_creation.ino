@@ -25,7 +25,8 @@ void setup()
 
     Serial.begin(115200);
 
-    xTaskCreate(vLEDTask, "LED Task", 1024, NULL, 1, NULL);
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words). 2048 is safer with Serial.
+    xTaskCreate(vLEDTask, "LED Task", 2048, NULL, 1, NULL);
 }
 
 void loop()

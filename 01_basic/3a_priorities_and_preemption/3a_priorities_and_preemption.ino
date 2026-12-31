@@ -39,7 +39,8 @@ void setup()
 {
     Serial.begin(115200);
 
-    // Pinned to Core 1 so both tasks share one CPU core and preemption is visible
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words).
+    // Pinned to Core 1 so both tasks share one CPU core and preemption is visible.
     xTaskCreatePinnedToCore(vLowTask, "Low", 2048, NULL, 1, NULL, 1);
     xTaskCreatePinnedToCore(vHighTask, "High", 2048, NULL, 2, NULL, 1);
 }

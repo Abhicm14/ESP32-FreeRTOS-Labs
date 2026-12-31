@@ -41,6 +41,7 @@ void setup()
     {
         Serial.println("Semaphore Created Successfully");
 
+        // ESP32 FreeRTOS stack sizes are in BYTES (not words).
         xTaskCreate(vTakerTask, "Taker", 2048, NULL, 1, NULL);
         xTaskCreate(vGiverTask, "Giver", 2048, NULL, 1, NULL);
     }

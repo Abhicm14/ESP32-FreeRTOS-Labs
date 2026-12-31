@@ -44,6 +44,7 @@ void setup()
     else
     {
         Serial.println("Queue is Created Successfully");
+        // ESP32 FreeRTOS stack sizes are in BYTES (not words).
         xTaskCreate(vProducerTask, "Producer", 2048, NULL, 1, NULL);
         xTaskCreate(vConsumerTask, "Consumer", 2048, NULL, 1, NULL);
     }
