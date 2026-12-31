@@ -10,7 +10,7 @@ Multi-task ESP32 system that samples a **DHT11** temperature sensor every 2 seco
 | Mute Button | `GPIO 4` | `INPUT_PULLDOWN` (press to toggle mute) |
 
 ## FreeRTOS Architecture
-| Task | Priority | Stack | Role |
+| Task | Priority | Stack (bytes) | Role |
 | :--- | :---: | :---: | :--- |
 | `vbuttonTask` | 3 | 2048 | Edge-detects mute button every 50 ms, signals `buttonSem` |
 | `vmuteTask` | 2 | 2048 | Waits on `buttonSem`, toggles `mute` safely under `dataMutex` |
@@ -27,4 +27,4 @@ Mute is OFF
 ```
 
 ## How It Works
-Combines **Queue** (sensor → alert data flow), **Binary Semaphore** (button → mute event signaling), **Mutex** (safe shared `mute` and `sharedTemp` access), and **`vTaskDelayUntil`** (drift-free 2 s sampling).
+Combines **Queue** (sensor → alert data flow), **Binary Semaphore** (button → mute event signaling), **Mutex** (safe shared `mute` access between `vmuteTask` and `valertTask`), and **`vTaskDelayUntil`** (drift-free 2 s sampling).
