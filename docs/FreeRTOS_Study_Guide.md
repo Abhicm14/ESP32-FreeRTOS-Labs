@@ -11,7 +11,7 @@
 - Names like `name`, `item`, `taskname` are placeholders inside Blocks — while coding, you choose your own names/values. Concrete names appear only inside complete example programs.
 - Golden rule for types: copy the type from the API signature. Never guess. (All datatypes and return constants: Appendix A in Reference.)
 - Platform: ESP32 DevKit (Arduino) — adjust only pin defines if needed.
-- Honest status: updated code examples matching `PDF_AUDIT.md` were compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
+- Honest status: updated code examples were compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
 
 ## Topics
 

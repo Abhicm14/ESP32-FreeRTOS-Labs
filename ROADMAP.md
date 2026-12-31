@@ -14,7 +14,6 @@ Full folder layout and **Parts 0–7** API checklist matching [FreeRTOS 10 Conce
 ESP32-FreeRTOS-Labs/
 ├── README.md                                   # Quick start (Start here: Lab 1a)
 ├── ROADMAP.md                                  # This file — full tree & API tracker
-├── PDF_AUDIT.md                                # Study guide technical audit
 ├── .gitignore
 ├── resources/
 │   └── FreeRTOS_10_Concepts_Study_Guide.pdf    # 71-page Level-wise FreeRTOS Study Guide (Parts 0–7)
