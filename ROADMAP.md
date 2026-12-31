@@ -36,6 +36,7 @@ ESP32-FreeRTOS-Labs/
 │   ├── 4a_queues/                              # 🛠️ Compiled (HW pending) (xQueueCreate, Send, Receive)
 │   ├── 5a_semaphores/                          # 🛠️ Compiled (HW pending) (Binary semaphore Give/Take)
 │   └── 6a_mutexes/                             # 🛠️ Compiled (HW pending) (Mutex protecting shared data)
+│       └── 6a_mutex_race_demo/                 # 🛠️ Compiled (HW pending) (Dual-core 100k race: with vs without mutex)
 ├── 02_intermediate/                            # Part 2 — Intermediate (Concepts 1b–6b)
 │   ├── 1b_task_parameters/                     # 🛠️ Compiled (HW pending) (Reusing 1 task via pvParameters)
 │   ├── 2b_context_switch/                      # 🛠️ Compiled (HW pending) (queue block points + instant wake, Core 1)
@@ -83,6 +84,7 @@ ESP32-FreeRTOS-Labs/
 | `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | 🛠️ Compiled | Producer/Consumer blocking queue |
 | `01_basic/5a_semaphores` | 5a — Semaphores | `xSemaphoreCreateBinary`, `Give`, `Take` | 🛠️ Compiled | Giver/Taker binary semaphore sync |
 | `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely |
+| `01_basic/6a_mutexes/6a_mutex_race_demo` | 6a — Mutexes (failure demo) | `xTaskCreatePinnedToCore`, `xSemaphoreCreateCounting`, Mutex | 🛠️ Compiled | Dual-core 100k increments with & without mutex |
 
 ### Part 2 — Intermediate (Concepts 1b–6b)
 | Folder | PDF Concept | APIs | Status | Notes |
