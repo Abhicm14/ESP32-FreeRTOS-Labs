@@ -1,4 +1,4 @@
-# Intermediate Lab 01 — Exact Timing APIs
+# Foundation Lab 02c — Exact Timing APIs
 
 Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixed-period scheduling** (`vTaskDelayUntil`) using `xTaskGetTickCount()`.
 
@@ -11,12 +11,12 @@ Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixe
 
 ## Expected Serial Output (`115200` baud)
 ```text
-0
-1000
-2000
-3000
+<t0>
+<t0 + 1000>
+<t0 + 2000>
+<t0 + 3000>
 ```
-*(Exact spacing of `1000` ticks at a 1000 Hz tick rate — the extra 300 ms work/delay inside the loop does NOT push the next wake time to 1300 ms!)*
+*(The first tick count `<t0>` may **not** be `0` because some ticks elapse during boot before `vtimeTask` starts. For example, if `<t0>` is `12`, you'll see `12`, `1012`, `2012`, `3012` — spacing stays locked to `1000` ticks at 1000 Hz, and the extra `300 ms` delay inside the loop does NOT push the next wake time to `+1300`!)*
 
 ## How It Works
 `lastWake` is initialized once before the loop and automatically updated by `vTaskDelayUntil()`. Even when the task spends 300 ms working, the loop stays locked to a 1000 ms schedule.

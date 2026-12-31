@@ -19,7 +19,8 @@ void setup()
 {
     Serial.begin(115200);
 
-    xTaskCreate(vtimeTask, "Exact Ticks", 1024, NULL, 1, NULL);
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words). 2048 is safer with Serial.
+    xTaskCreate(vtimeTask, "Exact Ticks", 2048, NULL, 1, NULL);
 }
 
 void loop()
