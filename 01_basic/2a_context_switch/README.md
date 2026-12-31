@@ -15,10 +15,10 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** Standalone ESP32-DevKitC (no external wiring).
-- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled).
-- **Status:** Passed in EWsim simulation; not tested on ESP32 hardware.
+- **Board:** `ESP32 Dev Module` (`ESP32-D0WD-V3`, Arduino-ESP32 **3.3.12**).
+- **Status:** Hardware tested — passed on `ESP32-D0WD-V3` (both tasks reported **Core 1**).
 - **Serial Monitor:** `115200` baud.
-- **Expected output *(not tested on ESP32 hardware)*:**
+- **Expected output *(passed on hardware)*:**
   ```text
   Task A: 1
   Task B: 1

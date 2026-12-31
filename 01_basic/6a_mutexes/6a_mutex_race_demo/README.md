@@ -13,10 +13,10 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** Standalone ESP32-DevKitC (no external wiring).
-- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled).
-- **Status:** Passed in EWsim simulation; not tested on ESP32 hardware.
+- **Board:** `ESP32 Dev Module` (`ESP32-D0WD-V3`, Arduino-ESP32 **3.3.12**).
+- **Status:** Hardware tested — passed on `ESP32-D0WD-V3`. Across 5 runs, `WITHOUT mutex` gave **`101118` to `101184`** (may differ on other boards); `WITH mutex` gave **`200000`** every run.
 - **Serial Monitor:** `115200` baud.
-- **Expected output *(not tested on ESP32 hardware)*:**
+- **Expected output *(passed on hardware; observed `WITHOUT mutex` range `101118–101184` across 5 runs on `ESP32-D0WD-V3`)*:**
   ```text
   Dual-Core Mutex Race Demo (Core 0 + Core 1)
   Expected total: 200000

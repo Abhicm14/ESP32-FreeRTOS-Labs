@@ -1,6 +1,7 @@
 // Lab: Basic 3a - Priorities & Preemption (ESP32 + FreeRTOS)
 // Concept: Higher priority number wins the CPU and preempts lower tasks
 // Hardware: Standalone ESP32-DevKitC (onboard LED on GPIO 2, Serial: 115200 baud)
+// Status: Passed on ESP32-D0WD-V3 (Arduino-ESP32 3.3.12); onboard LED blinked.
 
 const int LED_PIN = 2;
 

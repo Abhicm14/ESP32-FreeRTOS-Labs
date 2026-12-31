@@ -1,5 +1,6 @@
 // Lab: Basic 4a - Queues (ESP32 + FreeRTOS)
 // Concept: xQueueCreate(), xQueueSend(), xQueueReceive()
+// Status: Passed on ESP32-D0WD-V3 (Arduino-ESP32 3.3.12); values arrived in order.
 
 QueueHandle_t dataQueue = NULL;
 

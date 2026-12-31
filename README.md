@@ -14,7 +14,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
    - **[5a — Binary Semaphores](01_basic/5a_semaphores/README.md):** Task-to-task event signaling
    - **[6a — Mutexes](01_basic/6a_mutexes/README.md):** Protecting shared data
 
-> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). Labs **5a**, **2a**, **3a**, and the **6a mutex race demo** passed in **EWsim simulation**. **Hardware testing is still pending** — all expected Serial outputs and "Break it" results are marked accordingly.
+> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **Hardware tested (passed on `ESP32-D0WD-V3`):** **`1a_task_creation`** *(Serial checked; LED tested on onboard `GPIO 2` in a temp copy, external `GPIO 4` not tested)*, **`2a_context_switch`** *(both tasks reported Core 1)*, **`3a_priorities_and_preemption`** *(onboard LED blinked)*, **`4a_queues`** *(values in order)*, **`5a_semaphores`**, and **`6a_mutex_race_demo`** *(5 runs without mutex: `101118–101184`; with mutex: `200000` every run)*. **Not tested on hardware:** everything else (including plain `6a_mutexes`, both projects, and the `1a` practice solutions). All "Break it" predictions remain untested.
 
 ---
 

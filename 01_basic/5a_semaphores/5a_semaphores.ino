@@ -1,5 +1,6 @@
 // Lab: Basic 5a - Binary Semaphores (ESP32 + FreeRTOS)
 // Concept: xSemaphoreCreateBinary(), xSemaphoreGive(), xSemaphoreTake()
+// Status: Passed on ESP32-D0WD-V3 (Arduino-ESP32 3.3.12).
 
 SemaphoreHandle_t syncSem = NULL;
 

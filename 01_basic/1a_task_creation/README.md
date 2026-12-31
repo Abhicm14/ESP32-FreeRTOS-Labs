@@ -13,9 +13,10 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** LED (+ series resistor) on `GPIO 4` (active `HIGH`).
-- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Board:** `ESP32 Dev Module` (`ESP32-D0WD-V3`, Arduino-ESP32 **3.3.12**).
+- **Status:** Hardware tested — passed on `ESP32-D0WD-V3` (Serial output checked; LED blink checked on the onboard LED `GPIO 2` in a temporary copy). **External LED on `GPIO 4` not tested.**
 - **Serial Monitor:** `115200` baud.
-- **Expected output *(not yet tested on hardware)*:**
+- **Expected output *(Serial passed on hardware; LED verified on onboard `GPIO 2` only, not external `GPIO 4`)*:**
   - LED toggles ON for `500 ms`, OFF for `500 ms`.
   - Serial prints:
     ```text

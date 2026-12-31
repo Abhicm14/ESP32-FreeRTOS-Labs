@@ -1,6 +1,7 @@
 // Lab: Basic 2a - Context Switch (ESP32 + FreeRTOS)
 // Concept: Kernel saves & restores each task's state (registers + stack)
 // Hardware: Standalone ESP32-DevKitC (Serial Monitor: 115200 baud)
+// Status: Passed on ESP32-D0WD-V3 (Arduino-ESP32 3.3.12); both tasks reported Core 1.
 
 void vTaskA(void *pvParameter)
 {

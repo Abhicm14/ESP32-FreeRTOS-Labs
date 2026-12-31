@@ -13,9 +13,10 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** Standalone ESP32-DevKitC (no external wiring).
-- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Board:** `ESP32 Dev Module` (`ESP32-D0WD-V3`, Arduino-ESP32 **3.3.12**).
+- **Status:** Hardware tested — passed on `ESP32-D0WD-V3` (values arrived in order).
 - **Serial Monitor:** `115200` baud.
-- **Expected output *(not yet tested on hardware)*:**
+- **Expected output *(passed on hardware)*:**
   ```text
   Queue is Created Successfully
   Received : 0

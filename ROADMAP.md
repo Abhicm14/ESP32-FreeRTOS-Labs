@@ -2,9 +2,9 @@
 
 Full folder layout and **Parts 0–7** API checklist matching [FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf).
 
-> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **Hardware testing is pending.** Planned labs are tracked below and added as they are implemented.
+> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **6 labs passed on `ESP32-D0WD-V3` hardware:** `1a_task_creation` *(external `GPIO 4` LED not tested)*, `2a_context_switch`, `3a_priorities_and_preemption`, `4a_queues`, `5a_semaphores`, and `6a_mutex_race_demo`. Everything else (including plain `6a_mutexes`, both projects, and practice solutions) is **not tested on hardware**. Planned labs are tracked below and added as they are implemented.
 
-*Status key: `🛠️ Compiled` = compiles with Arduino-ESP32 **3.3.12** (`esp32:esp32:esp32`), hardware testing pending · `⏳ Pending` = in progress · `⬜ Planned` = not yet implemented.*
+*Status key: `✅ HW tested` = passed on `ESP32-D0WD-V3` (Arduino-ESP32 **3.3.12**; "Break it" predictions untested) · `🛠️ Compiled` = compiles with Arduino-ESP32 **3.3.12** (`esp32:esp32:esp32`), not tested on hardware · `⏳ Pending` = in progress · `⬜ Planned` = not yet implemented.*
 
 ---
 
@@ -30,13 +30,13 @@ ESP32-FreeRTOS-Labs/
 │   ├── 03b_task_yield_and_delete/              # ⬜ Planned (Concept 3 — taskYIELD, vTaskDelete)
 │   └── 03c_task_state_debug/                   # ⬜ Planned (Concept 3 — eTaskGetState)
 ├── 01_basic/                                   # Part 1 — Basic (Concepts 1a–6a)
-│   ├── 1a_task_creation/                       # 🛠️ Compiled (HW pending) (xTaskCreate, vTaskDelay)
-│   ├── 2a_context_switch/                      # 🛠️ Compiled (HW pending) (2 tasks, private stack counters, Core 1)
-│   ├── 3a_priorities_and_preemption/           # 🛠️ Compiled (HW pending) (prio 2 preempts prio 1 on Core 1)
-│   ├── 4a_queues/                              # 🛠️ Compiled (HW pending) (xQueueCreate, Send, Receive)
-│   ├── 5a_semaphores/                          # 🛠️ Compiled (HW pending) (Binary semaphore Give/Take)
+│   ├── 1a_task_creation/                       # ✅ HW tested (GPIO 2 temp copy; ext GPIO 4 untested) (xTaskCreate, vTaskDelay)
+│   ├── 2a_context_switch/                      # ✅ HW tested (both tasks Core 1) (2 tasks, private stack counters, Core 1)
+│   ├── 3a_priorities_and_preemption/           # ✅ HW tested (onboard LED blinked) (prio 2 preempts prio 1 on Core 1)
+│   ├── 4a_queues/                              # ✅ HW tested (values in order) (xQueueCreate, Send, Receive)
+│   ├── 5a_semaphores/                          # ✅ HW tested (Binary semaphore Give/Take)
 │   └── 6a_mutexes/                             # 🛠️ Compiled (HW pending) (Mutex protecting shared data)
-│       └── 6a_mutex_race_demo/                 # 🛠️ Compiled (HW pending) (Dual-core 100k race: with vs without mutex)
+│       └── 6a_mutex_race_demo/                 # ✅ HW tested (101118–101184 vs 200000) (Dual-core 100k race: with vs without mutex)
 ├── 02_intermediate/                            # Part 2 — Intermediate (Concepts 1b–6b)
 │   ├── 1b_task_parameters/                     # 🛠️ Compiled (HW pending) (Reusing 1 task via pvParameters)
 │   ├── 2b_context_switch/                      # 🛠️ Compiled (HW pending) (queue block points + instant wake, Core 1)
@@ -78,13 +78,13 @@ ESP32-FreeRTOS-Labs/
 ### Part 1 — Basic (Concepts 1a–6a)
 | Folder | PDF Concept | APIs | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | 🛠️ Compiled | LED blink task (GPIO 4) |
-| `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | 🛠️ Compiled | Two tasks with private stack counters (Core 1) |
-| `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | 🛠️ Compiled | Priority 2 preempts priority 1 (Core 1) |
-| `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | 🛠️ Compiled | Producer/Consumer blocking queue |
-| `01_basic/5a_semaphores` | 5a — Semaphores | `xSemaphoreCreateBinary`, `Give`, `Take` | 🛠️ Compiled | Giver/Taker binary semaphore sync |
-| `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely |
-| `01_basic/6a_mutexes/6a_mutex_race_demo` | 6a — Mutexes (failure demo) | `xTaskCreatePinnedToCore`, `xSemaphoreCreateCounting`, Mutex | 🛠️ Compiled | Dual-core 100k increments with & without mutex |
+| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | LED blink task (repo `GPIO 4`; tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested) |
+| `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | ✅ HW tested | Two tasks with private stack counters (both reported Core 1) |
+| `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | ✅ HW tested | Priority 2 preempts priority 1 (Core 1; onboard LED blinked) |
+| `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | ✅ HW tested | Producer/Consumer blocking queue (values arrived in order) |
+| `01_basic/5a_semaphores` | 5a — Semaphores | `xSemaphoreCreateBinary`, `Give`, `Take` | ✅ HW tested | Giver/Taker binary semaphore sync |
+| `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely *(not tested on hardware)* |
+| `01_basic/6a_mutexes/6a_mutex_race_demo` | 6a — Mutexes (failure demo) | `xTaskCreatePinnedToCore`, `xSemaphoreCreateCounting`, Mutex | ✅ HW tested | Dual-core 100k: 5 runs without mutex `101118–101184`; with mutex `200000` |
 
 ### Part 2 — Intermediate (Concepts 1b–6b)
 | Folder | PDF Concept | APIs | Status | Notes |
