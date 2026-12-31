@@ -33,8 +33,10 @@ void vTaskB(void *pvParameter)
 void setup()
 {
     Serial.begin(115200);
-    xTaskCreate(vTaskA, "TaskA", 2048, NULL, 1, NULL);
-    xTaskCreate(vTaskB, "TaskB", 2048, NULL, 1, NULL);
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words).
+    // Pinned to Core 1 so both tasks share one CPU core and truly context-switch.
+    xTaskCreatePinnedToCore(vTaskA, "TaskA", 2048, NULL, 1, NULL, 1);
+    xTaskCreatePinnedToCore(vTaskB, "TaskB", 2048, NULL, 1, NULL, 1);
 }
 
 void loop()

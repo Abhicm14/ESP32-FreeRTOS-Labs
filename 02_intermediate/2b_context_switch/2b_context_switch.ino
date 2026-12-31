@@ -41,9 +41,11 @@ void setup()
     Serial.begin(115200);
     tempQueue = xQueueCreate(5, sizeof(float));
 
-    // Priority 2 > 1 makes Display wake right inside xQueueSend()
-    xTaskCreate(vSensorTask, "Sensor", 2048, NULL, 1, NULL);
-    xTaskCreate(vDisplayTask, "Display", 2048, NULL, 2, NULL);
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words).
+    // Pinned to Core 1 so both tasks share one CPU core.
+    // Priority 2 > 1 guarantees Display preempts Sensor right inside xQueueSend().
+    xTaskCreatePinnedToCore(vSensorTask, "Sensor", 2048, NULL, 1, NULL, 1);
+    xTaskCreatePinnedToCore(vDisplayTask, "Display", 2048, NULL, 2, NULL, 1);
 }
 
 void loop()
