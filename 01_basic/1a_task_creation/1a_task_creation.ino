@@ -1,4 +1,4 @@
-// Lab: Basic 01 - Task Creation (ESP32 + FreeRTOS)
+// Lab: Basic 1a - Task Creation (ESP32 + FreeRTOS)
 // Concept: xTaskCreate(), vTaskDelay(), pdMS_TO_TICKS()
 // Hardware: LED on GPIO 4
 int LEDPin = 4;

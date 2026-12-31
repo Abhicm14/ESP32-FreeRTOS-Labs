@@ -1,4 +1,4 @@
-// Lab: Basic 05 - Binary Semaphores (ESP32 + FreeRTOS)
+// Lab: Basic 5a - Binary Semaphores (ESP32 + FreeRTOS)
 // Concept: xSemaphoreCreateBinary(), xSemaphoreGive(), xSemaphoreTake()
 
 SemaphoreHandle_t syncSem = NULL;

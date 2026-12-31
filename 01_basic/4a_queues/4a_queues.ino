@@ -1,4 +1,4 @@
-// Lab: Basic 04 - Queues (ESP32 + FreeRTOS)
+// Lab: Basic 4a - Queues (ESP32 + FreeRTOS)
 // Concept: xQueueCreate(), xQueueSend(), xQueueReceive()
 
 QueueHandle_t dataQueue = NULL;

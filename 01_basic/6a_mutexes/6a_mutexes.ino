@@ -1,4 +1,4 @@
-// Lab: Basic 06 - Mutexes (ESP32 + FreeRTOS)
+// Lab: Basic 6a - Mutexes (ESP32 + FreeRTOS)
 // Concept: xSemaphoreCreateMutex(), protecting shared resources across tasks
 
 SemaphoreHandle_t resourceMutex = NULL;

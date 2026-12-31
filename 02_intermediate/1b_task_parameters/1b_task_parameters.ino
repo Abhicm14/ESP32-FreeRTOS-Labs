@@ -1,4 +1,4 @@
-// Lab: Basic 02 - Reusing One Task Function with pvParameters (ESP32 + FreeRTOS)
+// Lab: Intermediate 1b - Reusing One Task Function with pvParameters (ESP32 + FreeRTOS)
 // Hardware: LED1 on GPIO 2, LED2 on GPIO 4
 
 uint8_t led1Pin = 2;
