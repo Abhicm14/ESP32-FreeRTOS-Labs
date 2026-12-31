@@ -4,6 +4,16 @@ Shows **exactly when** FreeRTOS switches tasks in real programs: whenever a task
 
 ![Context Switches Happen at Block Points](context_switch_block_points_2b.png)
 
+## Concept Explanation *(from Study Guide — Concept 5 Intermediate: Switch Triggers)*
+- In real FreeRTOS programs, context switches happen mostly at **blocking points** — not from manual polling loops.
+
+**When the kernel switches tasks:**
+1. A running task **blocks** on a delay, queue wait, semaphore wait, or mutex.
+2. A running task voluntarily calls `taskYIELD()`.
+3. A **tick interrupt** or event wakes a higher-priority task (preemption).
+
+On ESP32, pinning both tasks to **Core 1** lets you observe the instant switch from `vSensorTask` (priority `1`) to `vDisplayTask` (priority `2`) the moment `xQueueSend()` puts data into the queue.
+
 ## Hardware
 Standalone ESP32-DevKitC (no wiring needed — Serial Monitor at `115200` baud).
 

@@ -2,6 +2,23 @@
 
 Implements a standard **Green → Yellow → Red** traffic light sequence inside a FreeRTOS task using only the `1a` APIs (`xTaskCreate` + `vTaskDelay`).
 
+## Concept Explanation *(from Study Guide — Concepts 2 & 10: Non-Blocking Timing & Tick)*
+- Busy-waiting wastes CPU while doing nothing. A task should **block on time** so other tasks can use the CPU.
+- FreeRTOS counts time in **ticks** (a timer interrupt firing every **1 ms** by default on ESP32 Arduino, `configTICK_RATE_HZ = 1000`).
+
+**Block 1 — Convert milliseconds to ticks:**
+```cpp
+pdMS_TO_TICKS(ms) // returns TickType_t (500 ms -> 500 ticks at 1000 Hz)
+```
+- Always convert with `pdMS_TO_TICKS()` instead of passing raw numbers.
+
+**Block 2 — Non-blocking delay:**
+```cpp
+vTaskDelay(pdMS_TO_TICKS(ms));
+```
+- Takes one argument (how long to sleep) and returns nothing.
+- The task moves to **Blocked** so other ready tasks can run.
+
 ## Wiring
 | LED | ESP32 Pin | Duration |
 | :--- | :--- | :---: |

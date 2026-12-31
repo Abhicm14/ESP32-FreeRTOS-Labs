@@ -4,6 +4,18 @@ Shows how a higher-priority task (`2`) preempts a lower-priority task (`1`) on *
 
 ![Priorities and Preemption on Core 1](priorities_preemption_3a.png)
 
+## Concept Explanation *(from Study Guide — Concept 6: Priorities & Preemption)*
+- **Priority** is an importance number passed as argument 5 of `xTaskCreate()` / `xTaskCreatePinnedToCore()`.
+- On ESP32 FreeRTOS, **higher number = higher importance**. (`0` is reserved for the Idle task; user tasks start at `1`.)
+- A running low-priority task is **preempted** immediately when a higher-priority task becomes ready.
+
+**Block 1 — Priority levels:**
+- Small projects usually need only priorities `1`, `2`, `3`.
+
+**Block 2 — Preemption & time slicing:**
+- High task wakes → low task stops mid-line → low task resumes later with zero lost work.
+- Equal-priority ready tasks alternate via tick-based **time slicing** (`configUSE_TIME_SLICING == 1` on ESP32 Arduino), plus block/yield points.
+
 ## Problem
 If an urgent sensor task and a low-priority LED task share one CPU core, how do you make sure the urgent task always gets the CPU immediately?
 

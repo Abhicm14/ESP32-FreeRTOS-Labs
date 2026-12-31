@@ -65,6 +65,9 @@ ESP32-FreeRTOS-Labs/
 │   └── 6c_recursive_and_static_mutex/          # ⬜ Planned (Recursive & static mutex, Delete)
 ├── 04_interrupts_and_timers/                   # Part 6 — Interrupts & Software Timers
 │   └── 01_software_timers/                     # ⬜ Planned (xTimerCreate, Start, Stop)
+├── practice_questions/                         # Topic-wise practice exercises & solutions
+│   ├── README.md                               # Index of practice sets
+│   └── 1a_task_creation/                       # 🛠️ Compiled (6 levels + solutions, HW pending)
 └── projects/                                   # Applied multi-task applications
     ├── 01_temperature_alert_system/            # 🛠️ Compiled (HW pending)
     ├── 02_home_security_alarm_fsm/             # 🛠️ Compiled (HW pending)
@@ -84,7 +87,7 @@ ESP32-FreeRTOS-Labs/
 ### Basic (`01_basic/`) — Follow Top to Bottom
 | Folder | PDF Concept | APIs | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | Repo `GPIO 4`; LED tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested |
+| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | Repo `GPIO 4`; LED tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested · [Practice](practice_questions/1a_task_creation/PRACTICE.md) |
 | `01_basic/traffic_light_timing` | 2 & 4 — Timing | `xTaskCreate`, `pdMS_TO_TICKS`, `vTaskDelay` | 🛠️ Compiled | Green (4), Yellow (2), Red (5) — reuses `1a` APIs only |
 | `01_basic/traffic_light_helper` | 2 & 4 — Timing | `setTrafficLights(g, y, r)` | 🛠️ Compiled | Helper-function refactor |
 | `01_basic/core_id` | 1 — Core Reality | `xPortGetCoreID` *(`getCoreID` note)* | 🛠️ Compiled | Two unpinned tasks; record whichever core your board reports |

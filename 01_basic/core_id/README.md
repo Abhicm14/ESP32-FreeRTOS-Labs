@@ -2,6 +2,17 @@
 
 Creates two **unpinned** tasks and prints which ESP32 core (`0` or `1`) runs each one — preparing you to understand why Lab `2a` pins tasks to Core 1 and how core assignment works later in `03_advanced/`.
 
+## Concept Explanation *(from Study Guide — Concept 1 Advanced: Two Cores & Core ID)*
+- Inside any single core, only **one instruction stream** runs at a time.
+- The **ESP32 has 2 cores** (`Core 0` and `Core 1`), so two tasks can truly run at the exact same instant — one per core.
+- Single-core rules still apply inside each core.
+
+**Core ID line:**
+```cpp
+int core = xPortGetCoreID(); // returns 0 or 1 (same as Arduino getCoreID() on ESP32)
+```
+- Use this to **prove** which core is running your code before you learn core pinning (`xTaskCreatePinnedToCore`).
+
 ## Problem
 An ESP32 has **two** CPU cores (`Core 0` and `Core 1`). When you create tasks with `xTaskCreate()` (without pinning), how do you see which core is actually running each task?
 

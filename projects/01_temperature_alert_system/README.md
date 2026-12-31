@@ -2,6 +2,13 @@
 
 Multi-task ESP32 system that samples a **DHT11** temperature sensor every 2 seconds, triggers threshold-based LED alerts, and supports a **mute button**.
 
+## Concept Explanation *(Putting Basic + Intermediate Together)*
+Each FreeRTOS primitive in this project solves **one specific job** — never mix them up:
+- **Queue (`tempQueue`):** passes temperature *data* safely from `vsensorTask` → `valertTask` (FIFO copy, no shared float).
+- **Binary Semaphore (`buttonSem`):** carries a *signal only* (no data) when the mute button edge is detected.
+- **Mutex (`dataMutex`):** protects the shared `mute` flag between `vmuteTask` (writer) and `valertTask` (reader) with ownership locking.
+- **`vTaskDelayUntil()`:** keeps DHT11 sampling locked to a steady `2 s` schedule without drift.
+
 ## Wiring
 | Component | ESP32 Pin | Notes |
 | :--- | :--- | :--- |

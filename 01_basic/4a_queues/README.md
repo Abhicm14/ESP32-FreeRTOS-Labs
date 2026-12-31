@@ -2,6 +2,15 @@
 
 Passes integer values from `vProducerTask` to `vConsumerTask` using a FreeRTOS FIFO queue.
 
+## Concept Explanation *(from Study Guide — Concept 7: Queues)*
+- A **queue** is a fixed-length **FIFO mailbox** (first in, first out).
+- `Send` **copies** data in; `Receive` **copies** data out — tasks communicate safely without sharing global variables.
+
+**Block 1 — Handle variable:** `QueueHandle_t name;` (global ID card; declaration alone creates nothing).  
+**Block 2 — Create:** `name = xQueueCreate(length, sizeof(itemType));` (check `!= NULL` before starting tasks).  
+**Block 3 — Send:** `xQueueSend(name, &item, ticksToWait);` (arg 2 is an address `&item`; returns `pdPASS` if sent or `errQUEUE_FULL` / `pdFALSE` on timeout).  
+**Block 4 — Receive:** `xQueueReceive(name, &item, ticksToWait)` (arg 2 is `&item`; returns `pdTRUE` when copied, `pdFALSE` on timeout — read your variable only after success).
+
 ## Problem
 If one task produces numbers and another task prints them, sharing a global variable risks missing values or reading half-updated data. How do you pass values safely between tasks?
 

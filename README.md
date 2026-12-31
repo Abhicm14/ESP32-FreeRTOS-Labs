@@ -24,6 +24,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
 ## Where to Go Next
 
 - **[ROADMAP.md](ROADMAP.md)** — Full repository folder tree, study-guide → folder mapping, and API progress tracker
+- **[practice_questions/](practice_questions/README.md)** — Topic-wise practice exercises & compiled solutions (currently [`1a_task_creation`](practice_questions/1a_task_creation/PRACTICE.md))
 - **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 71-page level-wise study guide (Parts 0–7, illustrated)
 - **[ESP32 FreeRTOS Cheat Sheet (PNG)](resources/esp32_freertos_cheat_sheet.png)** — One-page API quick reference
 - **[ESP32 Arduino Cheat Sheet (PNG)](00_foundation/esp32_arduino_cheat_sheet.png)** — One-page ESP32 Arduino language & pinout reference

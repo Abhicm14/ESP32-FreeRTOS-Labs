@@ -2,6 +2,35 @@
 
 Creates one FreeRTOS task that blinks an LED on `GPIO 4` every `500 ms` and logs its state over Serial.
 
+## Concept Explanation *(from Study Guide — Concept 4: Task = Infinite Loop + Private Stack)*
+- A task is a function that **never returns**.
+- Each task gets its own **private stack** (memory for its local variables and saved state).
+- The FreeRTOS kernel creates and schedules tasks automatically.
+
+**Block 1 — Task function signature:**
+```cpp
+void taskFunction(void *pvParameter)
+{
+  (void)pvParameter; // mark unused to avoid compiler warnings
+  for (;;)
+  {
+    /* your work + a blocking call */
+  }
+}
+```
+- Return type is always `void`. Argument is one generic pointer `void *pvParameter`.
+
+**Block 2 — Creating a task:**
+```cpp
+xTaskCreate(taskFunction, "name", stackSize, parameterValue, priority, handleArg);
+```
+- **Arg 1:** exact function name · **Arg 2:** short text label
+- **Arg 3:** stack size (**bytes** on ESP32 Arduino — not words!)
+- **Arg 4:** parameter value sent as `void *` (or `NULL`)
+- **Arg 5:** priority (higher number = higher importance; `0` is Idle)
+- **Arg 6:** `&taskHandle` if you control it later, or `NULL`
+- **Return:** `BaseType_t` (`pdPASS` = created, `pdFAIL` = failed)
+
 ## Problem
 In a single `loop()`, every wait holds up the whole sketch. How do you hand a repeating job (blinking + logging) to the FreeRTOS scheduler so `loop()` stays empty?
 
@@ -39,6 +68,6 @@ Before uploading, answer:
    - *Predicted result:* Stack overflow panic and reboot loop when the task runs.
 
 ## Practice
-Try the 6 progressive exercises (with solutions) in **[PRACTICE.md](PRACTICE.md)**.
+After reading the concept explanation and running this lab, try the 6 progressive exercises (with solutions) in **[practice_questions/1a_task_creation/PRACTICE.md](../../practice_questions/1a_task_creation/PRACTICE.md)**.
 
 - **Next →** [traffic_light_timing](../traffic_light_timing/README.md) — reuse `xTaskCreate` + `vTaskDelay` for an easy multi-LED win!

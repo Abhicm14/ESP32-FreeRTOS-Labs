@@ -4,6 +4,16 @@ Shows how the FreeRTOS kernel switches between two equal-priority tasks sharing 
 
 ![How a Context Switch Works](context_switch_2a.png)
 
+## Concept Explanation *(from Study Guide — Concept 5: Context Switch)*
+- A **context switch** stops Task A and starts Task B.
+- Task A resumes later **at the exact line where it stopped** — your code never calls a switch API; the kernel does it automatically.
+
+**Block 1 — Save step (Task A):**
+- The kernel saves Task A's CPU registers and stack pointer onto Task A's **own private stack**.
+
+**Block 2 — Restore step (Task B):**
+- The kernel loads Task B's stack pointer, restores Task B's registers, and resumes Task B right where it left off.
+
 ## Problem
 When two tasks share one CPU core, how can Task A pause mid-job, let Task B run, and later continue without losing its own local variable?
 

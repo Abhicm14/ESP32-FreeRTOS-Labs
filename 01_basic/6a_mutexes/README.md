@@ -2,6 +2,20 @@
 
 Uses a FreeRTOS **mutex** so two competing tasks (`Worker 1` and `Worker 2`) can safely increment and print a shared counter.
 
+## Concept Explanation *(from Study Guide — Concept 9: Mutexes)*
+- A **mutex** (*mutual exclusion*) is an **ownership lock** — only one task can hold it at a time.
+- Use a mutex to protect **shared data** (such as a counter or sensor reading pair). A binary semaphore is unsafe for ownership locks because it has no owner or priority inheritance.
+
+**Block 1 — Handle variable:** `SemaphoreHandle_t name;` (same handle type as semaphores, different object and rules).  
+**Block 2 — Create:** `name = xSemaphoreCreateMutex();` (check `!= NULL` before creating tasks).  
+**Block 3 — Lock / unlock:**
+```cpp
+if (xSemaphoreTake(name, ticksToWait) == pdTRUE) {
+  // short critical section on shared data
+  xSemaphoreGive(name); // ONLY the owner unlocks!
+}
+```
+
 ## Problem
 When two tasks both read, modify, and write the same global variable (`sharedCounter++`), their steps can overlap — especially across the ESP32's **two cores** — losing increments. How do you guarantee only one task touches `sharedCounter` at a time?
 

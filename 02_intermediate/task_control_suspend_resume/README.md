@@ -5,6 +5,15 @@ Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pau
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
 - **Status:** Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 
+## Concept Explanation *(from Study Guide — Concept 3 Intermediate: Scheduler Task Control)*
+- Saving a task's **`TaskHandle_t`** lets another task pause, wake, or inspect it at runtime.
+
+**Control lines (handle passed by value — no `&`):**
+- `vTaskSuspend(taskHandle);` — moves the task to **Suspended** (uses 0% CPU and cannot run).
+- `vTaskResume(taskHandle);` — moves the suspended task back to **Ready**.
+- `taskYIELD();` — voluntarily offers the CPU to an equal-priority ready task once.
+- `vTaskDelete(taskHandle);` — ends a task and frees its stack (`NULL` = self).
+
 ## Key FreeRTOS APIs
 - `TaskHandle_t loggerHandler` — stores reference to `vloggingTask`
 - `vTaskSuspend(loggerHandler)` — moves the logging task into the **Suspended** state

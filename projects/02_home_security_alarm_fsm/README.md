@@ -2,6 +2,12 @@
 
 A 4-task, 3-state (`DISARMED`, `ARMED`, `TRIGGERED`) home security alarm built on ESP32 using a **finite state machine (FSM)** synchronized with a queue, binary semaphore, and mutex.
 
+## Concept Explanation *(FSM + Queue + Binary Semaphore + Mutex)*
+A **Finite State Machine (FSM)** keeps system behavior predictable by allowing only explicit states (`DISARMED` → `ARMED` → `TRIGGERED`) and defined transitions:
+- **Binary Semaphore (`motionSem`):** signals PIR motion edges (event only, no payload).
+- **Mutex (`dataMutex`):** guarantees checking and changing `mode` + queueing its event happen **atomically** under one lock — preventing a race where a disarm gets overwritten by an alarm trigger.
+- **Queue (`eventQueue`, send timeout `0` inside lock):** decouples slow `Serial` logging (`vloggerTask`, priority `1`) from fast input handling (`vbuttonTask`, priority `3`).
+
 ## Wiring
 | Component | ESP32 Pin | Notes |
 | :--- | :--- | :--- |

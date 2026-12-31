@@ -2,6 +2,15 @@
 
 Synchronizes a **Giver** task and a **Taker** task using a binary semaphore (event signaling with no data payload).
 
+## Concept Explanation *(from Study Guide — Concept 8: Semaphores)*
+- A **binary semaphore** carries **no data** — it is a **signal only** (like a bell or a `0`/`1` token).
+- One task gives the token; another task waits for it.
+
+**Block 1 — Handle variable:** `SemaphoreHandle_t name;` (global ID card shared by giver and taker).  
+**Block 2 — Create:** `name = xSemaphoreCreateBinary();` (starts **empty = `0`**; check `!= NULL`).  
+**Block 3 — Give:** `xSemaphoreGive(name);` (sets token `0 → 1`, waking a blocked waiter instantly).  
+**Block 4 — Take:** `xSemaphoreTake(name, ticksToWait);` (`pdTRUE` = taken, `pdFALSE` = timeout; no `&` because no data is copied).
+
 ## Problem
 Sometimes one task only needs to tell another task *"an event happened — run now"*, without sending any number or struct. How do you wake a waiting task with zero polling?
 
