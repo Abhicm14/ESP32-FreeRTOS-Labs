@@ -32,8 +32,6 @@ Before uploading, answer:
 - `doneSem` (a counting semaphore, max `2`, initial `0`) ensures `setup()` waits until **both** tasks finish before printing.
 
 ## Break it
-*(Results below are predicted, **not yet tested on hardware**.)*
+*(Result below is predicted, **not yet tested on hardware**.)*
 1. **Pin both unsafe tasks to Core 1** (`core = 1` for both):
    - *Predicted result:* Lost counts happen much less often (or may hit `200,000` on some runs) because the two cores are no longer executing `unsafeCounter = unsafeCounter + 1` at the exact same instant — proving why dual-core pinning makes the race dramatically more visible.
-2. **Raise `INCREMENTS_PER_TASK` to `5000000` without yielding:**
-   - *Predicted result:* Taking the CPU continuously on Core 0 for several seconds can trigger the Task Watchdog Timer (TWDT) reset.

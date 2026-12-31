@@ -2,7 +2,7 @@
 
 Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (70 pages, Parts 0–7) and [`docs/FreeRTOS_Study_Guide.md`](docs/FreeRTOS_Study_Guide.md) (2,608 lines, earlier 1–10 order) against the repository sketches and **ESP32 dual-core FreeRTOS** behavior.
 
-> **Scope note:** Neither document was modified. None of the PDF/Markdown code examples were compiled with Arduino-ESP32 **3.3.12** or tested on hardware. Items needing SDK header verification are explicitly flagged below.
+> **Scope note:** Neither document was modified. None of the PDF/Markdown code examples were compiled with Arduino-ESP32 **3.3.12** or tested on hardware. SDK macro checks below cite the installed `esp32-libs/3.3.12` headers directly.
 
 ---
 
@@ -30,7 +30,7 @@ Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_
 | p. 31 | Concept 4 Int (`L754–L755`) | **1b** skeleton uses `1024` bytes for `vLedTask` (repo `1b_task_parameters` also uses `1024`, no `Serial`). | Add a comment reminding learners that `1024` is in **bytes** (not words) and to increase to `2048` before adding `Serial.print()`. |
 | p. 51 | Concept 6 Adv (`L1311`) | **Contradicts p. 70 thumb rule:** `HEART` calls `Serial.println("alive")` with only **`1024` bytes** of stack — high stack-overflow risk on Arduino-ESP32. | Raise `HEART` stack to at least `2048` bytes (and add a brief note that ESP32 stack sizes are in bytes). |
 | p. 19, p. 70 | Concept 4 Basic (`L669`) | PDF correctly states ESP32 Arduino stack size is in **bytes** (unlike upstream FreeRTOS docs that use words). However, several basic code sketches in the repo didn't repeat this warning (fixed for `1a`–`6a`, `2b`, and `02c` on `fix/batch-a-accuracy`). | Keep the p. 19/p. 70 statement prominent and repeat *"bytes, not words"* in every starter sketch comment. |
-| p. 46–47 | Concept 4 Adv (`L823`, `L858`) | States `uxTaskGetStackHighWaterMark(NULL)` returns **free stack bytes**. This is **port-dependent** (upstream FreeRTOS returns words; ESP-IDF FreeRTOS returns bytes only if `StackType_t` is `uint8_t`). | **Unsure / verify:** Confirm `StackType_t` definition in your installed Arduino-ESP32 **3.3.12** SDK headers before presenting bytes as universal. Mention the upstream words-vs-bytes difference for readers following other tutorials. |
+| p. 46–47 | Concept 4 Adv (`L823`, `L858`) | States `uxTaskGetStackHighWaterMark(NULL)` returns **free stack bytes**. This **is accurate on Arduino-ESP32 `3.3.12`**, because `portmacro.h` defines `#define portSTACK_TYPE uint8_t` and `typedef portSTACK_TYPE StackType_t;` — **verified in installed SDK**: `esp32-libs/3.3.12/include/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h` lines 88 & 91. *(Note: `uxTaskGetStackHighWaterMark()` counts units of `StackType_t`, so on upstream FreeRTOS ports where `StackType_t` is 32-bit, it returns **words** instead.)* | Keep "bytes" for ESP32 Arduino, and add a brief note warning readers that upstream FreeRTOS tutorials return **words** (`StackType_t` is port-dependent). |
 
 ---
 
@@ -38,8 +38,8 @@ Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_
 
 | PDF Page | MD Section / Line | Problem | Recommended Fix |
 | :--- | :--- | :--- | :--- |
-| p. 23 | Concept 6 Basic (`L1123`) | Says *"Equal priority: both can run. Switching needs block/yield points."* Omits **round-robin time slicing** (preemptive tick slicing between equal-priority tasks when enabled). | Clarify that with time slicing enabled (`configUSE_TIME_SLICING`), equal-priority ready tasks also alternate on tick interrupts even without explicit `vTaskDelay()` / `taskYIELD()`. *(Verify exact default in Arduino-ESP32 3.3.12 config.)* |
-| p. 50–51 | Concept 6 Adv (`L1310`) | Runs a task at **`configMAX_PRIORITIES - 1`** and suggests removing its delay. Doesn't warn that hogging the highest priority can starve system tasks (e.g., Timer Daemon, Wi-Fi/BLE, IPC) and trip the Task Watchdog Timer. | Add a warning and pin the starvation demo to **Core 1** using a modest priority (e.g., `3` vs `1`) rather than `configMAX_PRIORITIES - 1`. |
+| p. 23 | Concept 6 Basic (`L1123`) | Says *"Equal priority: both can run. Switching needs block/yield points."* Omits **round-robin time slicing**, which **is enabled by default** in Arduino-ESP32 `3.3.12` (`#define configUSE_PREEMPTION 1` and `#define configUSE_TIME_SLICING 1` — **verified in installed SDK**: `esp32-libs/3.3.12/include/freertos/config/include/freertos/FreeRTOSConfig.h` lines 86 & 94). | Clarify that with `configUSE_TIME_SLICING == 1`, equal-priority ready tasks also alternate on tick interrupts even without explicit `vTaskDelay()` / `taskYIELD()`. |
+| p. 50–51 | Concept 6 Adv (`L1310`) | Runs a task at **`configMAX_PRIORITIES - 1`** (`24`, since `#define configMAX_PRIORITIES ( 25 )` — **verified in installed SDK**: `esp32-libs/3.3.12/include/freertos/config/include/freertos/FreeRTOSConfig.h` line 93) and suggests removing its delay. Doesn't warn that hogging the highest priority can starve system tasks (e.g., Timer Daemon, Wi-Fi/BLE, IPC) and trip the Task Watchdog Timer. | Add a warning and pin the starvation demo to **Core 1** using a modest priority (e.g., `3` vs `1`) rather than `configMAX_PRIORITIES - 1`. |
 | p. 65–66 | Concept 5 Adv (`L1060–L1083`), Part 6 | Button ISR examples (`vButtonIsr`) attach a rising-edge interrupt with no mention of **mechanical switch bounce** triggering multiple semaphore gives per press. | Note that real pushbuttons bounce and need hardware/software debouncing. |
 
 ---
