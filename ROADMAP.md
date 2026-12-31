@@ -1,10 +1,19 @@
 # Repository Roadmap & Progress Tracker
 
-Full folder layout and **Parts 0–7** API checklist matching [FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf).
+Full folder layout, **study-guide → folder mapping**, and API checklist aligned with [FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf).
 
-> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **6 labs passed on `ESP32-D0WD-V3` hardware:** `1a_task_creation` *(external `GPIO 4` LED not tested)*, `2a_context_switch`, `3a_priorities_and_preemption`, `4a_queues`, `5a_semaphores`, and `6a_mutex_race_demo`. Everything else (including plain `6a_mutexes`, both projects, and practice solutions) is **not tested on hardware**. Planned labs are tracked below and added as they are implemented.
+> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **6 labs passed on `ESP32-D0WD-V3` hardware:** `1a_task_creation` *(external `GPIO 4` LED not tested)*, `2a_context_switch`, `3a_priorities_and_preemption`, `4a_queues`, `5a_semaphores`, and `6a_mutex_race_demo`. Everything else (including `superloop_problem`, `traffic_light_timing`, `traffic_light_helper`, `core_id`, plain `6a_mutexes`, all Intermediate labs, both projects, and practice solutions) is **not tested on hardware**.
 
 *Status key: `✅ HW tested` = passed on `ESP32-D0WD-V3` (Arduino-ESP32 **3.3.12**; "Break it" predictions untested) · `🛠️ Compiled` = compiles with Arduino-ESP32 **3.3.12** (`esp32:esp32:esp32`), not tested on hardware · `⏳ Pending` = in progress · `⬜ Planned` = not yet implemented.*
+
+---
+
+## Guide → Folder Mapping Note
+Because beginners should encounter each API **only at its true level**, this repo reorganizes a few labs that appeared under PDF Part 0 (*Foundation*):
+- **`00_foundation/`** holds **concept-only** explanations (PDF Concepts 1–4) + a **plain-Arduino** `superloop_problem/` sketch (**zero FreeRTOS APIs**).
+- **`01_basic/`** holds `1a` → `traffic_light_timing` → `traffic_light_helper` → `core_id` (`xPortGetCoreID`) → `2a` → `3a` → `4a` → `5a` → `6a` (+ `6a_mutex_race_demo`).
+- **`02_intermediate/`** receives **`exact_timing_periodic/`** *(formerly `00_foundation/02c_exact_timing_apis`, renamed to avoid colliding with `2b` numbering)* and **`task_control_suspend_resume/`** *(formerly `00_foundation/03_task_control_suspend_resume`)*. Planned `tick_rate_and_ms` and `task_yield_and_delete` also map here.
+- **`03_advanced/`** receives planned `task_state_debug` (`eTaskGetState`) alongside Concepts `1c–6c`.
 
 ---
 
@@ -12,37 +21,42 @@ Full folder layout and **Parts 0–7** API checklist matching [FreeRTOS 10 Conce
 
 ```text
 ESP32-FreeRTOS-Labs/
-├── README.md                                   # Quick start (Start here: Lab 1a)
+├── README.md                                   # Quick start (Start here: 00_foundation)
 ├── ROADMAP.md                                  # This file — full tree & API tracker
+├── LICENSE                                     # MIT License
 ├── .gitignore
 ├── resources/
 │   ├── FreeRTOS_10_Concepts_Study_Guide.pdf    # 71-page Level-wise FreeRTOS Study Guide (Parts 0–7)
-│   └── FreeRTOS_Study_Guide.md                 # Earlier Markdown edition (10-concept order)
-├── 00_foundation/                              # Part 0 — Foundation (Concepts 1–4)
-│   ├── 01_core_id/                             # ⬜ Planned (Concept 1 — Single-Core Reality)
-│   ├── 02_traffic_light_timing/                # 🛠️ Compiled (HW pending) (Concept 2/4 — Non-Blocking Timing)
-│   ├── 02b_traffic_light_helper/               # 🛠️ Compiled (HW pending) (Concept 2/4 — helper function version)
-│   ├── 02c_exact_timing_apis/                  # 🛠️ Compiled (HW pending) (Concept 2/4 — vTaskDelayUntil, tick count)
-│   ├── 02d_tick_rate_and_ms/                   # ⬜ Planned (Concept 2/4 — pdTICKS_TO_MS, configTICK_RATE_HZ)
-│   ├── 03_task_control_suspend_resume/         # 🛠️ Compiled (HW pending) (Concept 3 — Scheduler control)
-│   ├── 03b_task_yield_and_delete/              # ⬜ Planned (Concept 3 — taskYIELD, vTaskDelete)
-│   └── 03c_task_state_debug/                   # ⬜ Planned (Concept 3 — eTaskGetState)
-├── 01_basic/                                   # Part 1 — Basic (Concepts 1a–6a)
-│   ├── 1a_task_creation/                       # ✅ HW tested (GPIO 2 temp copy; ext GPIO 4 untested) (xTaskCreate, vTaskDelay)
-│   ├── 2a_context_switch/                      # ✅ HW tested (both tasks Core 1) (2 tasks, private stack counters, Core 1)
-│   ├── 3a_priorities_and_preemption/           # ✅ HW tested (onboard LED blinked) (prio 2 preempts prio 1 on Core 1)
-│   ├── 4a_queues/                              # ✅ HW tested (values in order) (xQueueCreate, Send, Receive)
-│   ├── 5a_semaphores/                          # ✅ HW tested (Binary semaphore Give/Take)
-│   └── 6a_mutexes/                             # 🛠️ Compiled (HW pending) (Mutex protecting shared data)
-│       └── 6a_mutex_race_demo/                 # ✅ HW tested (101118–101184 vs 200000) (Dual-core 100k race: with vs without mutex)
-├── 02_intermediate/                            # Part 2 — Intermediate (Concepts 1b–6b)
-│   ├── 1b_task_parameters/                     # 🛠️ Compiled (HW pending) (Reusing 1 task via pvParameters)
-│   ├── 2b_context_switch/                      # 🛠️ Compiled (HW pending) (queue block points + instant wake, Core 1)
-│   ├── 3b_task_priority_get_set/               # ⏳ Current pending (uxTaskPriorityGet, vTaskPrioritySet)
+│   ├── FreeRTOS_Study_Guide.md                 # Earlier Markdown edition (10-concept order)
+│   └── esp32_freertos_cheat_sheet.png          # One-page ESP32 FreeRTOS API cheat sheet
+├── 00_foundation/                              # Concept-only intro (ZERO FreeRTOS APIs!)
+│   ├── README.md                               # PDF Concepts 1–4 mental model
+│   ├── esp32_arduino_cheat_sheet.png           # One-page ESP32 Arduino & pinout cheat sheet
+│   └── superloop_problem/                      # 🛠️ Compiled (plain Arduino, zero FreeRTOS)
+├── 01_basic/                                   # Recommended learner order:
+│   ├── 1a_task_creation/                       # ✅ HW tested (GPIO 2 temp copy; ext GPIO 4 untested)
+│   ├── traffic_light_timing/                   # 🛠️ Compiled (HW pending — reuses 1a APIs)
+│   ├── traffic_light_helper/                   # 🛠️ Compiled (HW pending — helper refactor)
+│   ├── core_id/                                # 🛠️ Compiled (HW pending — xPortGetCoreID / getCoreID)
+│   ├── 2a_context_switch/                      # ✅ HW tested (both tasks Core 1)
+│   ├── 3a_priorities_and_preemption/           # ✅ HW tested (onboard LED blinked)
+│   ├── 4a_queues/                              # ✅ HW tested (values in order)
+│   ├── 5a_semaphores/                          # ✅ HW tested
+│   └── 6a_mutexes/                             # 🛠️ Compiled (HW pending)
+│       └── 6a_mutex_race_demo/                 # ✅ HW tested (101118–101184 vs 200000)
+├── 02_intermediate/                            # Intermediate control & timing
+│   ├── 1b_task_parameters/                     # 🛠️ Compiled (HW pending — pvParameters)
+│   ├── 2b_context_switch/                      # 🛠️ Compiled (HW pending — queue block points, Core 1)
+│   ├── exact_timing_periodic/                  # 🛠️ Compiled (HW pending — vTaskDelayUntil, tick count)
+│   ├── task_control_suspend_resume/            # 🛠️ Compiled (HW pending — vTaskSuspend/Resume)
+│   ├── 3b_task_priority_get_set/               # ⏳ Pending (uxTaskPriorityGet, vTaskPrioritySet)
 │   ├── 4b_queue_peek_and_waiting/              # ⬜ Planned (xQueuePeek, uxQueueMessagesWaiting)
 │   ├── 5b_semaphore_get_count/                 # ⬜ Planned (uxSemaphoreGetCount)
-│   └── 6b_mutex_holder_and_inheritance/        # ⬜ Planned (xSemaphoreGetMutexHolder, inheritance)
-├── 03_advanced/                                # Part 3 — Advanced (Concepts 1c–6c)
+│   ├── 6b_mutex_holder_and_inheritance/        # ⬜ Planned (xSemaphoreGetMutexHolder, inheritance)
+│   ├── tick_rate_and_ms/                       # ⬜ Planned (pdTICKS_TO_MS, configTICK_RATE_HZ)
+│   └── task_yield_and_delete/                  # ⬜ Planned (taskYIELD, vTaskDelete)
+├── 03_advanced/                                # Advanced APIs & diagnostics (Part 3)
+│   ├── task_state_debug/                       # ⬜ Planned (eTaskGetState)
 │   ├── 1c_pinned_core_and_stack_watermark/     # ⬜ Planned (xTaskCreatePinnedToCore, high-water mark)
 │   ├── 2c_interrupts_and_yield_from_isr/       # ⬜ Planned (attachInterrupt, portYIELD_FROM_ISR)
 │   ├── 3c_max_priorities_and_starvation/       # ⬜ Planned (configMAX_PRIORITIES, starvation)
@@ -52,31 +66,28 @@ ESP32-FreeRTOS-Labs/
 ├── 04_interrupts_and_timers/                   # Part 6 — Interrupts & Software Timers
 │   └── 01_software_timers/                     # ⬜ Planned (xTimerCreate, Start, Stop)
 └── projects/                                   # Applied multi-task applications
-    ├── 01_temperature_alert_system/            # 🛠️ Compiled (HW pending) (DHT11 + Queue + Binary Sem + Mutex + vTaskDelayUntil)
-    ├── 02_home_security_alarm_fsm/             # 🛠️ Compiled (HW pending) (PIR + FSM + Queue + Binary Sem + Mutex)
-    └── 03_button_interrupt_project/            # ⬜ Planned (ISR-driven upgrade replacing polling)
+    ├── 01_temperature_alert_system/            # 🛠️ Compiled (HW pending)
+    ├── 02_home_security_alarm_fsm/             # 🛠️ Compiled (HW pending)
+    └── 03_button_interrupt_project/            # ⬜ Planned (ISR-driven upgrade)
 ```
 
 ---
 
 ## Learning Progress & API Tracker
 
-### Part 0 — Foundation (Concepts 1–4)
-| Folder | PDF Concept | APIs | Status | Notes |
+### Foundation — Zero FreeRTOS APIs (`00_foundation/`)
+| Item | PDF Concept | APIs | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| `00_foundation/01_core_id` | 1 — Single-Core Reality | `xPortGetCoreID` | ⬜ Planned | Inspect which ESP32 core runs each task |
-| `00_foundation/02_traffic_light_timing` | 2 & 4 — Timing / Tick | `pdMS_TO_TICKS`, `vTaskDelay` | 🛠️ Compiled | Green (4), Yellow (2), Red (5) |
-| `00_foundation/02b_traffic_light_helper` | 2 & 4 — Timing / Tick | `setTrafficLights(g, y, r)` | 🛠️ Compiled | Refactored helper function version |
-| `00_foundation/02c_exact_timing_apis` | 2 & 4 — Timing / Tick | `vTaskDelayUntil`, `xTaskGetTickCount` | 🛠️ Compiled | Fixed-period wake-up without drift |
-| `00_foundation/02d_tick_rate_and_ms` | 2 & 4 — Timing / Tick | `pdTICKS_TO_MS`, `configTICK_RATE_HZ` | ⬜ Planned | Convert ticks back to ms |
-| `00_foundation/03_task_control_suspend_resume` | 3 — Scheduler | `vTaskSuspend`, `vTaskResume`, `TaskHandle_t` | 🛠️ Compiled | Control task pauses/resumes logger |
-| `00_foundation/03b_task_yield_and_delete` | 3 — Scheduler | `taskYIELD`, `vTaskDelete` | ⬜ Planned | Cooperative yield & clean delete |
-| `00_foundation/03c_task_state_debug` | 3 — Scheduler | `eTaskGetState` | ⬜ Planned | Print task states for debugging |
+| `00_foundation/README.md` | Concepts 1–4 (Part 0) | — *(none)* | — | Concept-only primer + ESP32 Arduino cheat sheet |
+| `00_foundation/superloop_problem` | Concept 1 — Single-Core Reality | — *(plain Arduino)* | 🛠️ Compiled | Shows `delay(3000)` blocking Job B |
 
-### Part 1 — Basic (Concepts 1a–6a)
+### Basic (`01_basic/`) — Follow Top to Bottom
 | Folder | PDF Concept | APIs | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
-| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | LED blink task (repo `GPIO 4`; tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested) |
+| `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | Repo `GPIO 4`; LED tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested |
+| `01_basic/traffic_light_timing` | 2 & 4 — Timing | `xTaskCreate`, `pdMS_TO_TICKS`, `vTaskDelay` | 🛠️ Compiled | Green (4), Yellow (2), Red (5) — reuses `1a` APIs only |
+| `01_basic/traffic_light_helper` | 2 & 4 — Timing | `setTrafficLights(g, y, r)` | 🛠️ Compiled | Helper-function refactor |
+| `01_basic/core_id` | 1 — Core Reality | `xPortGetCoreID` *(`getCoreID` note)* | 🛠️ Compiled | Two unpinned tasks; record whichever core your board reports |
 | `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | ✅ HW tested | Two tasks with private stack counters (both reported Core 1) |
 | `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | ✅ HW tested | Priority 2 preempts priority 1 (Core 1; onboard LED blinked) |
 | `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | ✅ HW tested | Producer/Consumer blocking queue (values arrived in order) |
@@ -84,19 +95,24 @@ ESP32-FreeRTOS-Labs/
 | `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely *(not tested on hardware)* |
 | `01_basic/6a_mutexes/6a_mutex_race_demo` | 6a — Mutexes (failure demo) | `xTaskCreatePinnedToCore`, `xSemaphoreCreateCounting`, Mutex | ✅ HW tested | Dual-core 100k: 5 runs without mutex `101118–101184`; with mutex `200000` |
 
-### Part 2 — Intermediate (Concepts 1b–6b)
+### Intermediate (`02_intermediate/`)
 | Folder | PDF Concept | APIs | Status | Notes |
 | :--- | :--- | :--- | :---: | :--- |
 | `02_intermediate/1b_task_parameters` | 1b — Tasks | `pvParameters`, `TaskHandle_t` | 🛠️ Compiled | 2 LEDs blinked independently (GPIO 2, 4) |
 | `02_intermediate/2b_context_switch` | 2b — Context Switch | Blocking calls as switch points | 🛠️ Compiled | Queue send/receive instant wake (Core 1) |
-| `02_intermediate/3b_task_priority_get_set` | 3b — Priorities | `uxTaskPriorityGet`, `vTaskPrioritySet`, `xTaskGetCurrentTaskHandle` | ⏳ Pending | Current active lab |
+| `02_intermediate/exact_timing_periodic` | 2 & 4 — Timing / Tick | `vTaskDelayUntil`, `xTaskGetTickCount` | 🛠️ Compiled | Formerly `00_foundation/02c_exact_timing_apis` |
+| `02_intermediate/task_control_suspend_resume` | 3 — Scheduler | `vTaskSuspend`, `vTaskResume`, `TaskHandle_t` | 🛠️ Compiled | Formerly `00_foundation/03_task_control_suspend_resume` |
+| `02_intermediate/3b_task_priority_get_set` | 3b — Priorities | `uxTaskPriorityGet`, `vTaskPrioritySet`, `xTaskGetCurrentTaskHandle` | ⏳ Pending | Active lab |
 | `02_intermediate/4b_queue_peek_and_waiting` | 4b — Queues | `portMAX_DELAY`, `xQueuePeek`, `uxQueueMessagesWaiting` | ⬜ Planned | Non-destructive inspect & queue depth |
 | `02_intermediate/5b_semaphore_get_count` | 5b — Semaphores | Timed take, `uxSemaphoreGetCount` | ⬜ Planned | Inspect binary/counting semaphore state |
 | `02_intermediate/6b_mutex_holder_and_inheritance` | 6b — Mutexes | `xSemaphoreGetMutexHolder`, priority inheritance | ⬜ Planned | Prevent priority inversion |
+| `02_intermediate/tick_rate_and_ms` | 2 & 4 — Timing / Tick | `pdTICKS_TO_MS`, `configTICK_RATE_HZ` | ⬜ Planned | Convert ticks back to ms |
+| `02_intermediate/task_yield_and_delete` | 3 — Scheduler | `taskYIELD`, `vTaskDelete` | ⬜ Planned | Cooperative yield & clean delete |
 
-### Part 3 — Advanced (Concepts 1c–6c)
+### Advanced (`03_advanced/`)
 | Folder | PDF Concept | APIs | Status |
 | :--- | :--- | :--- | :---: |
+| `03_advanced/task_state_debug` | 3 — Scheduler | `eTaskGetState` | ⬜ Planned |
 | `03_advanced/1c_pinned_core_and_stack_watermark` | 1c — Tasks | `xTaskCreatePinnedToCore`, `uxTaskGetStackHighWaterMark` | ⬜ Planned |
 | `03_advanced/2c_interrupts_and_yield_from_isr` | 2c — Context Switch | `attachInterrupt`, `portYIELD_FROM_ISR` | ⬜ Planned |
 | `03_advanced/3c_max_priorities_and_starvation` | 3c — Priorities | `configMAX_PRIORITIES`, starvation demo | ⬜ Planned |
