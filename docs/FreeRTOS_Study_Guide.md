@@ -1,6 +1,6 @@
 # FreeRTOS: 10 Concepts — Study Guide
 
-> Regenerated from the single-file edition (`TickZero-FreeRTOS-Single-File.html`), whose panels are the published site content. Same topics, same examples, same `// FreeRTOS` line comments.
+> **Archived Earlier Edition (1–10 Concept Order):** This Markdown guide uses the older 1–10 numbering and was regenerated from `TickZero-FreeRTOS-Single-File.html` (not included in this repository). For the current **Parts 0–7** roadmap matching the lab folders, see [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](../resources/FreeRTOS_10_Concepts_Study_Guide.pdf).
 
 ## How to use this document
 
@@ -11,7 +11,7 @@
 - Names like `name`, `item`, `taskname` are placeholders inside Blocks — while coding, you choose your own names/values. Concrete names appear only inside complete example programs.
 - Golden rule for types: copy the type from the API signature. Never guess. (All datatypes and return constants: Appendix A in Reference.)
 - Platform: ESP32 DevKit (Arduino) — adjust only pin defines if needed.
-- Honest status: examples are study programs/skeletons checked for the simulator/host where stated in Hands-On sections. Nothing here claims a hardware run unless the Hands-On section says so.
+- Honest status: updated code examples matching `PDF_AUDIT.md` were compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
 
 ## Topics
 
@@ -192,8 +192,8 @@ void vPrintTask(void *pvParameter)
 void setup()
 {
   Serial.begin(115200);
-  xTaskCreate(vPrintTask, "TEMP", 2048, (void *)"TEMP", 1, NULL);  // FreeRTOS: create task. Parameter = its name text
-  xTaskCreate(vPrintTask, "LOG", 2048, (void *)"LOG", 1, NULL);  // FreeRTOS: create task. Same function, its own name text
+  xTaskCreatePinnedToCore(vPrintTask, "TEMP", 2048, (void *)"TEMP", 1, NULL, 0);  // FreeRTOS: pin to core 0
+  xTaskCreatePinnedToCore(vPrintTask, "LOG", 2048, (void *)"LOG", 1, NULL, 1);    // FreeRTOS: pin to core 1
 }
 
 void loop()
@@ -691,7 +691,7 @@ void vLedTask(void *pvParameter)
 
 void setup()
 {
-  BaseType_t ok = xTaskCreate(vLedTask, "LED", 1024, NULL, 1, NULL);  // FreeRTOS: create task. Check the result is pdPASS
+  BaseType_t ok = xTaskCreate(vLedTask, "LED", 2048, NULL, 1, NULL);  // FreeRTOS: stack in bytes (not words). Check pdPASS
   if (ok != pdPASS) { /* create failed: stop and blink error */ }
 }
 
@@ -751,8 +751,8 @@ void vLedTask(void *pvParameter)
     /* blink this pin */
   }
 }
-// setup: xTaskCreate(vLedTask, "L1", 1024, (void *)2, 1, NULL);
-// setup: xTaskCreate(vLedTask, "L2", 1024, (void *)4, 1, NULL);
+// setup: xTaskCreate(vLedTask, "L1", 1024, (void *)2, 1, NULL); // bytes; use 2048 if adding Serial
+// setup: xTaskCreate(vLedTask, "L2", 1024, (void *)4, 1, NULL); // bytes; use 2048 if adding Serial
 ```
 
 - Status: skeleton with real call pattern.
@@ -820,7 +820,7 @@ Block 1 — Pinned create line
 
 Block 2 — Stack margin line
 
-- uxTaskGetStackHighWaterMark(NULL) returns free stack bytes.
+- uxTaskGetStackHighWaterMark(NULL) returns free stack bytes on ESP32 Arduino (`StackType_t` is `uint8_t`; upstream FreeRTOS ports return words).
 - Use: prove your stack size is safe.
 - Rule: keep a healthy margin. Small margin = bigger stack.
 
@@ -929,7 +929,7 @@ Block 2 — Restore step
 ### Basic — Hands-On Practice
 
 - Do: two tasks print counters. One delays 100 ms. One delays 300 ms.
-- Check: counters interleave. Neither resets. State is preserved.
+- Check: pin both tasks to Core 1 so they share one CPU core. Counters interleave without resetting; print order on shared ticks (0/300 ms) is not guaranteed.
 
 ### Intermediate — Blocks Explanation
 
@@ -999,8 +999,8 @@ void setup()
 {
   Serial.begin(115200);
   q = xQueueCreate(5, sizeof(float));  // FreeRTOS: create queue (5 floats); NULL = failed
-  xTaskCreate(vSensorTask, "SENSOR", 2048, NULL, 1, NULL);  // FreeRTOS: create sender task
-  xTaskCreate(vDisplayTask, "DISPLAY", 2048, NULL, 1, NULL);  // FreeRTOS: create receiver task
+  xTaskCreatePinnedToCore(vSensorTask, "SENSOR", 2048, NULL, 1, NULL, 1);   // FreeRTOS: prio 1, core 1
+  xTaskCreatePinnedToCore(vDisplayTask, "DISPLAY", 2048, NULL, 2, NULL, 1); // FreeRTOS: prio 2 > 1, core 1
 }
 
 void loop()
@@ -1079,7 +1079,7 @@ void setup()
   Serial.begin(115200);
   btnSem = xSemaphoreCreateBinary();  // FreeRTOS: create binary semaphore; NULL = failed
   pinMode(16, INPUT_PULLDOWN);
-  attachInterrupt(digitalPinToInterrupt(16), vButtonIsr, RISING);  // Arduino: run ISR on rising edge. Full interrupt topic comes with its own lesson
+  attachInterrupt(digitalPinToInterrupt(16), vButtonIsr, RISING);  // Arduino: debounce real buttons in HW/SW
   xTaskCreate(vPressTask, "PRESS", 2048, NULL, 1, NULL);  // FreeRTOS: create task waiting for the signal
 }
 
@@ -1093,7 +1093,7 @@ void loop()
 
 ### Advanced — Hands-On Practice
 
-- Do: two equal-priority tasks. One calls taskYIELD() in its loop.
+- Do: two equal-priority tasks pinned to Core 1. One calls taskYIELD() in its loop.
 - Check: both tasks get CPU turns. Neither starves.
 
 ### Check Yourself
@@ -1122,14 +1122,14 @@ Block 2 — Preemption idea
 
 - High task becomes ready. Low task stops mid-line.
 - Low task resumes later. No work lost.
-- Equal priority: both can run. Switching needs block/yield points.
+- Equal priority: both can run. On ESP32 Arduino, time slicing (`configUSE_TIME_SLICING == 1`) alternates ready equal-priority tasks on tick interrupts, plus block/yield points.
 
 ### Basic — Small Example
 
 ```cpp
 // Skeleton create calls. Fill your own names.
-xTaskCreate(vSensorTask, "SENSOR", 2048, NULL, 2, NULL);   // priority 2
-xTaskCreate(vLedTask,    "LED",    1024, NULL, 1, NULL);   // priority 1
+xTaskCreatePinnedToCore(vSensorTask, "SENSOR", 2048, NULL, 2, NULL, 1); // prio 2, core 1, bytes
+xTaskCreatePinnedToCore(vLedTask,    "LED",    2048, NULL, 1, NULL, 1); // prio 1, core 1, bytes
 ```
 
 - Status: skeleton lines.
@@ -1227,8 +1227,8 @@ void setup()
 {
   Serial.begin(115200);
   q = xQueueCreate(5, sizeof(float));  // FreeRTOS: create queue (5 floats); NULL = failed
-  xTaskCreate(vSimTask, "SIM", 2048, NULL, 1, NULL);  // FreeRTOS: create simulated sensor task
-  xTaskCreate(vControlTask, "CONTROL", 2048, NULL, 1, NULL);  // FreeRTOS: create controller task at priority 1
+  xTaskCreatePinnedToCore(vSimTask, "SIM", 2048, NULL, 1, NULL, 1);         // FreeRTOS: prio 1, core 1
+  xTaskCreatePinnedToCore(vControlTask, "CONTROL", 2048, NULL, 1, NULL, 1); // FreeRTOS: prio 1, core 1
 }
 
 void loop()
@@ -1307,8 +1307,8 @@ void setup()
   Serial.begin(115200);
   Serial.print("priority levels: ");
   Serial.println(configMAX_PRIORITIES);  // FreeRTOS setting: number of priority levels available
-  xTaskCreate(vUrgentTask, "URGENT", 2048, NULL, configMAX_PRIORITIES - 1, NULL);  // FreeRTOS: create task at max priority level
-  xTaskCreate(vHeartbeatTask, "HEART", 1024, NULL, 1, NULL);  // FreeRTOS: create task at priority 1
+  xTaskCreatePinnedToCore(vUrgentTask, "URGENT", 2048, NULL, 3, NULL, 1);   // core 1; avoid max prio 24 / core 0
+  xTaskCreatePinnedToCore(vHeartbeatTask, "HEART", 2048, NULL, 1, NULL, 1); // core 1, 2048 bytes for Serial
 }
 
 void loop()
@@ -1317,7 +1317,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — run on ESP32 (Arduino IDE). Remove the delay in urgent task: heartbeat freezes. Starvation, proven.
+- Status: compiled with Arduino-ESP32 3.3.12 (no hardware test). Pinned to Core 1 so removing URGENT's delay actually freezes HEART. Avoid hogging Core 0 or priority 24 (`configMAX_PRIORITIES == 25`) or the watchdog may reset.
 
 ### Advanced — Hands-On Practice
 
@@ -1827,7 +1827,7 @@ void loop()
 }
 ```
 
-- Status: not compiled here — run on ESP32 (Arduino IDE). Pattern: write data first, then give. Read only after take.
+- Status: compiled with Arduino-ESP32 3.3.12 (no hardware test). Safe only because the producer waits 2000 ms; prefer a queue or mutex for shared data.
 
 ### Intermediate — Hands-On Practice
 
@@ -1996,7 +1996,7 @@ void setup()
 }  // FreeRTOS: create mutex (ownership lock); NULL = failed
 ```
 
-- Status: host syntax-checked only. readTemp/readHum/print are your placeholders.
+- Status: pseudocode sketch — `readTemp()`, `readHum()`, and `print()` are placeholders. See `01_basic/6a_mutexes/` in the repo for a runnable counter demo.
 
 ### Basic — API Map
 
@@ -2085,12 +2085,18 @@ void vAlarmTask(void *pvParameter)
     TaskHandle_t owner = xSemaphoreGetMutexHolder(lock);  // FreeRTOS: who owns the lock now (expect: this task)
     if (owner == self)
     {
+      float tCopy = tempC;
+      float hCopy = humPct;
+      xSemaphoreGive(lock);  // FreeRTOS: unlock before Serial.print!
       Serial.print("pair temp=");
-      Serial.print(tempC);
+      Serial.print(tCopy);
       Serial.print(" hum=");
-      Serial.println(humPct);
+      Serial.println(hCopy);
     }
-    xSemaphoreGive(lock);  // FreeRTOS: unlock. Owner only
+    else
+    {
+      xSemaphoreGive(lock);  // FreeRTOS: unlock if owner check failed
+    }
     vTaskDelay(pdMS_TO_TICKS(800));  // FreeRTOS: block 800 ms between checks
   }
 }
@@ -2099,8 +2105,8 @@ void setup()
 {
   Serial.begin(115200);
   lock = xSemaphoreCreateMutex();  // FreeRTOS: create mutex (ownership lock); NULL = failed
-  xTaskCreate(vSensorTask, "SENSOR", 2048, NULL, 1, NULL);  // FreeRTOS: create sensor task
-  xTaskCreate(vAlarmTask, "ALARM", 2048, NULL, 2, NULL);  // FreeRTOS: create alarm task at priority 2
+  xTaskCreatePinnedToCore(vSensorTask, "SENSOR", 2048, NULL, 1, NULL, 1); // prio 1, core 1 (dual-core safe)
+  xTaskCreatePinnedToCore(vAlarmTask, "ALARM", 2048, NULL, 2, NULL, 1);   // prio 2, core 1
 }
 
 void loop()
@@ -2514,7 +2520,7 @@ Same content as the study guide appendices. All included.
 | `pdFALSE` | 0     | Timeout, full, empty, already-full                   |
 | `NULL`    | 0     | Empty handle arg. Creation failed. Nobody owns mutex |
 
-- Copy the documented name. TRUE in capitals is not FreeRTOS.
+- Copy the documented name. TRUE in capitals is not FreeRTOS. (Both `pdPASS` and `pdTRUE` equal `1`, though `pdTRUE` is the convention for Receive/Take/Give.)
 - true / false belong to your own C++ variables only.
 - Golden rule: copy the type from the API signature. Never guess.
 
