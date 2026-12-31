@@ -17,8 +17,7 @@ SemaphoreHandle_t dataMutex;
 
 DHT sensor(13, DHT11);
 
-float sharedTemp = 0;
-bool mute = false;
+bool mute = false; // Shared between vmuteTask and valertTask (protected by dataMutex)
 
 void vsensorTask(void *pvParameter)
 {
@@ -35,9 +34,6 @@ void vsensorTask(void *pvParameter)
         }
         else
         {
-            xSemaphoreTake(dataMutex, portMAX_DELAY);
-            sharedTemp = temp;
-            xSemaphoreGive(dataMutex);
             Serial.print("Temperature = ");
             Serial.println(temp);
             if (xQueueSend(tempQueue, &temp, pdMS_TO_TICKS(100)) != pdPASS)
@@ -133,9 +129,10 @@ void vmuteTask(void *pvParameter)
         xSemaphoreTake(buttonSem, portMAX_DELAY);
         xSemaphoreTake(dataMutex, portMAX_DELAY);
         mute = !mute;
+        bool newMute = mute;
         xSemaphoreGive(dataMutex);
 
-        if (mute == HIGH)
+        if (newMute)
         {
             Serial.println("Mute is ON");
         }
