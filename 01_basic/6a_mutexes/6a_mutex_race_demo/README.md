@@ -36,3 +36,5 @@ Before uploading, answer:
 *(Result below is predicted, **not yet tested on hardware**.)*
 1. **Pin both unsafe tasks to Core 1** (`core = 1` for both):
    - *Predicted result:* Lost counts happen much less often (or may hit `200,000` on some runs) because the two cores are no longer executing `unsafeCounter = unsafeCounter + 1` at the exact same instant — proving why dual-core pinning makes the race dramatically more visible.
+
+- **Next →** [02_intermediate/1b_task_parameters](../../../02_intermediate/1b_task_parameters/README.md) — start Intermediate!
