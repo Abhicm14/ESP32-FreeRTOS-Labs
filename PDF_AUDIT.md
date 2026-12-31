@@ -2,9 +2,9 @@
 
 Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (71 pages, Parts 0–7) and [`docs/FreeRTOS_Study_Guide.md`](docs/FreeRTOS_Study_Guide.md) (archived earlier 1–10 edition) against the repository sketches and **ESP32 dual-core FreeRTOS** behavior.
 
-> **Update status:** A **copy** of the study guide DOCX was patched (original untouched, patched copy saved permanently to `E:\FreeRTOS\resources\FreeRTOS-10-Concepts-Study-Guide-v2.docx`) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**71 pages**, **0** `ewsim` bytes, visually checked pages 1–71). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
+> **Update status:** A **copy** of the study guide DOCX was patched (original untouched) and re-exported to [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_Concepts_Study_Guide.pdf) (**71 pages**, visually checked). Matching fixes + an archived-edition banner were applied to `docs/FreeRTOS_Study_Guide.md`.
 >
-> **Compile & hardware status:** All **10** modified code examples compiled cleanly with **Arduino-ESP32 `3.3.12`** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
+> **Compile & hardware status:** All **10** modified code examples (Section 5) and all **19** standalone PDF examples previously marked uncompiled/syntax-checked (Section 6) compiled cleanly with **Arduino-ESP32 `3.3.12`** (`esp32:esp32:esp32`). **No physical hardware test is claimed.**
 >
 > **All 24 audit items are Fixed** (the warning beside the PDF link in `README.md` has been removed).
 
@@ -43,7 +43,7 @@ Audits [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](resources/FreeRTOS_10_
 | PDF Page | MD Section / Line | Problem | Fix Applied | Status |
 | :--- | :--- | :--- | :--- | :---: |
 | p. 23 | Concept 6 Basic (`L1123`) | Omitted round-robin time slicing (`configUSE_PREEMPTION == 1`, `configUSE_TIME_SLICING == 1` in `esp32-libs/3.3.12` `FreeRTOSConfig.h` lines 86 & 94). | Updated bullet to explain tick-based time slicing alongside block/yield points. | **Fixed** |
-| p. 50–51 | Concept 6 Adv (`L1310`) | Hogging `configMAX_PRIORITIES - 1` (`24`, from `FreeRTOSConfig.h` line 93: `25`) can starve system tasks / trip TWDT. | Changed code to priority `3` vs `1` pinned to Core `1` and added warning in code comment and status line. *(See p. 50 `Scenario:` note in Section 1.)* | **Fixed** |
+| p. 50–51 | Concept 6 Adv (`L1269`, `L1310`) | Hogging `configMAX_PRIORITIES - 1` (`24`, from `FreeRTOSConfig.h` line 93: `25`) can starve system tasks / trip TWDT. | Changed p. 50 skeleton line (and MD `L1269`), p. 50 `Scenario:`, and p. 51 code to priority `3` vs `1` pinned to Core `1`; added warning in code comment and status line. | **Fixed** |
 | p. 65–66 | Concept 5 Adv (`L1060–L1083`), Part 6 | Button ISR examples omitted mechanical switch bounce warning. | Added `// debounce real buttons in HW/SW` comment to both `attachInterrupt()` calls. | **Fixed** |
 
 ---
@@ -80,3 +80,33 @@ All 10 modified full code examples compiled with `--fqbn esp32:esp32:esp32` (`ex
 | `ex10_part6_timer` | Part 6 Timer (matches PDF p. 67–68 with `Serial.begin(115200)`) | PASS | 272,040 B (20%) | 22,116 B (6%) |
 
 *(2-line skeleton snippets `1b` and `3a` are not standalone programs and were not compiled separately.)*
+
+---
+
+## 6. Compile Verification of 19 Standalone PDF Examples (`arduino-cli`, `esp32:esp32` `3.3.12`)
+
+All **19** standalone examples previously marked "not compiled here" or "host syntax-checked only" compiled cleanly with `--fqbn esp32:esp32:esp32` (`TOTAL_SKETCHES=19 FAILS=0`; **not tested on hardware**):
+
+| Temp Sketch | PDF Example | Result | Flash | RAM |
+| :--- | :--- | :---: | :---: | :---: |
+| `pdf_ex01_p98` | Concept 1 — Superloop reference | PASS | 269,496 B (20%) | 22,116 B (6%) |
+| `pdf_ex02_p139` | Concept 1 — Core ID (`vPrintTask`) | PASS | 269,204 B (20%) | 22,116 B (6%) |
+| `pdf_ex04_p233` | Concept 2 — `vTaskDelayUntil` sampler | PASS | 269,936 B (20%) | 22,116 B (6%) |
+| `pdf_ex05_p276` | Concept 2 — Uptime task | PASS | 269,108 B (20%) | 22,116 B (6%) |
+| `pdf_ex06_p371` | Concept 3 — Suspend / resume | PASS | 269,564 B (20%) | 22,116 B (6%) |
+| `pdf_ex07_p421` | Concept 3 — `eTaskGetState` | PASS | 269,524 B (20%) | 22,116 B (6%) |
+| `pdf_ex09_p517` | Concept 4 — Period ticks | PASS | 269,392 B (20%) | 22,116 B (6%) |
+| `pdf_ex10_p574` | Concept 4 — Compute timing | PASS | 269,188 B (20%) | 22,116 B (6%) |
+| `pdf_ex11_p625` | Concept 1a — `vLedTask` (`2048` B) | PASS | 257,724 B (19%) | 22,100 B (6%) |
+| `pdf_ex15_p965` | Concept 1b — Two buttons | PASS | 271,996 B (20%) | 22,116 B (6%) |
+| `pdf_ex16_p1024` | Concept 2b — Queue switch | PASS | 269,788 B (20%) | 22,116 B (6%) |
+| `pdf_ex17_p1097` | Concept 3b — Priority get / set | PASS | 269,148 B (20%) | 22,116 B (6%) |
+| `pdf_ex18_p1178` | Concept 4b — Queue peek | PASS | 270,212 B (20%) | 22,116 B (6%) |
+| `pdf_ex19_p1323` | Concept 6b — Mutex copy-before-print | PASS | 269,912 B (20%) | 22,124 B (6%) |
+| `pdf_ex20_p1374` | Concept 1c — Core pin + watermark | PASS | 269,580 B (20%) | 22,116 B (6%) |
+| `pdf_ex21_p1432` | Concept 2c — Button ISR | PASS | 273,652 B (20%) | 22,604 B (6%) |
+| `pdf_ex22_p1579` | Concept 4c — Static queue overwrite | PASS | 269,812 B (20%) | 22,212 B (6%) |
+| `pdf_ex23_p1648` | Concept 5c — Counting semaphore | PASS | 269,412 B (20%) | 22,116 B (6%) |
+| `pdf_ex24_p1731` | Concept 6c — Recursive mutex | PASS | 269,836 B (20%) | 22,124 B (6%) |
+
+*(The 5 incomplete code fragments — not standalone programs — were skipped.)*

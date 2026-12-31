@@ -15,9 +15,10 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** Standalone ESP32-DevKitC (onboard LED on `GPIO 2`).
-- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled, **not yet tested on hardware**).
+- **Board:** `ESP32 Dev Module` (Arduino-ESP32 **3.3.12** — compiled).
+- **Status:** Passed in EWsim simulation; not tested on ESP32 hardware.
 - **Serial Monitor:** `115200` baud.
-- **Expected output *(not yet tested on hardware)*:**
+- **Expected output *(not tested on ESP32 hardware)*:**
   ```text
   >>> HIGH (priority 2) takes CPU
   <<< HIGH (priority 2) done

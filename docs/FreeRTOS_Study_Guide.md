@@ -1266,7 +1266,7 @@ Block 3 — Starvation warning
 
 ```cpp
 // Skeleton line. Fill your own names.
-vTaskPrioritySet(taskname, configMAX_PRIORITIES - 1);  // FreeRTOS: set task priority (handle by value, no &)
+vTaskPrioritySet(taskname, 3);  // FreeRTOS: set task priority (handle by value, no &)
 ```
 
 - Status: skeleton line.
