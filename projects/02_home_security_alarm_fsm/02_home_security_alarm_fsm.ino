@@ -100,27 +100,37 @@ void valarmTask(void *pvParameter)
         BaseType_t got = xSemaphoreTake(motionSem, pdMS_TO_TICKS(200));
 
         int curMode;
+        bool alarmStarted = false;
+        bool motionIgnored = false;
+
+        // Check and update mode atomically under one mutex lock so a button
+        // disarm between check and write cannot be overwritten.
         xSemaphoreTake(dataMutex, portMAX_DELAY);
+        if (got == pdTRUE)
+        {
+            if (mode == MODE_ARMED)
+            {
+                mode = MODE_TRIGGERED;
+                alarmStarted = true;
+            }
+            else if (mode == MODE_DISARMED)
+            {
+                motionIgnored = true;
+            }
+        }
         curMode = mode;
         xSemaphoreGive(dataMutex);
 
-        if (got == pdTRUE)
+        // Send queue events after releasing the mutex so we never block while holding it.
+        if (alarmStarted)
         {
-            if (curMode == MODE_ARMED)
-            {
-                xSemaphoreTake(dataMutex, portMAX_DELAY);
-                mode = MODE_TRIGGERED;
-                xSemaphoreGive(dataMutex);
-                curMode = MODE_TRIGGERED;
-
-                int ev = EV_ALARM_START;
-                xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
-            }
-            else if (curMode == MODE_DISARMED)
-            {
-                int ev = EV_MOTION_IGNORED;
-                xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
-            }
+            int ev = EV_ALARM_START;
+            xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
+        }
+        else if (motionIgnored)
+        {
+            int ev = EV_MOTION_IGNORED;
+            xQueueSend(eventQueue, &ev, pdMS_TO_TICKS(100));
         }
 
         if (curMode == MODE_DISARMED)
