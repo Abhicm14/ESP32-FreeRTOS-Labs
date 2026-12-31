@@ -1,6 +1,6 @@
 # FreeRTOS: 10 Concepts — Study Guide
 
-> **Archived Earlier Edition (1–10 Concept Order):** This Markdown guide uses the older 1–10 numbering and was regenerated from `TickZero-FreeRTOS-Single-File.html` (not included in this repository). For the current **Parts 0–7** roadmap matching the lab folders, see [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](../resources/FreeRTOS_10_Concepts_Study_Guide.pdf).
+> **Archived Earlier Edition (1–10 Concept Order):** This Markdown guide uses the older 1–10 numbering and was regenerated from `TickZero-FreeRTOS-Single-File.html` (not included in this repository). For the current **Parts 0–7** roadmap matching the lab folders, see [`resources/FreeRTOS_10_Concepts_Study_Guide.pdf`](FreeRTOS_10_Concepts_Study_Guide.pdf).
 
 ## How to use this document
 

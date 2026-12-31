@@ -16,8 +16,7 @@ ESP32-FreeRTOS-Labs/
 ├── ROADMAP.md                                  # This file — full tree & API tracker
 ├── .gitignore
 ├── resources/
-│   └── FreeRTOS_10_Concepts_Study_Guide.pdf    # 71-page Level-wise FreeRTOS Study Guide (Parts 0–7)
-├── docs/
+│   ├── FreeRTOS_10_Concepts_Study_Guide.pdf    # 71-page Level-wise FreeRTOS Study Guide (Parts 0–7)
 │   └── FreeRTOS_Study_Guide.md                 # Earlier Markdown edition (10-concept order)
 ├── 00_foundation/                              # Part 0 — Foundation (Concepts 1–4)
 │   ├── 01_core_id/                             # ⬜ Planned (Concept 1 — Single-Core Reality)
