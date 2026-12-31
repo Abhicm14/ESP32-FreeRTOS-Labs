@@ -13,8 +13,11 @@ Standalone ESP32-DevKitC (no external wiring — Serial output only).
 ## Expected Serial Output (`115200` baud)
 ```text
 Semaphore Created Successfully
+Event signaled
+Event signaled
+Event signaled
 ```
-*(Optional: add `Serial.println()` inside `vGiverTask` and after `xSemaphoreTake()` to print every 1 s handshake.)*
+*(`Event signaled` repeats every 1 second. Optional: add `Serial.println()` inside `vGiverTask` to print both sides of the handshake.)*
 
 ## How It Works
 Unlike a queue, a binary semaphore carries **no data** — only a signal (empty `0` or available `1`). A task blocked on `Take` uses 0% CPU until another task (or an ISR in Advanced labs) calls `Give`.
