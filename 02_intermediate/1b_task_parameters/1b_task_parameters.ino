@@ -11,10 +11,11 @@ void setup()
     pinMode(led1Pin, OUTPUT);
     pinMode(led2Pin, OUTPUT);
 
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words).
     xTaskCreate(
         vLED_Task,
         "TASK A",
-        1024,
+        2048,
         (void *)led1Pin,
         1,
         NULL
@@ -23,7 +24,7 @@ void setup()
     xTaskCreate(
         vLED_Task,
         "TASK B",
-        1024,
+        2048,
         (void *)led2Pin,
         1,
         NULL
