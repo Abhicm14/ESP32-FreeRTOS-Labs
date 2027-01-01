@@ -1,49 +1,67 @@
-# Lab 6a — Practice Exercises (4 Levels)
+# Concept 6 — Mutexes (`6a → 6b → 6c`)
 
-Four short exercises using **only concepts taught up to Lab 6a**: `xTaskCreatePinnedToCore()`, `vTaskDelay()`, `pdMS_TO_TICKS()`, `xSemaphoreCreateMutex()`, `xSemaphoreTake()`, `xSemaphoreGive()`, and `portMAX_DELAY`.
+Practice questions ordered strictly following the Study Guide PDF: **Basic (`6a`) → Intermediate (`6b`) → Advanced (`6c`)**.
 
-> **Hardware Status:** All 4 solutions compile with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`), and **none are tested on hardware yet**. Expected behavior below is predicted from the code.
+> **Status:** All solutions compile with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 >
 > **ESP32 Stack Reminder:** Stack sizes are in **bytes** (not words). All solutions use `2048` bytes per task.
 
-*Try each level yourself before opening its folder in [`solutions/`](solutions/).*
-
 ---
 
-## Level 1 — Mixed-Up Serial Lines (No Mutex)
-- **Goal:** Pin two tasks to **Core 0** and **Core 1**. Each prints a multi-part line (`"Task A: [1] [2] [3]\n"` and `"Task B: <1> <2> <3>\n"`) using separate `Serial.print()` calls **without** any mutex.
+## 6a — Basic: Ownership Locks & Shared Data
+
+### Mixed-Up Serial Lines (No Mutex)
+- **Goal:** Pin two tasks to Core `0` and Core `1`, each printing a multi-part line without a mutex.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** Because both cores call `Serial.print()` concurrently without a lock, output lines can interleave/mix mid-line (e.g., `Task A: [1] Task B: <1> [2] [3]`).
-- **Hint:** Split each line across several `Serial.print()` calls so the two cores can overlap right between characters.
-- **Why question:** Why does printing a single sentence with 4 `Serial.print()` calls break without a lock on a dual-core ESP32?
+- **Expected behavior *(not tested on hardware)*:** Multi-part lines can interleave/mix mid-line across both cores.
+- **Hint:** Split each line across several `Serial.print()` calls.
+- **Why question:** Why does splitting one sentence into 4 `Serial.print()` calls break without a lock on dual-core ESP32?
 - **Solution:** [`solutions/01_mixed_serial_lines/01_mixed_serial_lines.ino`](solutions/01_mixed_serial_lines/01_mixed_serial_lines.ino)
 
----
-
-## Level 2 — Fix Serial Lines with a Mutex
-- **Goal:** Take Level 1 and wrap the multi-part `Serial.print()` block inside `xSemaphoreTake(serialMutex, portMAX_DELAY)` / `xSemaphoreGive(serialMutex)` (checking `== pdTRUE`).
+### Fix Serial Lines with a Mutex
+- **Goal:** Wrap the multi-part `Serial.print()` calls inside `xSemaphoreTake(serialMutex, portMAX_DELAY)` / `xSemaphoreGive(serialMutex)`.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** Every line prints cleanly and completely — no mixed fragments between `Task A` and `Task B`.
-- **Hint:** Create and `NULL`-check `serialMutex = xSemaphoreCreateMutex();` in `setup()` before creating either task.
-- **Why question:** Why must the task that calls `xSemaphoreTake(serialMutex, ...)` be the **same** task that calls `xSemaphoreGive(serialMutex)`?
+- **Expected behavior *(not tested on hardware)*:** Every line prints cleanly and completely with no mixed fragments.
+- **Hint:** Create and `NULL`-check `serialMutex` in `setup()`.
+- **Why question:** Why must the task that calls `xSemaphoreTake()` on a mutex be the **same** task that calls `xSemaphoreGive()`?
 - **Solution:** [`solutions/02_fix_serial_with_mutex/02_fix_serial_with_mutex.ino`](solutions/02_fix_serial_with_mutex/02_fix_serial_with_mutex.ino)
 
----
-
-## Level 3 — Protect a Shared Counter (Copy Before Print)
-- **Goal:** Pin `vWorker0` (Core `0`) and `vWorker1` (Core `1`) sharing one global `uint32_t sharedCount = 0;`. Each increments `sharedCount` inside `dataMutex`, copies the new value to a local variable, **unlocks**, and *then* prints the line using a single `Serial.printf()` call.
+### Protect a Shared Counter (Copy Before Print)
+- **Goal:** Pin `vWorker0` (Core `0`) and `vWorker1` (Core `1`) sharing `uint32_t sharedCount`. Increment and copy under `dataMutex`, **unlock**, then print with one `Serial.printf()` call.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
 - **Expected behavior *(not tested on hardware)*:** Every number (`1, 2, 3, ...`) appears **exactly once** with no lost or duplicated increments, **but lines may appear out of order** (e.g., `2` before `1`) because printing happens after unlocking.
-- **Hint:** Keep the critical section as short as possible — call `Serial.printf("%s -> %lu\n", label, (unsigned long)localCopy);` **after** `xSemaphoreGive(dataMutex)`.
-- **Why question:** Why is copying `sharedCount` into a local variable and calling `Serial.printf()` *after* unlocking better than holding the mutex during printing — and why can lines still appear out of order?
+- **Hint:** Call `Serial.printf("%s -> %lu\n", label, (unsigned long)localCopy);` **after** `xSemaphoreGive(dataMutex)`.
+- **Why question:** Why is copying `sharedCount` and calling `Serial.printf()` *after* unlocking better than holding the mutex — and why can lines still appear out of order?
 - **Solution:** [`solutions/03_protect_shared_counter/03_protect_shared_counter.ino`](solutions/03_protect_shared_counter/03_protect_shared_counter.ino)
+
+### Protect Two Related Values Together
+- **Goal:** Keep `sharedTemp` and `sharedHum` (`hum == temp * 2`) updated together under one `dataMutex` lock on Core `0`, and copied together under the same lock on Core `1`.
+- **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
+- **Expected behavior *(not tested on hardware)*:** Every printed pair satisfies `hum == temp * 2`.
+- **Hint:** Lock once around **both** writes in the writer, and once around **both** reads in the reader.
+- **Why question:** What bug could happen if the writer locked separately around `sharedTemp` and `sharedHum`?
+- **Solution:** [`solutions/04_protect_two_related_values/04_protect_two_related_values.ino`](solutions/04_protect_two_related_values/04_protect_two_related_values.ino)
 
 ---
 
-## Level 4 — Protect Two Related Values Together
-- **Goal:** Keep a temperature/humidity **pair** (`float sharedTemp`, `float sharedHum`) where `vWriterTask` (Core `0`) updates both values together under `dataMutex` (`20.0 / 40.0`, `21.0 / 42.0`, `22.0 / 44.0`, ... — always `hum = temp * 2`). `vReaderTask` (Core `1`) copies both values under the **same** lock, unlocks, and prints the pair.
+## 6b — Intermediate: Holder Check & Priority Inheritance
+
+### Verify Ownership & Priority Boost
+- **Goal:** Pin `vLow` (prio `1`) and `vHigh` (prio `3`) to Core `1`. Check `xSemaphoreGetMutexHolder(lockM) == lowH`, and print `uxTaskPriorityGet(NULL)` while `vHigh` waits.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** Every printed pair stays consistent (`hum == temp * 2` on every line) — never a mismatched pair like `temp=21.0, hum=40.0`.
-- **Hint:** Lock `dataMutex` once in the writer around **both** assignments, and lock once in the reader around **both** local copies.
-- **Why question:** What bug could happen if the writer locked `dataMutex` around `sharedTemp`, unlocked, and then locked again around `sharedHum`?
-- **Solution:** [`solutions/04_protect_two_related_values/04_protect_two_related_values.ino`](solutions/04_protect_two_related_values/04_protect_two_related_values.ino)
+- **Expected behavior *(not tested on hardware)*:** `Low prio initial = 1`, `holder==Low: YES`, `Low prio boosted = 3`, `High got mutex!`, then `Low prio restored = 1`.
+- **Hint:** Let `vHigh` delay `150 ms` at startup so `vLow` takes `lockM` first.
+- **Why question:** Why does priority inheritance help prevent *priority inversion*?
+- **Solution:** [`solutions/05_holder_and_inheritance/05_holder_and_inheritance.ino`](solutions/05_holder_and_inheritance/05_holder_and_inheritance.ino)
+
+---
+
+## 6c — Advanced: Recursive & Static Mutex
+
+### Nested Locking Without Self-Deadlock
+- **Goal:** Lock a recursive mutex (`recM`) inside `vDemo`, call `stepTwo()` which locks it again, and unlock both times. Also test a zero-heap static mutex (`xSemaphoreCreateMutexStatic`).
+- **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
+- **Expected behavior *(not tested on hardware)*:** Prints depth `1`, depth `2`, and `staticM ok (0 heap bytes)`.
+- **Hint:** Match every `xSemaphoreTakeRecursive()` with an `xSemaphoreGiveRecursive()`.
+- **Why question:** What happens if you try to lock a **normal** mutex twice from the same task?
+- **Solution:** [`solutions/06_recursive_static_mutex/06_recursive_static_mutex.ino`](solutions/06_recursive_static_mutex/06_recursive_static_mutex.ino)
