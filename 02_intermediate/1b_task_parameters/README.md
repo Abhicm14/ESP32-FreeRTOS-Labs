@@ -40,6 +40,6 @@ Instead of duplicating `vLED1_Task` and `vLED2_Task`, both tasks execute `vLED_T
 1. **Pass `&led1Pin` instead of `(void *)led1Pin` (while keeping `int pin = (int)pvParameter;`):**
    - *Predicted result:* `pin` receives a **memory address** instead of `2`, so `digitalWrite()` writes to an invalid GPIO and the LED never blinks properly.
 2. **Change `int pin = (int)pvParameter;` to a global `int pin;`:**
-   - *Predicted result:* `"TASK B"` overwrites `"TASK A"`'s pin number with `4`, so `GPIO 2` stops blinking and only `GPIO 4` gets toggled by both tasks.
+   - *Predicted result:* Both tasks overwrite the same global `pin` variable. Depending on which task runs first on unpinned cores, one LED (`GPIO 2` if `"TASK A"` runs before `"TASK B"` writes `4`) may turn `HIGH` once and get stuck `HIGH` (or behave erratically), while the last-written pin (`GPIO 4`) gets toggled by **both** tasks instead of cleanly blinking at `500 ms` each.
 
 - **Next →** [2b_context_switch](../2b_context_switch/README.md)

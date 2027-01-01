@@ -44,7 +44,7 @@ Before uploading, answer:
 *(Results below are predicted, **not tested on hardware**.)*
 1. **Replace `vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(1000));` with `vTaskDelay(pdMS_TO_TICKS(1000));`:**
    - *Predicted result:* Consecutive timestamps jump by about **`1300` ticks** (`300 + 1000`) instead of staying locked to `1000` ticks — cumulative drift!
-2. **Move `TickType_t lastWake = xTaskGetTickCount();` inside `for (;;)`:**
-   - *Predicted result:* `lastWake` resets after every `300 ms` delay, destroying the fixed schedule and turning `vTaskDelayUntil()` back into a drifting `~1300 ms` wait.
+2. **Move `TickType_t lastWake = xTaskGetTickCount();` inside `for (;;)`, placed *after* the `300 ms` `vTaskDelay()`:**
+   - *Predicted result:* `lastWake` resets after every `300 ms` delay (right before `vTaskDelayUntil()`), destroying the fixed schedule and turning `vTaskDelayUntil()` into a drifting `~1300 ms` wait.
 
 - **Next →** [task_control_suspend_resume](../task_control_suspend_resume/README.md)

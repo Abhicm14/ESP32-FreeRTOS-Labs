@@ -45,5 +45,5 @@ Separating logging (`vloggerTask`, priority 1) from input handling (`vbuttonTask
 *(Results below are predicted, **not tested on hardware**.)*
 1. **Move `mode = MODE_TRIGGERED;` outside `dataMutex` in `valarmTask` (checking `mode == MODE_ARMED` in one lock, then setting `MODE_TRIGGERED` in a second lock):**
    - *Predicted result:* Reintroduces a **race condition** — pressing the disarm button between the two locks can be overwritten by `MODE_TRIGGERED`, sounding the alarm while you think it is disarmed.
-2. **Shrink `eventQueue` from `10` to `1` and trigger button + motion rapidly:**
-   - *Predicted result:* `xQueueSend(eventQueue, &ev, 0)` returns `errQUEUE_FULL` (`!= pdPASS`), and the drop message (`"Event queue full - ... event dropped"`) prints without blocking the mutex.
+2. **Shrink `eventQueue` from `10` to `1`, slow `vloggerTask` by adding `vTaskDelay(pdMS_TO_TICKS(5000));` after printing, and trigger button + motion rapidly:**
+   - *Predicted result:* Because `vloggerTask` leaves the `1`-slot queue occupied while sleeping `5 s`, a second event sent before it wakes makes `xQueueSend(eventQueue, &ev, 0)` return `errQUEUE_FULL` (`!= pdPASS`), printing `"Event queue full - ... event dropped"` without blocking the mutex. *(Without slowing `vloggerTask`, a priority-1 logger can still drain the queue fast enough to avoid overflowing.)*
