@@ -49,7 +49,7 @@ Practice questions ordered strictly following the Study Guide PDF: **Basic (`5a`
 ### Detect Timeouts & Inspect Count
 - **Goal:** `vGiver` gives every `1800 ms`; `vTaker` waits up to `600 ms` and prints `"Timeout"` if nothing arrives, plus `uxSemaphoreGetCount()` on both sides.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** Prints `Timeout (600 ms elapsed)` between gives *(on unpinned cores, `After Give` may show `0` if `Taker` takes first)*.
+- **Expected behavior *(not tested on hardware)*:** Prints `Timeout (600 ms elapsed)` between gives *(on unpinned cores, `Gave!` may show `0` if `Taker` takes first)*.
 - **Hint:** Pass `pdMS_TO_TICKS(600)` as the second argument of `xSemaphoreTake()`.
 - **Why question:** Why must you check `xSemaphoreTake() == pdTRUE` when using a finite timeout?
 - **Solution:** [`solutions/05_timed_take_and_count/05_timed_take_and_count.ino`](solutions/05_timed_take_and_count/05_timed_take_and_count.ino)

@@ -49,7 +49,7 @@ Practice questions ordered strictly following the Study Guide PDF: **Basic (`3a`
 ### Dynamically Toggle Task Priority
 - **Goal:** Save `workerHandle` and let `vTuner` toggle `vWorker`'s priority between `1` and `3` every `2 s` using `vTaskPrioritySet()`, while `vWorker` prints `uxTaskPriorityGet(xTaskGetCurrentTaskHandle())`.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** `Worker prio` alternates between `1` and `3` after each tuner update.
+- **Expected behavior *(not tested on hardware)*:** `Worker prio` alternates between `1` and `3` after each tuner update *(when raised to `3` on the exact tick `vWorker` wakes, `Worker prio = 3` can print before `Tuner set Worker prio -> 3`)*.
 - **Hint:** Pass `workerHandle` by value (no `&`) to `vTaskPrioritySet()`.
 - **Why question:** When might a real embedded app temporarily raise a task's priority at runtime?
 - **Solution:** [`solutions/05_dynamic_priority_change/05_dynamic_priority_change.ino`](solutions/05_dynamic_priority_change/05_dynamic_priority_change.ino)

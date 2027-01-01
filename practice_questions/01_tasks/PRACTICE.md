@@ -101,7 +101,7 @@ Practice questions ordered strictly following the Study Guide PDF: **Basic (`1a`
 ### Inspect Free Stack Bytes & Live State
 - **Goal:** Pin `vWorker` to Core `0` (`2048` B) and `vInspector` to Core `1` (`2048` B). Print `uxTaskGetStackHighWaterMark(NULL)` in bytes and `eTaskGetState(workerHandle)`.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware — exact byte count varies)*:** Prints `Worker free stack (bytes) = <value>` every `1.5 s`, and state code `2` (`eBlocked`) while `vWorker` sleeps.
+- **Expected behavior *(not tested on hardware — exact byte count varies)*:** Prints `Worker free stack (bytes) = <value>` every `1.5 s`, and usually state code `2` (`eBlocked`) while `vWorker` sleeps (occasionally `0`/`1` if sampled right when `vWorker` wakes).
 - **Hint:** Keep `workerHandle` global and save it via `&workerHandle` in `xTaskCreatePinnedToCore()`.
 - **Why question:** What units does `uxTaskGetStackHighWaterMark()` return on ESP32 Arduino, and what margin should you keep?
 - **Solution:** [`solutions/10_stack_watermark_state/10_stack_watermark_state.ino`](solutions/10_stack_watermark_state/10_stack_watermark_state.ino)
