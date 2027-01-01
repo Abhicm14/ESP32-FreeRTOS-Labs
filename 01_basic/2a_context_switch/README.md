@@ -54,4 +54,4 @@ Before uploading, answer:
 - **Next →** [3a_priorities_and_preemption](../3a_priorities_and_preemption/README.md)
 
 ## Practice
-Try the 4 progressive exercises (with solutions) in **[practice_questions/2a_context_switch/PRACTICE.md](../../practice_questions/2a_context_switch/PRACTICE.md)**.
+Try the matching exercises (with solutions) in **[practice_questions/02_context_switch/PRACTICE.md](../../practice_questions/02_context_switch/PRACTICE.md)**.

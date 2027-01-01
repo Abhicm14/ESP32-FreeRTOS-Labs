@@ -47,4 +47,7 @@ Before uploading, answer:
 2. **Move `TickType_t lastWake = xTaskGetTickCount();` inside `for (;;)`, placed *after* the `300 ms` `vTaskDelay()`:**
    - *Predicted result:* `lastWake` resets after every `300 ms` delay (right before `vTaskDelayUntil()`), destroying the fixed schedule and turning `vTaskDelayUntil()` into a drifting `~1300 ms` wait.
 
+## Practice
+Try the matching exercises in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)** (see Time and Delay).
+
 - **Next →** [task_control_suspend_resume](../task_control_suspend_resume/README.md)

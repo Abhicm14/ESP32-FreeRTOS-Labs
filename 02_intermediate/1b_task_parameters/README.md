@@ -42,4 +42,7 @@ Instead of duplicating `vLED1_Task` and `vLED2_Task`, both tasks execute `vLED_T
 2. **Change `int pin = (int)pvParameter;` to a global `int pin;`:**
    - *Predicted result:* Both tasks overwrite the same global `pin` variable. Depending on which task runs first on unpinned cores, one LED (`GPIO 2` if `"TASK A"` runs before `"TASK B"` writes `4`) may turn `HIGH` once and get stuck `HIGH` (or behave erratically), while the last-written pin (`GPIO 4`) gets toggled by **both** tasks instead of cleanly blinking at `500 ms` each.
 
+## Practice
+Try the matching exercises in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)** (see Concept 1b).
+
 - **Next →** [2b_context_switch](../2b_context_switch/README.md)

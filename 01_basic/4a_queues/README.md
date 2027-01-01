@@ -51,4 +51,4 @@ Before uploading, answer:
 - **Next →** [5a_semaphores](../5a_semaphores/README.md)
 
 ## Practice
-Try the 4 progressive exercises (with solutions) in **[practice_questions/4a_queues/PRACTICE.md](../../practice_questions/4a_queues/PRACTICE.md)**.
+Try the matching exercises (with solutions) in **[practice_questions/04_queues/PRACTICE.md](../../practice_questions/04_queues/PRACTICE.md)**.

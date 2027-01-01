@@ -60,4 +60,7 @@ Display wakes: 25.00
 2. **Replace `portMAX_DELAY` in `xQueueReceive()` with `0`:**
    - *Predicted result:* `vDisplayTask` never blocks, spinning continuously (polling) on Core `1` and starving `vSensorTask` (`prio 1`) completely because `vDisplayTask` has higher priority (`2`).
 
+## Practice
+Try the matching exercises in **[practice_questions/02_context_switch/PRACTICE.md](../../practice_questions/02_context_switch/PRACTICE.md)** (see Concept 2b).
+
 - **Next →** [exact_timing_periodic](../exact_timing_periodic/README.md)

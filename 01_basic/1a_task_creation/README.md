@@ -68,6 +68,6 @@ Before uploading, answer:
    - *Predicted result:* Stack overflow panic and reboot loop when the task runs.
 
 ## Practice
-After reading the concept explanation and running this lab, try the 6 progressive exercises (with solutions) in **[practice_questions/1a_task_creation/PRACTICE.md](../../practice_questions/1a_task_creation/PRACTICE.md)**.
+After reading the concept explanation and running this lab, try the matching exercises (with solutions) in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)**.
 
 - **Next →** [traffic_light_timing](../traffic_light_timing/README.md) — reuse `xTaskCreate` + `vTaskDelay` for an easy multi-LED win!

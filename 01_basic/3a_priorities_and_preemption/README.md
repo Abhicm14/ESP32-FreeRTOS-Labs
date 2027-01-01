@@ -59,4 +59,4 @@ Before uploading, answer:
 - **Next →** [4a_queues](../4a_queues/README.md)
 
 ## Practice
-Try the 4 progressive exercises (with solutions) in **[practice_questions/3a_priorities_and_preemption/PRACTICE.md](../../practice_questions/3a_priorities_and_preemption/PRACTICE.md)**.
+Try the matching exercises (with solutions) in **[practice_questions/03_priorities/PRACTICE.md](../../practice_questions/03_priorities/PRACTICE.md)**.

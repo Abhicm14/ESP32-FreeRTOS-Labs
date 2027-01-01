@@ -57,4 +57,4 @@ Before uploading, answer:
 - **Next →** [02_intermediate/1b_task_parameters](../../02_intermediate/1b_task_parameters/README.md) — start Intermediate!
 
 ## Practice
-Try the 4 progressive exercises (with solutions) in **[practice_questions/6a_mutexes/PRACTICE.md](../../practice_questions/6a_mutexes/PRACTICE.md)**.
+Try the matching exercises (with solutions) in **[practice_questions/06_mutexes/PRACTICE.md](../../practice_questions/06_mutexes/PRACTICE.md)**.
