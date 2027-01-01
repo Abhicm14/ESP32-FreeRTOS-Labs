@@ -51,4 +51,4 @@ Passing `&loggerHandler` as the last argument of `xTaskCreate()` gives `vcontrol
 2. **Pass `NULL` instead of `&loggerHandler` to `xTaskCreate(vloggingTask, ...)`:**
    - *Predicted result:* `loggerHandler` stays `NULL` (global zero-init), so `vTaskSuspend(NULL)` suspends **`vcontrolTask` itself** — stopping control forever while `vloggingTask` keeps logging!
 
-- **Next →** [ROADMAP](../../ROADMAP.md) — see upcoming Intermediate & Advanced labs and applied projects!
+- **Next →** [tick_rate_and_ms](../tick_rate_and_ms/README.md)
