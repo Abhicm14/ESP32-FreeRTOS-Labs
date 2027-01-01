@@ -9,6 +9,12 @@ Each FreeRTOS primitive in this project solves **one specific job** — never mi
 - **Mutex (`dataMutex`):** protects the shared `mute` flag between `vmuteTask` (writer) and `valertTask` (reader) with ownership locking.
 - **`vTaskDelayUntil()`:** keeps DHT11 sampling locked to a steady `2 s` schedule without drift.
 
+## Predict
+Before uploading, answer:
+1. Which task has the highest priority in `setup()` (`vbuttonTask`, `vmuteTask`, `vsensorTask`, or `valertTask`), and why?
+2. If the DHT11 returns `NaN`, does `vsensorTask` still call `xQueueSend()`?
+3. When `mute` is toggled ON, what happens to the alert LED regardless of whether temperature is `27 °C` or `32 °C`?
+
 ## Wiring
 | Component | ESP32 Pin | Notes |
 | :--- | :--- | :--- |
@@ -35,3 +41,10 @@ Mute is OFF
 
 ## How It Works
 Combines **Queue** (sensor → alert data flow), **Binary Semaphore** (button → mute event signaling), **Mutex** (safe shared `mute` access between `vmuteTask` and `valertTask`), and **`vTaskDelayUntil`** (drift-free 2 s sampling).
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Delete `xSemaphoreGive(dataMutex);` inside `vmuteTask`:**
+   - *Predicted result:* `dataMutex` stays locked forever after the first button press, deadlocking `valertTask` at `xSemaphoreTake(dataMutex, portMAX_DELAY)` so LED updates stop.
+2. **Unplug the DHT11 data wire (`GPIO 13`):**
+   - *Predicted result:* `sensor.readTemperature()` returns `NaN`, so `vsensorTask` prints `"Sensor Error"` every `2 s` and skips `xQueueSend()`.

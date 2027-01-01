@@ -19,6 +19,12 @@ vTaskDelay(pdMS_TO_TICKS(ms));
 - Takes one argument (how long to sleep) and returns nothing.
 - The task moves to **Blocked** so other ready tasks can run.
 
+## Predict
+Before uploading, answer:
+1. How many seconds does one complete **Green → Yellow → Red** cycle take?
+2. At any instant, how many of the three LEDs (`GPIO 4`, `GPIO 2`, `GPIO 5`) are `HIGH`?
+3. While the Red LED waits inside `vTaskDelay(pdMS_TO_TICKS(5000))`, is the CPU busy-waiting or free for other tasks?
+
 ## Wiring
 | LED | ESP32 Pin | Duration |
 | :--- | :--- | :---: |
@@ -38,5 +44,12 @@ vTaskDelay(pdMS_TO_TICKS(ms));
 
 ## How It Works
 Every state explicitly sets all three LEDs (`HIGH`/`LOW`) before calling `vTaskDelay()`. See **[traffic_light_helper/](../traffic_light_helper/README.md)** for a cleaner refactored version using a helper function.
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Comment out `digitalWrite(greenLED, LOW);` inside the Yellow state:**
+   - *Predicted result:* Green stays ON alongside Yellow during the `1 s` Yellow phase instead of turning OFF cleanly.
+2. **Replace `vTaskDelay(pdMS_TO_TICKS(5000));` with `vTaskDelay(5000);`:**
+   - *Predicted result:* It happens to still wait `5 s` only because `configTICK_RATE_HZ` is `1000` Hz on ESP32 Arduino — if tick rate changes, the timing breaks silently.
 
 - **Next →** [traffic_light_helper](../traffic_light_helper/README.md)

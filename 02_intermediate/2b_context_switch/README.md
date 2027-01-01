@@ -14,6 +14,11 @@ Shows **exactly when** FreeRTOS switches tasks in real programs: whenever a task
 
 On ESP32, pinning both tasks to **Core 1** lets you observe the instant switch from `vSensorTask` (priority `1`) to `vDisplayTask` (priority `2`) the moment `xQueueSend()` puts data into the queue.
 
+## Predict
+Before uploading, answer:
+1. In `setup()`, `vSensorTask` has priority `1` and `vDisplayTask` has priority `2`, both on **Core 1**. Does `"Display wakes:"` print *before* or *after* `vSensorTask` calls `vTaskDelay(pdMS_TO_TICKS(1000))`?
+2. How much CPU does `vDisplayTask` consume while waiting on an empty `tempQueue` with `portMAX_DELAY`?
+
 ## Hardware
 Standalone ESP32-DevKitC (no wiring needed — Serial Monitor at `115200` baud).
 
@@ -47,5 +52,12 @@ Display wakes: 25.00
 - **Blocking (RTOS way):** waiting with `portMAX_DELAY` uses `0%` CPU and wakes instantaneously when data arrives.
 
 *Note: Ready-to-compile Arduino IDE example (ESP32 DevKit) — not yet verified on hardware.*
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Change `vDisplayTask` priority from `2` to `1` (same as `vSensorTask`):**
+   - *Predicted result:* `vDisplayTask` no longer guarantees preempting `vSensorTask` right inside `xQueueSend()`; both share Core `1` at equal priority.
+2. **Replace `portMAX_DELAY` in `xQueueReceive()` with `0`:**
+   - *Predicted result:* `vDisplayTask` never blocks, spinning continuously (polling) on Core `1` and starving `vSensorTask` (`prio 1`) completely because `vDisplayTask` has higher priority (`2`).
 
 - **Next →** [exact_timing_periodic](../exact_timing_periodic/README.md)

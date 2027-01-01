@@ -14,6 +14,11 @@ TaskHandle_t taskHandle; // pass &taskHandle as arg 6 only if you control the ta
 - Send: `(void *)ledPin` as argument 4 of `xTaskCreate()`.
 - Receive inside the task: `int pin = (int)pvParameter;`
 
+## Predict
+Before uploading, answer:
+1. Both tasks run the **exact same function** `vLED_Task`. Do they overwrite each other's local `int pin` variable?
+2. In `setup()`, `led1Pin` is `2` and `led2Pin` is `4`. What values do `"TASK A"` and `"TASK B"` receive inside `pvParameter`?
+
 ## Wiring
 | Component | ESP32 Pin |
 | :--- | :--- |
@@ -29,5 +34,12 @@ TaskHandle_t taskHandle; // pass &taskHandle as arg 6 only if you control the ta
 
 ## How It Works
 Instead of duplicating `vLED1_Task` and `vLED2_Task`, both tasks execute `vLED_Task`. Each task has its **own stack and local variables**, so `int pin = (int)pvParameter;` safely holds a different GPIO for each task.
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Pass `&led1Pin` instead of `(void *)led1Pin` (while keeping `int pin = (int)pvParameter;`):**
+   - *Predicted result:* `pin` receives a **memory address** instead of `2`, so `digitalWrite()` writes to an invalid GPIO and the LED never blinks properly.
+2. **Change `int pin = (int)pvParameter;` to a global `int pin;`:**
+   - *Predicted result:* `"TASK B"` overwrites `"TASK A"`'s pin number with `4`, so `GPIO 2` stops blinking and only `GPIO 4` gets toggled by both tasks.
 
 - **Next →** [2b_context_switch](../2b_context_switch/README.md)

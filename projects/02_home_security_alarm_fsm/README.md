@@ -8,6 +8,12 @@ A **Finite State Machine (FSM)** keeps system behavior predictable by allowing o
 - **Mutex (`dataMutex`):** guarantees checking and changing `mode` + queueing its event happen **atomically** under one lock — preventing a race where a disarm gets overwritten by an alarm trigger.
 - **Queue (`eventQueue`, send timeout `0` inside lock):** decouples slow `Serial` logging (`vloggerTask`, priority `1`) from fast input handling (`vbuttonTask`, priority `3`).
 
+## Predict
+Before uploading, answer:
+1. The system starts in `MODE_DISARMED`. What happens when the PIR sensor detects motion while disarmed?
+2. Why do both `vbuttonTask` and `valarmTask` pass timeout `0` (not `portMAX_DELAY`) to `xQueueSend(eventQueue, &ev, 0)` while holding `dataMutex`?
+3. If the alarm is currently `MODE_TRIGGERED` and you press the button on `GPIO 4`, what mode does the system enter and what message prints?
+
 ## Wiring
 | Component | ESP32 Pin | Notes |
 | :--- | :--- | :--- |
@@ -34,3 +40,10 @@ Alarm stopped - System DISARMED
 
 ## How It Works
 Separating logging (`vloggerTask`, priority 1) from input handling (`vbuttonTask`, priority 3) keeps the UI responsive while printing events cleanly through a queue. Both `vbuttonTask` and `valarmTask` update `mode` and enqueue its event (timeout `0`) under the same `dataMutex` lock, so event log order always matches state transition order without blocking while holding the mutex. If the queue is full, a drop message is printed to Serial.
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Move `mode = MODE_TRIGGERED;` outside `dataMutex` in `valarmTask` (checking `mode == MODE_ARMED` in one lock, then setting `MODE_TRIGGERED` in a second lock):**
+   - *Predicted result:* Reintroduces a **race condition** — pressing the disarm button between the two locks can be overwritten by `MODE_TRIGGERED`, sounding the alarm while you think it is disarmed.
+2. **Shrink `eventQueue` from `10` to `1` and trigger button + motion rapidly:**
+   - *Predicted result:* `xQueueSend(eventQueue, &ev, 0)` returns `errQUEUE_FULL` (`!= pdPASS`), and the drop message (`"Event queue full - ... event dropped"`) prints without blocking the mutex.

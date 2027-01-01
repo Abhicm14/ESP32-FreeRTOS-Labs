@@ -14,6 +14,12 @@ Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pau
 - `taskYIELD();` — voluntarily offers the CPU to an equal-priority ready task once.
 - `vTaskDelete(taskHandle);` — ends a task and frees its stack (`NULL` = self).
 
+## Predict
+Before uploading, answer:
+1. `vloggingTask` prints `"Logging...."` every `500 ms` while `vcontrolTask` waits `3000 ms` before calling `vTaskSuspend(loggerHandler)`. Roughly how many `"Logging...."` lines print before `"Logging Paused..."`?
+2. What prints during the `3000 ms` while `vloggingTask` is suspended?
+3. What happens when `vcontrolTask` calls `vTaskResume(loggerHandler)`?
+
 ## Key FreeRTOS APIs
 - `TaskHandle_t loggerHandler` — stores reference to `vloggingTask`
 - `vTaskSuspend(loggerHandler)` — moves the logging task into the **Suspended** state
@@ -37,5 +43,12 @@ Logging....
 
 ## How It Works
 Passing `&loggerHandler` as the last argument of `xTaskCreate()` gives `vcontrolTask` explicit control over `vloggingTask`. While suspended, the logger uses 0% CPU and does not run until `vTaskResume()` is called.
+
+## Break it
+*(Results below are predicted, **not tested on hardware**.)*
+1. **Comment out `vTaskResume(loggerHandler);`:**
+   - *Predicted result:* `vloggingTask` stays permanently in the **Suspended** state after the first pause; `"Logging...."` never returns even though `vcontrolTask` prints `"Logging Resumed..."`.
+2. **Pass `NULL` instead of `&loggerHandler` to `xTaskCreate(vloggingTask, ...)`:**
+   - *Predicted result:* `loggerHandler` stays `NULL` (global zero-init), so `vTaskSuspend(NULL)` suspends **`vcontrolTask` itself** — stopping control forever while `vloggingTask` keeps logging!
 
 - **Next →** [ROADMAP](../../ROADMAP.md) — see upcoming Intermediate & Advanced labs and applied projects!
