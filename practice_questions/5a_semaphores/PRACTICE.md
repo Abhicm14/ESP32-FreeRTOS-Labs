@@ -41,9 +41,9 @@ Four short exercises using **only concepts taught up to Lab 5a**: `xTaskCreate()
 ---
 
 ## Level 4 — Repeated Gives Collapse into One
-- **Goal:** `vGiverTask` calls `xSemaphoreGive(syncSem)` **3 times in a row** every `2500 ms` (printing each give). `vTakerTask` sleeps `2000 ms` after each take so all `3` gives happen while it is asleep.
+- **Goal:** Pin both tasks to **Core 1** with **`vGiverTask` at priority `2`** and **`vTakerTask` at priority `1`**. `vGiverTask` calls `xSemaphoreGive(syncSem)` **3 times in a row** every `2500 ms` (printing each give), while `vTakerTask` waits with `portMAX_DELAY` and sleeps `2000 ms` after each wake.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** For every `3` gives (`Give 1`, `Give 2`, `Give 3`), `vTakerTask` prints `"Taker woke up!"` **only once** — proving a binary semaphore stores at most **1** token!
-- **Hint:** Call `xSemaphoreGive(syncSem)` inside a `for (int i = 1; i <= 3; i++)` loop with no delay between gives.
-- **Why question:** Why did the 2nd and 3rd gives disappear instead of queuing up? Which primitive would you use if you needed to count all `3` events?
+- **Expected behavior *(not tested on hardware)*:** Because both tasks share Core `1` and `Giver` has higher priority (`2 > 1`), all `3` gives (`Give 1`, `Give 2`, `Give 3`) finish before `Taker` runs — and `vTakerTask` prints `"Taker woke up!"` **only once** per burst, proving a binary semaphore stores at most **1** token!
+- **Hint:** Use `xTaskCreatePinnedToCore(..., 1)` for both tasks (`Giver` priority `2`, `Taker` priority `1`), and call `xSemaphoreGive(syncSem)` inside a `for (int i = 1; i <= 3; i++)` loop with no delay between gives.
+- **Why question:** Why do we pin both tasks to Core `1` with `Giver` at a higher priority here — and which primitive would you use if you needed to count all `3` events?
 - **Solution:** [`solutions/04_repeated_gives_collapse/04_repeated_gives_collapse.ino`](solutions/04_repeated_gives_collapse/04_repeated_gives_collapse.ino)

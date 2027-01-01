@@ -44,9 +44,11 @@ void setup()
         return;
     }
 
+    // Pin both to Core 1 with Giver (prio 2) > Taker (prio 1) so all 3 gives
+    // finish before Taker runs, guaranteeing they collapse into one wake.
     // ESP32 FreeRTOS stack sizes are in BYTES (not words).
-    xTaskCreate(vTakerTask, "Taker", 2048, NULL, 1, NULL);
-    xTaskCreate(vGiverTask, "Giver", 2048, NULL, 1, NULL);
+    xTaskCreatePinnedToCore(vTakerTask, "Taker", 2048, NULL, 1, NULL, 1);
+    xTaskCreatePinnedToCore(vGiverTask, "Giver", 2048, NULL, 2, NULL, 1);
 }
 
 void loop()

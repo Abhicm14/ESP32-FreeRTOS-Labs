@@ -31,11 +31,11 @@ Four short exercises using **only concepts taught up to Lab 6a**: `xTaskCreatePi
 ---
 
 ## Level 3 — Protect a Shared Counter (Copy Before Print)
-- **Goal:** Pin `vWorker0` (Core `0`) and `vWorker1` (Core `1`) sharing one global `uint32_t sharedCount = 0;`. Each increments `sharedCount` inside `dataMutex`, copies the new value to a local variable, **unlocks**, and *then* prints the local copy.
+- **Goal:** Pin `vWorker0` (Core `0`) and `vWorker1` (Core `1`) sharing one global `uint32_t sharedCount = 0;`. Each increments `sharedCount` inside `dataMutex`, copies the new value to a local variable, **unlocks**, and *then* prints the line using a single `Serial.printf()` call.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** Values increase cleanly (`1, 2, 3, ...`) with no lost or duplicated increments.
-- **Hint:** Keep the critical section as short as possible — put `Serial.print()` **after** `xSemaphoreGive(dataMutex)`.
-- **Why question:** Why is copying `sharedCount` into a local variable and calling `Serial.print()` *after* unlocking better than holding the mutex during `Serial.print()`?
+- **Expected behavior *(not tested on hardware)*:** Every number (`1, 2, 3, ...`) appears **exactly once** with no lost or duplicated increments, **but lines may appear out of order** (e.g., `2` before `1`) because printing happens after unlocking.
+- **Hint:** Keep the critical section as short as possible — call `Serial.printf("%s -> %lu\n", label, (unsigned long)localCopy);` **after** `xSemaphoreGive(dataMutex)`.
+- **Why question:** Why is copying `sharedCount` into a local variable and calling `Serial.printf()` *after* unlocking better than holding the mutex during printing — and why can lines still appear out of order?
 - **Solution:** [`solutions/03_protect_shared_counter/03_protect_shared_counter.ino`](solutions/03_protect_shared_counter/03_protect_shared_counter.ino)
 
 ---

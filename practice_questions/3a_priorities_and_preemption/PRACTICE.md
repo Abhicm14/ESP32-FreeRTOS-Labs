@@ -25,17 +25,17 @@ Four short exercises using **only concepts taught up to Lab 3a**: `xTaskCreatePi
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
 - **Expected behavior *(not tested on hardware)*:** `FAST (prio 2)` prints right in the middle of `>>> HEAVY start` and `<<< HEAVY done`.
 - **Hint:** Only change argument 5 (priority) in `xTaskCreatePinnedToCore()`.
-- **Why question:** Why does `vHeavyTask` take slightly longer than `400 ms` of wall-clock time when `vFastTask` has the higher priority?
+- **Why question:** Why does `vHeavyTask` still end after about `400 ms` of wall-clock time even though `vFastTask` preempts it?
 - **Solution:** [`solutions/02_swap_priorities/02_swap_priorities.ino`](solutions/02_swap_priorities/02_swap_priorities.ino)
 
 ---
 
 ## Level 3 — Three Priority Tiers
-- **Goal:** Run three tasks on **Core 1** at priorities `3` (`Urgent`), `2` (`Normal`), and `1` (`Low`), each doing short work and blocking `1000 ms`.
+- **Goal:** Run three tasks on **Core 1** at priorities `3` (`Urgent`), `2` (`Normal`), and `1` (`Low`), each printing its priority and blocking `1000 ms`.
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** When all three tasks become ready together, `Urgent (prio 3)` prints before `Normal (prio 2)`, which prints before `Low (prio 1)`.
-- **Hint:** Keep all three delays identical (`1000 ms`) and create the tasks in reverse order (`Low` first, then `Normal`, then `Urgent`) so you can prove priority — not creation order — wins.
-- **Why question:** What happens to `Normal` if `Urgent` never blocks, even though `Normal` has a higher priority than `Low`?
+- **Expected behavior *(not tested on hardware)*:** On the **very first round at boot**, `2. NORMAL (prio 2)` can appear **before** `1. URGENT (prio 3)` because `Normal` is created before `Urgent` and can preempt `setup()` (which runs at priority `1` on Core `1`) before `Urgent` exists. On **subsequent rounds**, when all three wake together, `1. URGENT (prio 3)` prints before `2. NORMAL (prio 2)`, which prints before `3. LOW (prio 1)`.
+- **Hint:** Keep all three delays identical (`1000 ms`) and create the tasks in reverse order (`Low` → `Normal` → `Urgent`) so you can observe the boot-time preemption **and** verify priority wins on later rounds.
+- **Why question:** Why can `NORMAL` print before `URGENT` on the first round, and why does `URGENT` always print first once all three tasks exist?
 - **Solution:** [`solutions/03_three_priority_tiers/03_three_priority_tiers.ino`](solutions/03_three_priority_tiers/03_three_priority_tiers.ino)
 
 ---

@@ -24,9 +24,7 @@ void vWorkerTask(void *pvParameter)
 
         if (got)
         {
-            Serial.print(label);
-            Serial.print(" -> ");
-            Serial.println(localCopy);
+            Serial.printf("%s -> %lu\n", label, (unsigned long)localCopy);
         }
         vTaskDelay(pdMS_TO_TICKS(300));
     }
