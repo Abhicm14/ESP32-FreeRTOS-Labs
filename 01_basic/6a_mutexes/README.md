@@ -55,3 +55,6 @@ Before uploading, answer:
    - *Predicted result:* The mutex stays locked forever, so the next `Take()` times out after `2000 ms` and counting stops at `1`.
 
 - **Next →** [02_intermediate/1b_task_parameters](../../02_intermediate/1b_task_parameters/README.md) — start Intermediate!
+
+## Practice
+Try the 4 progressive exercises (with solutions) in **[practice_questions/6a_mutexes/PRACTICE.md](../../practice_questions/6a_mutexes/PRACTICE.md)**.

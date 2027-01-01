@@ -67,7 +67,12 @@ ESP32-FreeRTOS-Labs/
 │   └── 01_software_timers/                     # ⬜ Planned (xTimerCreate, Start, Stop)
 ├── practice_questions/                         # Topic-wise practice exercises & solutions
 │   ├── README.md                               # Index of practice sets
-│   └── 1a_task_creation/                       # 🛠️ Compiled (6 levels + solutions, HW pending)
+│   ├── 1a_task_creation/                       # 🛠️ Compiled (6 levels + solutions, HW pending)
+│   ├── 2a_context_switch/                      # 🛠️ Compiled (4 levels + solutions, HW pending)
+│   ├── 3a_priorities_and_preemption/           # 🛠️ Compiled (4 levels + solutions, HW pending)
+│   ├── 4a_queues/                              # 🛠️ Compiled (4 levels + solutions, HW pending)
+│   ├── 5a_semaphores/                          # 🛠️ Compiled (4 levels + solutions, HW pending)
+│   └── 6a_mutexes/                             # 🛠️ Compiled (4 levels + solutions, HW pending)
 └── projects/                                   # Applied multi-task applications
     ├── 01_temperature_alert_system/            # 🛠️ Compiled (HW pending)
     ├── 02_home_security_alarm_fsm/             # 🛠️ Compiled (HW pending)
@@ -91,11 +96,11 @@ ESP32-FreeRTOS-Labs/
 | `01_basic/traffic_light_timing` | 2 & 4 — Timing | `xTaskCreate`, `pdMS_TO_TICKS`, `vTaskDelay` | 🛠️ Compiled | Green (4), Yellow (2), Red (5) — reuses `1a` APIs only |
 | `01_basic/traffic_light_helper` | 2 & 4 — Timing | `setTrafficLights(g, y, r)` | 🛠️ Compiled | Helper-function refactor |
 | `01_basic/core_id` | 1 — Core Reality | `xPortGetCoreID` | 🛠️ Compiled | Two unpinned tasks; record whichever core your board reports |
-| `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | ✅ HW tested | Two tasks with private stack counters (both reported Core 1) |
-| `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | ✅ HW tested | Priority 2 preempts priority 1 (Core 1; onboard LED blinked) |
-| `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | ✅ HW tested | Producer/Consumer blocking queue (values arrived in order) |
-| `01_basic/5a_semaphores` | 5a — Semaphores | `xSemaphoreCreateBinary`, `Give`, `Take` | ✅ HW tested | Giver/Taker binary semaphore sync |
-| `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely *(not tested on hardware)* |
+| `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | ✅ HW tested | Two tasks with private stack counters (both reported Core 1) · [Practice](practice_questions/2a_context_switch/PRACTICE.md) |
+| `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | ✅ HW tested | Priority 2 preempts priority 1 (Core 1; onboard LED blinked) · [Practice](practice_questions/3a_priorities_and_preemption/PRACTICE.md) |
+| `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | ✅ HW tested | Producer/Consumer blocking queue (values arrived in order) · [Practice](practice_questions/4a_queues/PRACTICE.md) |
+| `01_basic/5a_semaphores` | 5a — Semaphores | `xSemaphoreCreateBinary`, `Give`, `Take` | ✅ HW tested | Giver/Taker binary semaphore sync · [Practice](practice_questions/5a_semaphores/PRACTICE.md) |
+| `01_basic/6a_mutexes` | 6a — Mutexes | `xSemaphoreCreateMutex`, protecting shared data | 🛠️ Compiled | Two worker tasks sharing a counter safely *(not tested on hardware)* · [Practice](practice_questions/6a_mutexes/PRACTICE.md) |
 | `01_basic/6a_mutexes/6a_mutex_race_demo` | 6a — Mutexes (failure demo) | `xTaskCreatePinnedToCore`, `xSemaphoreCreateCounting`, Mutex | ✅ HW tested | Dual-core 100k: 5 runs without mutex `101118–101184`; with mutex `200000` |
 
 ### Intermediate (`02_intermediate/`)

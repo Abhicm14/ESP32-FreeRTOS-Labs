@@ -48,3 +48,6 @@ Before uploading, answer:
    - *Predicted result:* Dereferencing a `NULL` semaphore handle crashes/aborts the ESP32.
 
 - **Next →** [6a_mutexes](../6a_mutexes/README.md)
+
+## Practice
+Try the 4 progressive exercises (with solutions) in **[practice_questions/5a_semaphores/PRACTICE.md](../../practice_questions/5a_semaphores/PRACTICE.md)**.

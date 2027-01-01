@@ -49,3 +49,6 @@ Before uploading, answer:
    - *Predicted result:* `vConsumerTask` never blocks, spinning continuously at `100%` of its CPU turn (polling) and starving idle/other equal-priority work.
 
 - **Next →** [5a_semaphores](../5a_semaphores/README.md)
+
+## Practice
+Try the 4 progressive exercises (with solutions) in **[practice_questions/4a_queues/PRACTICE.md](../../practice_questions/4a_queues/PRACTICE.md)**.

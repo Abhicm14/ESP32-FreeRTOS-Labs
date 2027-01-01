@@ -57,3 +57,6 @@ Before uploading, answer:
    - *Predicted result:* `LOW` prints during the `500 ms` wait because `delay()` yields to FreeRTOS via `vTaskDelay()`.
 
 - **Next →** [4a_queues](../4a_queues/README.md)
+
+## Practice
+Try the 4 progressive exercises (with solutions) in **[practice_questions/3a_priorities_and_preemption/PRACTICE.md](../../practice_questions/3a_priorities_and_preemption/PRACTICE.md)**.
