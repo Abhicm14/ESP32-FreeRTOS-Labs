@@ -34,10 +34,11 @@ void setup()
     pinMode(redLED, OUTPUT);
     pinMode(yellowLED, OUTPUT);
 
+    // ESP32 FreeRTOS stack sizes are in BYTES (not words).
     xTaskCreate(
         vTrafficTask,
         "Traffic Light",
-        1024,
+        2048,
         NULL,
         1,
         NULL

@@ -5,7 +5,7 @@ Demonstrates the difference between **relative delay** (`vTaskDelay`) and **fixe
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
 - **Status:** Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 
-## Concept Explanation *(from Study Guide — Concepts 2 & 10 Intermediate: Exact Periodic Timing)*
+## Concept Explanation *(from Study Guide — Concepts 2 & 4: Exact Periodic Timing, Part 0)*
 - `vTaskDelay(1000)` waits **from the moment you call it** — so if your work takes `300 ms`, the real period drifts to `1300 ms`.
 - `vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(1000))` wakes on an **exact schedule** with zero cumulative drift.
 

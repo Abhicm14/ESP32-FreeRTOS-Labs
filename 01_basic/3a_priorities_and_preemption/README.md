@@ -4,9 +4,9 @@ Shows how a higher-priority task (`2`) preempts a lower-priority task (`1`) on *
 
 ![Priorities and Preemption on Core 1](priorities_preemption_3a.png)
 
-## Concept Explanation *(from Study Guide — Concept 6: Priorities & Preemption)*
+## Concept Explanation *(from Study Guide — Concept 3a: Priorities & Preemption, Part 1)*
 - **Priority** is an importance number passed as argument 5 of `xTaskCreate()` / `xTaskCreatePinnedToCore()`.
-- On ESP32 FreeRTOS, **higher number = higher importance**. (`0` is reserved for the Idle task; user tasks start at `1`.)
+- On ESP32 FreeRTOS, **higher number = higher importance**. (Priority `0` is **allowed** and shared with the Idle task; user tasks typically start at `1` so Idle isn't starved.)
 - A running low-priority task is **preempted** immediately when a higher-priority task becomes ready.
 
 **Block 1 — Priority levels:**

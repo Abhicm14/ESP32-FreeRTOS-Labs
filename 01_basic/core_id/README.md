@@ -2,14 +2,14 @@
 
 Creates two **unpinned** tasks and prints which ESP32 core (`0` or `1`) runs each one — preparing you to understand why Lab `2a` pins tasks to Core 1 and how core assignment works later in `03_advanced/`.
 
-## Concept Explanation *(from Study Guide — Concept 1 Advanced: Two Cores & Core ID)*
+## Concept Explanation *(from Study Guide — Concept 1: Single-Core Reality & Core ID, Part 0)*
 - Inside any single core, only **one instruction stream** runs at a time.
 - The **ESP32 has 2 cores** (`Core 0` and `Core 1`), so two tasks can truly run at the exact same instant — one per core.
 - Single-core rules still apply inside each core.
 
 **Core ID line:**
 ```cpp
-int core = xPortGetCoreID(); // returns 0 or 1 (same as Arduino getCoreID() on ESP32)
+int core = xPortGetCoreID(); // returns 0 or 1 on ESP32
 ```
 - Use this to **prove** which core is running your code before you learn core pinning (`xTaskCreatePinnedToCore`).
 
@@ -18,7 +18,7 @@ An ESP32 has **two** CPU cores (`Core 0` and `Core 1`). When you create tasks wi
 
 ## Predict
 Before uploading, answer:
-1. Write down what you see — **unpinned tasks may report Core 0 or 1** (and results can differ per run or board).
+1. Guess which core (`0` or `1`) `Task 1` and `Task 2` will report — and whether both will land on the same core or different cores. *(Write down your guess first; unpinned results can vary per run or board.)*
 2. Does `xTaskCreate()` guarantee that two tasks share the same core?
 
 ## Run
@@ -34,7 +34,6 @@ Before uploading, answer:
 
 ## Why
 - `xPortGetCoreID()` returns `0` or `1` depending on which ESP32 CPU core is currently running that line of code.
-- *Arduino note:* On ESP32 Arduino, `getCoreID()` gives the same result as `xPortGetCoreID()`.
 - Because `xTaskCreate()` does **not** pin tasks to a core, the scheduler may place `Task 1` and `Task 2` on different cores or the same core — which is why Lab `2a` uses `xTaskCreatePinnedToCore(..., 1)` to prove a true single-core context switch.
 - Stack size `2048` is in **bytes** on ESP32 Arduino.
 

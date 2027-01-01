@@ -2,7 +2,7 @@
 
 Shows **why** a mutex is required when two tasks pinned to **different cores** (`Core 0` and `Core 1`) each increment a shared `volatile` counter **`100,000` times**.
 
-## Concept Explanation *(from Study Guide — Concept 9: Why Mutexes Matter on Dual-Core)*
+## Concept Explanation *(from Study Guide — Concept 6a: Why Mutexes Matter on Dual-Core, Part 1)*
 - A statement like `counter = counter + 1` is **three separate steps**: **read → add 1 → write back**.
 - On a dual-core ESP32, **Core 0** and **Core 1** can execute those steps at the exact same instant and overwrite each other's result — silently losing counts.
 - `volatile` stops the compiler from caching a variable in a register, but it **never** makes read-modify-write atomic across cores. Only a **mutex** (`xSemaphoreTake` / `xSemaphoreGive`) forces one core inside the critical section at a time.

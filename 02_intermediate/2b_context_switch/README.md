@@ -4,7 +4,7 @@ Shows **exactly when** FreeRTOS switches tasks in real programs: whenever a task
 
 ![Context Switches Happen at Block Points](context_switch_block_points_2b.png)
 
-## Concept Explanation *(from Study Guide — Concept 5 Intermediate: Switch Triggers)*
+## Concept Explanation *(from Study Guide — Concept 2b: Switch Triggers, Part 2)*
 - In real FreeRTOS programs, context switches happen mostly at **blocking points** — not from manual polling loops.
 
 **When the kernel switches tasks:**

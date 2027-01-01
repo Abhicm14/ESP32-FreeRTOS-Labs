@@ -2,7 +2,7 @@
 
 Creates one FreeRTOS task that blinks an LED on `GPIO 4` every `500 ms` and logs its state over Serial.
 
-## Concept Explanation *(from Study Guide — Concept 4: Task = Infinite Loop + Private Stack)*
+## Concept Explanation *(from Study Guide — Concept 1a: Tasks, Part 1)*
 - A task is a function that **never returns**.
 - Each task gets its own **private stack** (memory for its local variables and saved state).
 - The FreeRTOS kernel creates and schedules tasks automatically.

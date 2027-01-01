@@ -2,7 +2,7 @@
 
 Synchronizes a **Giver** task and a **Taker** task using a binary semaphore (event signaling with no data payload).
 
-## Concept Explanation *(from Study Guide — Concept 8: Semaphores)*
+## Concept Explanation *(from Study Guide — Concept 5a: Semaphores, Part 1)*
 - A **binary semaphore** carries **no data** — it is a **signal only** (like a bell or a `0`/`1` token).
 - One task gives the token; another task waits for it.
 

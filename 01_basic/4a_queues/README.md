@@ -2,7 +2,7 @@
 
 Passes integer values from `vProducerTask` to `vConsumerTask` using a FreeRTOS FIFO queue.
 
-## Concept Explanation *(from Study Guide — Concept 7: Queues)*
+## Concept Explanation *(from Study Guide — Concept 4a: Queues, Part 1)*
 - A **queue** is a fixed-length **FIFO mailbox** (first in, first out).
 - `Send` **copies** data in; `Receive` **copies** data out — tasks communicate safely without sharing global variables.
 

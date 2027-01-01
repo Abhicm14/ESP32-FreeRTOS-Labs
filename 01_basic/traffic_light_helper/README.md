@@ -2,7 +2,7 @@
 
 Refactors `traffic_light_timing/` by moving the three `digitalWrite()` calls into a single reusable helper function: `setTrafficLights(green, yellow, red)`. Reuses only `1a` APIs (`xTaskCreate` + `vTaskDelay`).
 
-## Concept Explanation *(reuses Concepts 2 & 10 — Non-Blocking Timing & Tick)*
+## Concept Explanation *(reuses Concepts 2 & 4 — Non-Blocking Timing & Tick, Part 0)*
 - No new FreeRTOS API is introduced here — the task still uses `vTaskDelay(pdMS_TO_TICKS(ms))` to block for each light phase while the scheduler remains free.
 - Moving repeated `digitalWrite()` calls into `setTrafficLights(green, yellow, red)` keeps the `for (;;)` task loop focused on **timing and state order** instead of repeating hardware pin boilerplate.
 

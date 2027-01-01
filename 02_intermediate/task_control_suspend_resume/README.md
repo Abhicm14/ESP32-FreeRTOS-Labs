@@ -5,7 +5,7 @@ Demonstrates saving a task handle (`TaskHandle_t`) so a **control task** can pau
 - **Hardware:** Standalone ESP32-DevKitC (Serial output only)
 - **Status:** Compiled with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`); **not tested on hardware**.
 
-## Concept Explanation *(from Study Guide — Concept 3 Intermediate: Scheduler Task Control)*
+## Concept Explanation *(from Study Guide — Concept 3: Scheduler Task Control, Part 0)*
 - Saving a task's **`TaskHandle_t`** lets another task pause, wake, or inspect it at runtime.
 
 **Control lines (handle passed by value — no `&`):**

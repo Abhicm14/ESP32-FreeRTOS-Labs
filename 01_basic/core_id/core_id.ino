@@ -1,5 +1,5 @@
 // Lab: Basic - Core ID Identification (ESP32 + FreeRTOS)
-// Concept: xPortGetCoreID() (Arduino's getCoreID() gives the same result on ESP32)
+// Concept: xPortGetCoreID() (returns 0 or 1 on dual-core ESP32)
 // Hardware: Standalone ESP32-DevKitC (Serial Monitor: 115200 baud)
 // Status: Compiled with Arduino-ESP32 3.3.12 (not tested on hardware)
 
@@ -9,7 +9,7 @@ void vCorePrintTask(void *pvParameter)
 
     for (;;)
     {
-        // On ESP32 Arduino, xPortGetCoreID() and getCoreID() return the same core (0 or 1).
+        // On ESP32 FreeRTOS, xPortGetCoreID() returns the core running this line (0 or 1).
         int core = xPortGetCoreID();
 
         Serial.print(label);

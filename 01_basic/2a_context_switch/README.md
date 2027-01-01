@@ -4,7 +4,7 @@ Shows how the FreeRTOS kernel switches between two equal-priority tasks sharing 
 
 ![How a Context Switch Works](context_switch_2a.png)
 
-## Concept Explanation *(from Study Guide — Concept 5: Context Switch)*
+## Concept Explanation *(from Study Guide — Concept 2a: Context Switch, Part 1)*
 - A **context switch** stops Task A and starts Task B.
 - Task A resumes later **at the exact line where it stopped** — your code never calls a switch API; the kernel does it automatically.
 

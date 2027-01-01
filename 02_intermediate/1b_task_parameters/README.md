@@ -2,7 +2,7 @@
 
 Runs **two independent LED tasks** from a **single** task function by passing each task a different pin number through `pvParameters`.
 
-## Concept Explanation *(from Study Guide — Concept 4 Intermediate: Task Handles & `pvParameters`)*
+## Concept Explanation *(from Study Guide — Concept 1b: Task Handles & `pvParameters`, Part 2)*
 - You do **not** need to copy-paste duplicate task functions just to blink two LEDs or read two buttons.
 - One task function can run multiple times — each instance gets its **own private stack** and receives its own value through `void *pvParameter`.
 

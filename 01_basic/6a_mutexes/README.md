@@ -2,7 +2,7 @@
 
 Uses a FreeRTOS **mutex** so two competing tasks (`Worker 1` and `Worker 2`) can safely increment and print a shared counter.
 
-## Concept Explanation *(from Study Guide — Concept 9: Mutexes)*
+## Concept Explanation *(from Study Guide — Concept 6a: Mutexes, Part 1)*
 - A **mutex** (*mutual exclusion*) is an **ownership lock** — only one task can hold it at a time.
 - Use a mutex to protect **shared data** (such as a counter or sensor reading pair). A binary semaphore is unsafe for ownership locks because it has no owner or priority inheritance.
 

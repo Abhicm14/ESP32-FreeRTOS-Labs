@@ -37,7 +37,7 @@ ESP32-FreeRTOS-Labs/
 │   ├── 1a_task_creation/                       # ✅ HW tested (GPIO 2 temp copy; ext GPIO 4 untested)
 │   ├── traffic_light_timing/                   # 🛠️ Compiled (HW pending — reuses 1a APIs)
 │   ├── traffic_light_helper/                   # 🛠️ Compiled (HW pending — helper refactor)
-│   ├── core_id/                                # 🛠️ Compiled (HW pending — xPortGetCoreID / getCoreID)
+│   ├── core_id/                                # 🛠️ Compiled (HW pending — xPortGetCoreID)
 │   ├── 2a_context_switch/                      # ✅ HW tested (both tasks Core 1)
 │   ├── 3a_priorities_and_preemption/           # ✅ HW tested (onboard LED blinked)
 │   ├── 4a_queues/                              # ✅ HW tested (values in order)
@@ -90,7 +90,7 @@ ESP32-FreeRTOS-Labs/
 | `01_basic/1a_task_creation` | 1a — Tasks | `xTaskCreate`, `vTaskDelay` | ✅ HW tested | Repo `GPIO 4`; LED tested on onboard `GPIO 2` temp copy, ext `GPIO 4` untested · [Practice](practice_questions/1a_task_creation/PRACTICE.md) |
 | `01_basic/traffic_light_timing` | 2 & 4 — Timing | `xTaskCreate`, `pdMS_TO_TICKS`, `vTaskDelay` | 🛠️ Compiled | Green (4), Yellow (2), Red (5) — reuses `1a` APIs only |
 | `01_basic/traffic_light_helper` | 2 & 4 — Timing | `setTrafficLights(g, y, r)` | 🛠️ Compiled | Helper-function refactor |
-| `01_basic/core_id` | 1 — Core Reality | `xPortGetCoreID` *(`getCoreID` note)* | 🛠️ Compiled | Two unpinned tasks; record whichever core your board reports |
+| `01_basic/core_id` | 1 — Core Reality | `xPortGetCoreID` | 🛠️ Compiled | Two unpinned tasks; record whichever core your board reports |
 | `01_basic/2a_context_switch` | 2a — Context Switch | — *(kernel saves/restores)* | ✅ HW tested | Two tasks with private stack counters (both reported Core 1) |
 | `01_basic/3a_priorities_and_preemption` | 3a — Priorities & Preemption | `priority`, Core 1 pin | ✅ HW tested | Priority 2 preempts priority 1 (Core 1; onboard LED blinked) |
 | `01_basic/4a_queues` | 4a — Queues | `xQueueCreate`, `xQueueSend`, `xQueueReceive` | ✅ HW tested | Producer/Consumer blocking queue (values arrived in order) |

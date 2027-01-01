@@ -10,7 +10,7 @@ A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (
    - **[1a — Task Creation](01_basic/1a_task_creation/README.md):** `xTaskCreate`, `vTaskDelay`
    - **[Traffic Light Timing](01_basic/traffic_light_timing/README.md):** Easy multi-LED practice *(reuses `1a` APIs only)*
    - **[Traffic Light Helper](01_basic/traffic_light_helper/README.md):** Clean helper refactor *(reuses `1a` APIs only)*
-   - **[Core ID](01_basic/core_id/README.md):** See which ESP32 core runs each unpinned task (`xPortGetCoreID` / `getCoreID`)
+   - **[Core ID](01_basic/core_id/README.md):** See which ESP32 core runs each unpinned task (`xPortGetCoreID`)
    - **[2a — Context Switch](01_basic/2a_context_switch/README.md):** Two tasks sharing Core 1 with private stacks
    - **[3a — Priorities & Preemption](01_basic/3a_priorities_and_preemption/README.md):** Priority `2` preempts priority `1` on Core 1
    - **[4a — Queues](01_basic/4a_queues/README.md):** Safe producer → consumer data passing
