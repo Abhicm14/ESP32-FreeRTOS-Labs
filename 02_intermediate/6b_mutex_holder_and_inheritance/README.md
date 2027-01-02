@@ -26,7 +26,10 @@ Before uploading, answer:
   *(Right after `xSemaphoreGive()`, `vHighTask` (priority `3`) preempts `vLowTask` on Core `1`, so `>>> High acquired mutex!` prints before `Low prio after Give`.)*
 
 ## Why
-- Because `lockMutex` was created with `xSemaphoreCreateMutex()` (not `xSemaphoreCreateBinary()`), the kernel tracks its owner (`holder == lowHandle`) and automatically applies priority inheritance.
+- Both tasks are pinned to **Core 1**. `vHighTask` (priority `3`) waits on the binary semaphore `startHighSem` with no timed delays.
+- Each cycle, `vLowTask` (base priority `1`) takes `lockMutex`, prints its initial priority (`1`) and owner check (`YES`), and calls `xSemaphoreGive(startHighSem)`.
+- `vHighTask` immediately preempts `vLowTask` inside `xSemaphoreGive(startHighSem)`, calls `xSemaphoreTake(lockMutex, portMAX_DELAY)`, and **blocks on `lockMutex` on every cycle**. Because `lockMutex` was created with `xSemaphoreCreateMutex()` (not `xSemaphoreCreateBinary()`), the kernel tracks its owner (`holder == lowHandle`) and automatically boosts `vLowTask` to priority `3` before returning control to it.
+- When `vLowTask` releases `lockMutex`, its priority is restored to `1`, `vHighTask` preempts immediately to acquire/release `lockMutex` and block on `startHighSem` again, and `vLowTask` prints its restored priority (`1`) before delaying `2000 ms`.
 
 ## Break it
 *(Results below are predicted, **not tested on hardware**.)*

@@ -3,6 +3,7 @@
 // Status: Compiled with Arduino-ESP32 3.3.12 (not tested on hardware)
 
 SemaphoreHandle_t lockM = NULL;
+SemaphoreHandle_t startHighSem = NULL;
 TaskHandle_t lowH = NULL;
 
 void vLow(void *pvParameter)
@@ -17,8 +18,9 @@ void vLow(void *pvParameter)
             Serial.print(" | holder==Low: ");
             Serial.println(xSemaphoreGetMutexHolder(lockM) == lowH ? "YES" : "NO");
 
-            TickType_t start = xTaskGetTickCount();
-            while (xTaskGetTickCount() - start < pdMS_TO_TICKS(500)) {}
+            // Wake High (prio 3 on Core 1). High preempts immediately, blocks
+            // on lockM while Low holds it, and boosts Low to prio 3 every cycle.
+            xSemaphoreGive(startHighSem);
 
             Serial.print("Low prio boosted = ");
             Serial.println((int)uxTaskPriorityGet(NULL));
@@ -33,15 +35,16 @@ void vLow(void *pvParameter)
 void vHigh(void *pvParameter)
 {
     (void)pvParameter;
-    vTaskDelay(pdMS_TO_TICKS(150));
     for (;;)
     {
-        if (xSemaphoreTake(lockM, portMAX_DELAY) == pdTRUE)
+        if (xSemaphoreTake(startHighSem, portMAX_DELAY) == pdTRUE)
         {
-            Serial.println("  High got mutex!");
-            xSemaphoreGive(lockM);
+            if (xSemaphoreTake(lockM, portMAX_DELAY) == pdTRUE)
+            {
+                Serial.println("  High got mutex!");
+                xSemaphoreGive(lockM);
+            }
         }
-        vTaskDelay(pdMS_TO_TICKS(2000));
     }
 }
 
@@ -49,10 +52,11 @@ void setup()
 {
     Serial.begin(115200);
     lockM = xSemaphoreCreateMutex();
-    if (lockM == NULL) return;
+    startHighSem = xSemaphoreCreateBinary();
+    if (lockM == NULL || startHighSem == NULL) return;
     // ESP32 FreeRTOS stack sizes are in BYTES (not words).
-    xTaskCreatePinnedToCore(vLow, "Low", 2048, NULL, 1, &lowH, 1);
     xTaskCreatePinnedToCore(vHigh, "High", 2048, NULL, 3, NULL, 1);
+    xTaskCreatePinnedToCore(vLow, "Low", 2048, NULL, 1, &lowH, 1);
 }
 
 void loop()

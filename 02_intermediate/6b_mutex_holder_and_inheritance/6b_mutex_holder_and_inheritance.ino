@@ -4,8 +4,8 @@
 // Status: Compiled with Arduino-ESP32 3.3.12 (not tested on hardware)
 
 SemaphoreHandle_t lockMutex = NULL;
+SemaphoreHandle_t startHighSem = NULL;
 TaskHandle_t lowHandle = NULL;
-volatile bool highWaiting = false;
 
 void vLowTask(void *pvParameter)
 {
@@ -23,9 +23,10 @@ void vLowTask(void *pvParameter)
             Serial.print("Holder matches Low? ");
             Serial.println(holder == lowHandle ? "YES" : "NO");
 
-            // Busy-wait briefly while High wakes and requests lockMutex.
-            TickType_t start = xTaskGetTickCount();
-            while (xTaskGetTickCount() - start < pdMS_TO_TICKS(600)) {}
+            // Wake High (prio 3 on Core 1). High preempts immediately inside
+            // xSemaphoreGive(), tries to take lockMutex, blocks on it, and
+            // boosts Low to prio 3 before returning here on every cycle.
+            xSemaphoreGive(startHighSem);
 
             Serial.print("Low prio while High waits (boosted!) = ");
             Serial.println((int)uxTaskPriorityGet(NULL));
@@ -41,18 +42,17 @@ void vLowTask(void *pvParameter)
 void vHighTask(void *pvParameter)
 {
     (void)pvParameter;
-    vTaskDelay(pdMS_TO_TICKS(150)); // Let Low take the mutex first
 
     for (;;)
     {
-        highWaiting = true;
-        if (xSemaphoreTake(lockMutex, portMAX_DELAY) == pdTRUE)
+        if (xSemaphoreTake(startHighSem, portMAX_DELAY) == pdTRUE)
         {
-            highWaiting = false;
-            Serial.println(">>> High acquired mutex!");
-            xSemaphoreGive(lockMutex);
+            if (xSemaphoreTake(lockMutex, portMAX_DELAY) == pdTRUE)
+            {
+                Serial.println(">>> High acquired mutex!");
+                xSemaphoreGive(lockMutex);
+            }
         }
-        vTaskDelay(pdMS_TO_TICKS(2000));
     }
 }
 
@@ -60,17 +60,19 @@ void setup()
 {
     Serial.begin(115200);
     lockMutex = xSemaphoreCreateMutex();
+    startHighSem = xSemaphoreCreateBinary();
 
-    if (lockMutex == NULL)
+    if (lockMutex == NULL || startHighSem == NULL)
     {
-        Serial.println("ERROR: Mutex creation failed");
+        Serial.println("ERROR: Mutex or semaphore creation failed");
         return;
     }
 
-    // Both pinned to Core 1 so priority inheritance is clearly observable.
+    // Both pinned to Core 1 so High preempts immediately on Give and blocks
+    // on lockMutex while Low holds it on every cycle.
     // ESP32 FreeRTOS stack sizes are in BYTES (not words).
-    xTaskCreatePinnedToCore(vLowTask, "Low", 2048, NULL, 1, &lowHandle, 1);
     xTaskCreatePinnedToCore(vHighTask, "High", 2048, NULL, 3, NULL, 1);
+    xTaskCreatePinnedToCore(vLowTask, "Low", 2048, NULL, 1, &lowHandle, 1);
 }
 
 void loop()

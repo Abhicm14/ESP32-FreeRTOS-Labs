@@ -47,11 +47,11 @@ Practice questions ordered strictly following the Study Guide PDF: **Basic (`6a`
 ## 6b — Intermediate: Holder Check & Priority Inheritance
 
 ### Verify Ownership & Priority Boost
-- **Goal:** Pin `vLow` (prio `1`) and `vHigh` (prio `3`) to Core `1`. Check `xSemaphoreGetMutexHolder(lockM) == lowH`, and print `uxTaskPriorityGet(NULL)` while `vHigh` waits.
+- **Goal:** Pin `vLow` (prio `1`) and `vHigh` (prio `3`) to Core `1`. Have `vHigh` wait on a binary semaphore (`startHighSem`, with no timed delays). On every cycle, `vLow` takes `lockM`, prints its initial priority (`1`) and `xSemaphoreGetMutexHolder(lockM) == lowH`, gives `startHighSem` so `vHigh` preempts and blocks on `lockM`, then prints its boosted priority (`3`), unlocks, and prints its restored priority (`1`).
 - **Wiring:** Standalone ESP32-DevKitC (Serial Monitor at `115200` baud).
-- **Expected behavior *(not tested on hardware)*:** `Low prio initial = 1`, `holder==Low: YES`, `Low prio boosted = 3`, `High got mutex!`, then `Low prio restored = 1`.
-- **Hint:** Let `vHigh` delay `150 ms` at startup so `vLow` takes `lockM` first.
-- **Why question:** Why does priority inheritance help prevent *priority inversion*?
+- **Expected behavior *(not tested on hardware)*:** `Low prio initial = 1`, `holder==Low: YES`, `Low prio boosted = 3`, `High got mutex!`, then `Low prio restored = 1` on every cycle.
+- **Hint:** Create `startHighSem` with `xSemaphoreCreateBinary()`, create `vHigh` first on Core `1` so it blocks on `startHighSem`, and remove all `vTaskDelay()` calls from `vHigh`.
+- **Why question:** Why does priority inheritance help prevent *priority inversion* — and why is a binary semaphore handshake more reliable than timed delays here?
 - **Solution:** [`solutions/05_holder_and_inheritance/05_holder_and_inheritance.ino`](solutions/05_holder_and_inheritance/05_holder_and_inheritance.ino)
 
 ---
