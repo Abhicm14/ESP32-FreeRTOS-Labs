@@ -42,8 +42,9 @@ Before uploading, answer:
 
 ## Run
 - **Wiring:** LED (+ series resistor) on `GPIO 4` (active `HIGH`).
+- **LED note:** This sketch uses an external LED on GPIO 4. The onboard LED (GPIO 2) will not blink unless you change the pin.
 - **Board:** `ESP32 Dev Module` (`ESP32-D0WD-V3`, Arduino-ESP32 **3.3.12**).
-- **Status:** Hardware tested — passed on `ESP32-D0WD-V3` (Serial output checked; LED blink checked on the onboard LED `GPIO 2` in a temporary copy). **External LED on `GPIO 4` not tested.**
+- **Status:** Compiled after adding the `pdPASS` check (**updated sketch not re-tested on hardware**). The earlier version passed on `ESP32-D0WD-V3` (Serial output checked; LED blink checked on the onboard LED `GPIO 2` in a temporary copy). **External LED on `GPIO 4` not tested.**
 - **Serial Monitor:** `115200` baud.
 - **Expected output *(Serial passed on hardware; LED verified on onboard `GPIO 2` only, not external `GPIO 4`)*:**
   - LED toggles ON for `500 ms`, OFF for `500 ms`.
@@ -56,7 +57,7 @@ Before uploading, answer:
     ```
 
 ## Why
-- `setup()` calls `xTaskCreate()` once to register `vLEDTask` with its own private stack and priority `1`, then returns.
+- `setup()` calls `xTaskCreate()` once to register `vLEDTask` with its own private stack and priority `1`, checks that the return value is `pdPASS` (printing an error message if it fails), then returns.
 - Inside `for (;;)`, `vTaskDelay(pdMS_TO_TICKS(500))` puts the task into the **Blocked** state instead of spinning the CPU.
 - **Stack size note:** On ESP32 Arduino, the stack size argument (`2048`) is in **bytes** (not words, unlike many upstream FreeRTOS tutorials). `2048` bytes is safer than `1024` bytes when calling `Serial`.
 
@@ -70,4 +71,6 @@ Before uploading, answer:
 ## Practice
 After reading the concept explanation and running this lab, try the matching exercises (with solutions) in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)**.
 
-- **Next →** [traffic_light_timing](../traffic_light_timing/README.md) — reuse `xTaskCreate` + `vTaskDelay` for an easy multi-LED win!
+- **Next →** [2a_context_switch](../2a_context_switch/README.md) — see two tasks share Core 1!
+
+*Optional, for later:* [traffic_light_timing](../traffic_light_timing/README.md), [traffic_light_helper](../traffic_light_helper/README.md), and [core_id](../core_id/README.md).

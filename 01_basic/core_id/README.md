@@ -1,4 +1,6 @@
-# Lab — Core ID Identification (`xPortGetCoreID()`)
+# Lab — Core ID Identification (`xPortGetCoreID()`) (Optional, for Later)
+
+> **Optional, for later.** Start with the main beginner path (`superloop` → `1a` → `2a` → `3a` → `4a` → `5a` → `6a`). Come back here when you want to see which ESP32 core runs an unpinned task.
 
 Creates two **unpinned** tasks and prints which ESP32 core (`0` or `1`) runs each one — preparing you to understand why Lab `2a` pins tasks to Core 1 and how core assignment works later in `03_advanced/`.
 

@@ -37,4 +37,4 @@ Before writing your first task, understand **why** a plain Arduino `loop()` gets
 Try the tiny blocking sketch in **[superloop_problem/](superloop_problem/README.md)** to watch a `delay(3000)` freeze Serial output and LED updates in a normal Arduino `loop()`.
 
 - **Prerequisite:** Basic Arduino `setup()`, `loop()`, `digitalWrite()`, and `Serial`.
-- **Next →** [01_basic/1a_task_creation](../01_basic/1a_task_creation/README.md) — create your very first task!
+- **Next →** [superloop_problem](superloop_problem/README.md) — start the main beginner path by seeing the problem first!

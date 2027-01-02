@@ -1,4 +1,6 @@
-# Lab — Traffic Light Timing (Basic)
+# Lab — Traffic Light Timing (Optional, for Later)
+
+> **Optional, for later.** Start with the main beginner path (`superloop` → `1a` → `2a` → `3a` → `4a` → `5a` → `6a`). Come back here for extra multi-LED practice.
 
 Implements a standard **Green → Yellow → Red** traffic light sequence inside a FreeRTOS task using only the `1a` APIs (`xTaskCreate` + `vTaskDelay`).
 

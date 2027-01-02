@@ -1,4 +1,6 @@
-# Lab — Traffic Light with Helper Function (Basic)
+# Lab — Traffic Light with Helper Function (Optional, for Later)
+
+> **Optional, for later.** Start with the main beginner path (`superloop` → `1a` → `2a` → `3a` → `4a` → `5a` → `6a`). Come back here to practice clean helper functions.
 
 Refactors `traffic_light_timing/` by moving the three `digitalWrite()` calls into a single reusable helper function: `setTrafficLights(green, yellow, red)`. Reuses only `1a` APIs (`xTaskCreate` + `vTaskDelay`).
 
