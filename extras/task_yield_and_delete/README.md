@@ -39,4 +39,4 @@ Before uploading, answer:
 ## Practice
 Try the matching exercises in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)**.
 
-- **Next →** [3b_task_priority_get_set](../3b_task_priority_get_set/README.md)
+- **Next →** [3b_task_priority_get_set](../../02_intermediate/3b_task_priority_get_set/README.md)

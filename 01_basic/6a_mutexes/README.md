@@ -54,9 +54,9 @@ Before uploading, answer:
 2. **Delete `xSemaphoreGive(resourceMutex)` after `Serial.println(sharedCounter)`:**
    - *Predicted result:* The mutex stays locked forever, so the next `Take()` times out after `2000 ms` and counting stops at `1`.
 
-- **You finished the main beginner path!**
+- **Next →** [1b_task_parameters](../../02_intermediate/1b_task_parameters/README.md) — start Intermediate!
 
-*Optional, for later:* [6a_mutex_race_demo](6a_mutex_race_demo/README.md) (see lost counts without a mutex) or [02_intermediate/1b_task_parameters](../../02_intermediate/1b_task_parameters/README.md).
+*Optional demo:* [6a_mutex_race_demo](6a_mutex_race_demo/README.md) (see lost counts on two cores without a mutex).
 
 ## Practice
 Try the matching exercises (with solutions) in **[practice_questions/06_mutexes/PRACTICE.md](../../practice_questions/06_mutexes/PRACTICE.md)**.

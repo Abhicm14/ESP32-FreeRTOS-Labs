@@ -73,4 +73,4 @@ After reading the concept explanation and running this lab, try the matching exe
 
 - **Next →** [2a_context_switch](../2a_context_switch/README.md) — see two tasks share Core 1!
 
-*Optional, for later:* [traffic_light_timing](../traffic_light_timing/README.md), [traffic_light_helper](../traffic_light_helper/README.md), and [core_id](../core_id/README.md).
+*Optional extras:* [traffic_light_timing](../../extras/traffic_light_timing/README.md), [traffic_light_helper](../../extras/traffic_light_helper/README.md), and [core_id](../../extras/core_id/README.md).

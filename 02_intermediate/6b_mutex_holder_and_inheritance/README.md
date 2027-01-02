@@ -39,4 +39,4 @@ Before uploading, answer:
 ## Practice
 Try the matching exercises in **[practice_questions/06_mutexes/PRACTICE.md](../../practice_questions/06_mutexes/PRACTICE.md)**.
 
-- **Next →** [03_advanced/task_state_debug](../../03_advanced/task_state_debug/README.md) — start Advanced!
+- **Next →** [1c_pinned_core_and_stack_watermark](../../03_advanced/1c_pinned_core_and_stack_watermark/README.md) — start Advanced!

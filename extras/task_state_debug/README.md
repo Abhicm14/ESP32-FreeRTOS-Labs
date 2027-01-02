@@ -39,4 +39,4 @@ Before uploading, answer:
 ## Practice
 Try the matching exercises in **[practice_questions/01_tasks/PRACTICE.md](../../practice_questions/01_tasks/PRACTICE.md)**.
 
-- **Next →** [1c_pinned_core_and_stack_watermark](../1c_pinned_core_and_stack_watermark/README.md)
+- **Next →** [1c_pinned_core_and_stack_watermark](../../03_advanced/1c_pinned_core_and_stack_watermark/README.md)

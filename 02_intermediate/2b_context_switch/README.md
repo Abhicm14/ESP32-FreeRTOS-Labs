@@ -63,4 +63,4 @@ Display wakes: 25.00
 ## Practice
 Try the matching exercises in **[practice_questions/02_context_switch/PRACTICE.md](../../practice_questions/02_context_switch/PRACTICE.md)** (see Concept 2b).
 
-- **Next →** [exact_timing_periodic](../exact_timing_periodic/README.md)
+- **Next →** [3b_task_priority_get_set](../3b_task_priority_get_set/README.md)

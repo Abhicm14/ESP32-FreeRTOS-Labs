@@ -46,4 +46,4 @@ Before uploading, answer:
 2. **Pin `Task 1` to Core `0` and `Task 2` to Core `1`:**
    - *Predicted result:* `Task 1` always reports `Core 0` and `Task 2` always reports `Core 1`.
 
-- **Next →** [2a_context_switch](../2a_context_switch/README.md) — pin two tasks to Core 1 to watch a true context switch!
+- **Next →** [2a_context_switch](../../01_basic/2a_context_switch/README.md) — pin two tasks to Core 1 to watch a true context switch!

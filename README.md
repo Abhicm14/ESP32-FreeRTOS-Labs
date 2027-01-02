@@ -1,55 +1,38 @@
 # ESP32 FreeRTOS Labs
 
-A hands-on, **non-repetitive** FreeRTOS learning repository on **ESP32-DevKitC (WROOM-32)** using the Arduino-ESP32 framework.
+Hands-on FreeRTOS labs for the **ESP32-DevKitC (WROOM-32)** using Arduino IDE. Start with [00_foundation/](00_foundation/README.md) if you are new.
 
-## Start here: Main Beginner Path
+## What You Need
 
-Read **[00_foundation/README.md](00_foundation/README.md)** first if you are new (5-minute intro, zero FreeRTOS code).
+- An ESP32 DevKit board (some labs use an LED + resistor, pushbutton, or DHT11 sensor)
+- Arduino IDE 2.x with the **ESP32 Dev Module** board package (`esp32` by Espressif)
+- Serial Monitor set to **`115200` baud**
 
-Open **Arduino IDE 2.x**, choose **ESP32 Dev Module**, set Serial Monitor to **`115200` baud**, and follow these **7 steps in order**:
+## Basic (`1a`–`6a`)
 
-1. **[Superloop Problem](00_foundation/superloop_problem/README.md)** — plain Arduino sketch showing how `delay(3000)` blocks everything else
-2. **[1a — Task Creation](01_basic/1a_task_creation/README.md)** — create your first task (`xTaskCreate`, `vTaskDelay`)
-3. **[2a — Context Switch](01_basic/2a_context_switch/README.md)** — two tasks sharing Core 1 with private stacks
-4. **[3a — Priorities & Preemption](01_basic/3a_priorities_and_preemption/README.md)** — priority `2` interrupts priority `1` on Core 1
-5. **[4a — Queues](01_basic/4a_queues/README.md)** — send data safely from one task to another
-6. **[5a — Binary Semaphores](01_basic/5a_semaphores/README.md)** — send a simple event signal between tasks
-7. **[6a — Mutexes](01_basic/6a_mutexes/README.md)** — protect shared data so two tasks do not collide
+1. [1a — Task Creation](01_basic/1a_task_creation/README.md)
+2. [2a — Context Switch](01_basic/2a_context_switch/README.md)
+3. [3a — Priorities & Preemption](01_basic/3a_priorities_and_preemption/README.md)
+4. [4a — Queues](01_basic/4a_queues/README.md)
+5. [5a — Binary Semaphores](01_basic/5a_semaphores/README.md)
+6. [6a — Mutexes](01_basic/6a_mutexes/README.md) *(includes [`6a_mutex_race_demo/`](01_basic/6a_mutexes/6a_mutex_race_demo/README.md))*
 
-Each lab has a **Next** link to the step after it.
+## Intermediate (`1b`–`6b`)
 
----
+1. [1b — Task Parameters](02_intermediate/1b_task_parameters/README.md)
+2. [2b — Context Switch Block Points](02_intermediate/2b_context_switch/README.md)
+3. [3b — Priority Get & Set](02_intermediate/3b_task_priority_get_set/README.md)
+4. [4b — Queue Peek & Waiting](02_intermediate/4b_queue_peek_and_waiting/README.md)
+5. [5b — Semaphore Count & Timeout](02_intermediate/5b_semaphore_get_count/README.md)
+6. [6b — Mutex Holder & Inheritance](02_intermediate/6b_mutex_holder_and_inheritance/README.md)
 
-## Optional, for Later
+## Advanced (`1c`–`6c`)
 
-Finish the 7 steps above first. All other labs below are **optional, for later**:
+1. [1c — Core Pinning & Stack Watermark](03_advanced/1c_pinned_core_and_stack_watermark/README.md)
+2. [2c — Interrupts & Yield from ISR](03_advanced/2c_interrupts_and_yield_from_isr/README.md)
+3. [3c — Max Priorities & Starvation](03_advanced/3c_max_priorities_and_starvation/README.md)
+4. [4c — Advanced Queue APIs](03_advanced/4c_queue_advanced_apis/README.md)
+5. [5c — Counting Semaphore & ISR](03_advanced/5c_counting_semaphore_and_isr/README.md)
+6. [6c — Recursive & Static Mutex](03_advanced/6c_recursive_and_static_mutex/README.md)
 
-- **Extra Basic practice:**
-  - **[Traffic Light Timing](01_basic/traffic_light_timing/README.md)** — multi-LED timing using only `1a` APIs
-  - **[Traffic Light Helper](01_basic/traffic_light_helper/README.md)** — cleaner helper-function version of the traffic light
-  - **[Core ID](01_basic/core_id/README.md)** — print which ESP32 core runs an unpinned task (`xPortGetCoreID`)
-  - **[6a Mutex Race Demo](01_basic/6a_mutexes/6a_mutex_race_demo/README.md)** — see lost counts on two cores without a mutex
-- **More levels & topics** *(all optional, for later)*:
-  - **[02_intermediate/](ROADMAP.md#intermediate-02_intermediate)** — task parameters, block points, exact timing, suspend/resume, tick math, yield/delete, `3b`–`6b`
-  - **[03_advanced/](ROADMAP.md#advanced-03_advanced)** — task states, core pinning, stack watermark, ISRs, `3c`–`6c`
-  - **[04_interrupts_and_timers/](04_interrupts_and_timers/01_software_timers/README.md)** — software timers
-  - **[Projects](ROADMAP.md#applied-projects)** — [Project 01: Temperature Alert System](projects/01_temperature_alert_system/README.md) *(needs Adafruit DHT sensor library)*, [Project 02: Home Security Alarm FSM](projects/02_home_security_alarm_fsm/README.md), [Project 03: Button Interrupt Upgrade](projects/03_button_interrupt_project/README.md)
-
-> **Build & Hardware Status:** All tracked sketches compile cleanly with **Arduino-ESP32 3.3.12** (`esp32:esp32:esp32`). **Hardware tested (passed on `ESP32-D0WD-V3`):** **`1a_task_creation`** *(earlier version before the `pdPASS` check; Serial checked, LED tested on onboard `GPIO 2` in a temp copy, external `GPIO 4` not tested)*, **`2a_context_switch`** *(both tasks reported Core 1)*, **`3a_priorities_and_preemption`** *(onboard LED blinked)*, **`4a_queues`** *(values in order)*, **`5a_semaphores`**, and **`6a_mutex_race_demo`** *(5 runs without mutex: `101118–101184`; with mutex: `200000` every run)*. **Not tested on hardware (Compiled only):** all other labs, all 3 projects, and all 42 practice solutions. All "Break it" predictions remain untested.
-
----
-
-## Study Guides & Practice
-
-- **[ROADMAP.md](ROADMAP.md)** — Full repository folder tree, study-guide → folder mapping, and API progress tracker
-- **[practice_questions/](practice_questions/README.md)** — Concept-organized exercises & **42** compiled solutions (`01_tasks` → `07_interrupts_and_timers`)
-- **[FreeRTOS 10 Concepts — Study Guide (PDF)](resources/FreeRTOS_10_Concepts_Study_Guide.pdf)** — 71-page level-wise study guide (Parts 0–7, illustrated)
-- **[ESP32 FreeRTOS Cheat Sheet (PNG)](resources/esp32_freertos_cheat_sheet.png)** — One-page API quick reference
-- **[ESP32 Arduino Cheat Sheet (PNG)](00_foundation/esp32_arduino_cheat_sheet.png)** — One-page ESP32 Arduino language & pinout reference
-
----
-
-## Author
-
-**Abhishek C M** — Embedded Systems & Firmware Engineer  
-[GitHub](https://github.com/Abhicm14)
+See [ROADMAP.md](ROADMAP.md) for test status, extras, timers, projects, practice sets, and guides.
